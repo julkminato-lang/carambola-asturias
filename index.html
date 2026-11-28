@@ -176,6 +176,7 @@ a.item:hover b{color:var(--cloth)}
 .mx td.d{background:var(--chip)}
 .err{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:20px}
 .dim{color:var(--mute)}
+.item .tag{align-self:center}
 .cl2{display:grid;gap:8px}
 .cl2 .box{max-width:620px}
 </style>
@@ -209,6 +210,13 @@ a.item:hover b{color:var(--cloth)}
       <p class="sub" id="t-sub"></p>
     </div>
     <dl class="facts" id="facts"></dl>
+  </div>
+  <div class="wrap hero" id="hero-p">
+    <div>
+      <a class="crumb" href="#inicio">‹ Inicio</a>
+      <h1 id="p-tit"></h1>
+      <p class="sub" id="p-sub"></p>
+    </div>
   </div>
   <div class="wrap hero" id="hero-l">
     <div>
@@ -304,7 +312,7 @@ function buildT(R){
   const ENTRY={};if(rs)ENTRY['PREVIAS']=[top-rs+1,nT];
   for(let j=1;j<=nr;j++)ENTRY[j+'ª RONDA']=j===1?[8*nr+1,top]:[8*(nr-j+1)+1,8*(nr-j+2)];
   ENTRY['OCTAVOS']=[1,8];
-  const rk=(R.rk||[]).map(f=>({name:f[0],t:num(f[1])||0})).sort((a,b)=>b.t-a.t);
+  const rk=(R.rk||[]).map(f=>({name:f[0],t:num(f[1])||0,nw:f[1]==='',pr:f.slice(2,8).map(num)})).sort((a,b)=>(a.nw-b.nw)||(b.t-a.t));
   const camp=byName[meta[3]];
   return {name:meta[0]||'Prueba de ranking',sub:meta[1]||'',sede:meta[2]||'',upd:meta[4]||'',players,P,matches,rounds,clas,gen,pts,ENTRY,rk,camp};
 }
@@ -460,20 +468,17 @@ function liveCard(){
 }
 function home(){
   const today=new Date().toISOString().slice(0,10);
-  const cal=[];
-  if(T){const m=T.sede.match(/al (\d+) de (\p{L}+) de (\d{4})/u);if(m){const mi=MESES.indexOf(m[2].toLowerCase());if(mi>=0)cal.push({iso:`${m[3]}-${String(mi+1).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`,t:T.name+' · final',w:(T.sede.split(' del ')[0]||'')})}}
-  if(G)for(const j of jornadas()){const e=G.enc.find(x=>x.j===j);if(e&&e.fecha>=today&&jStatus(j)!=='done')cal.push({iso:e.fecha,t:'Liga 3B · '+jTit(j),w:desc(j)?'Descansa '+(G.AB[desc(j)]||desc(j)):'Sedes de los clubes',h:'#liga'})}
-  cal.sort((a,b)=>a.iso<b.iso?-1:1);
+  const cal=calItems().filter(c=>(c.fin||c.iso)>=today&&c.st!=='done');
   const rk=T?T.rk.slice(0,8):[];const mx=rk[0]?.t||1;
   const tLive=T&&T.rounds.find(r=>statusR(r)==='live');
   const ljs=G?jornadas().filter(j=>jStatus(j)==='done'):[];const lnx=G?jornadas().find(j=>jStatus(j)!=='done'):null;
-  const IND=[{t:'V Trofeo C.B. Gijón',d:'Prueba de ranking · Gijón',s:'done',l:'Finalizada'},T?{t:T.name,d:'Prueba de ranking · '+T.players.length+' inscritos',s:tLive?'live':'done',l:tLive?'En juego':'Finalizada',h:'#rondas'}:null,{t:'Trofeo de Reyes 3B',d:'Prueba de ranking · enero',s:'next',l:'Inscripción abierta'}].filter(Boolean);
+  const IND=indList();
   return `<div class="cols3 sec">
   <section id="convocatorias"><div class="sh"><h2>Convocatorias</h2></div><div class="box">${CONV.map(c=>`<div class="item conv"><b>${esc(c.t)}</b><span class="due">${esc(c.due)}</span><small style="grid-column:1/-1">${esc(c.d)}</small></div>`).join('')}</div><p class="legend">Contenido de ejemplo.</p></section>
-  <section id="calendario"><div class="sh"><h2>Próximas citas</h2>${G?'<a href="#liga-calendario">Liga completa</a>':''}</div><div class="box">${cal.slice(0,5).map(c=>{const [y,m,d]=c.iso.split('-').map(Number);return `<${c.h?'a href="'+c.h+'"':'div'} class="item cal"><span class="d">${d}<span>${MESES[m-1].slice(0,3)}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span></${c.h?'a':'div'}>`}).join('')||'<div class="item"><small>Sin citas próximas.</small></div>'}</div></section>
-  <section id="ranking"><div class="sh"><h2>Ranking regional</h2></div><div class="box">${rk.map((p,i)=>`<div class="item rk"><span class="p">${i+1}</span><b>${esc(p.name)}</b><span class="v">${p.t}</span><span class="b"><i style="width:${100*p.t/mx}%"></i></span></div>`).join('')}</div></section>
+  <section id="h-calendario"><div class="sh"><h2>Próximas citas</h2><a href="#calendario">Calendario ›</a></div><div class="box">${cal.slice(0,5).map(c=>{const [y,m,d]=c.iso.split('-').map(Number);return `<${c.h?'a href="'+c.h+'"':'div'} class="item cal"><span class="d">${d}<span>${MESES[m-1].slice(0,3)}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span></${c.h?'a':'div'}>`}).join('')||'<div class="item"><small>Sin citas próximas.</small></div>'}</div></section>
+  <section id="h-ranking"><div class="sh"><h2>Ranking regional</h2><a href="#ranking">Completo ›</a></div><div class="box">${rk.map((p,i)=>`<div class="item rk"><span class="p">${i+1}</span><b>${esc(p.name)}</b><span class="v">${p.t}</span><span class="b"><i style="width:${100*p.t/mx}%"></i></span></div>`).join('')}</div></section>
   </div>
-  <section id="competiciones" class="sec"><div class="sh"><h2>Competiciones · temporada 2026-27</h2></div><div class="cols2">
+  <section id="h-competiciones" class="sec"><div class="sh"><h2>Competiciones · temporada 2026-27</h2><a href="#competiciones">Todas ›</a></div><div class="cols2">
    <div class="box"><h3>Individual</h3>${IND.map(c=>`<${c.h?'a href="'+c.h+'"':'div'} class="item comp"><span><b>${esc(c.t)}</b><br><small>${esc(c.d)}</small></span><span class="tag st-${c.s}">${esc(c.l)}</span></${c.h?'a':'div'}>`).join('')}</div>
    ${G?`<a class="box" href="#liga-clasificacion" style="color:inherit;text-decoration:none;display:block"><h3>${esc(G.name.split('·')[0].trim())}</h3><p class="rmeta" style="margin:0 0 8px">${ljs.length} jornadas jugadas${lnx?' · próxima: '+esc(jTit(lnx))+', '+esc(fdateL((G.enc.find(e=>e.j===lnx)||{}).fecha)):''}</p><div class="scroll" style="border:0"><table class="mini"><thead><tr><th>Pos.</th><th class="l">Equipo</th><th>J</th><th>Parc.</th><th>Ptos.</th></tr></thead><tbody>${G.ceq.slice(0,5).map(c=>`<tr><td class="pos">${c.pos}</td><td class="l">${esc(c.eq)}</td><td>${c.j}</td><td>${c.fav}</td><td class="pts">${c.pts}</td></tr>`).join('')}</tbody></table></div><p class="legend" style="margin-bottom:12px">Actas, cruces, jugadores y calendario ›</p></a>`:''}
   </div></section>
@@ -481,22 +486,73 @@ function home(){
   <section id="reglamentos" class="sec"><div class="sh"><h2>Reglamentos y documentos</h2></div><div class="box docs">${DOCS.map(d=>`<div class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(d.u):'Externo'}</small></div>`).join('')}</div><p class="legend">Documentos de ejemplo.</p></section>`;
 }
 
+
+/* ---------------- páginas: competiciones, calendario, ranking ---------------- */
+const isoOf=(d,mes,y)=>{const mi=MESES.indexOf(String(mes).toLowerCase());return mi<0?null:`${y}-${String(mi+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+function tRange(){if(!T)return null;const m=T.sede.match(/del?\s+(\d+)\s+de\s+(\p{L}+)\s+al\s+(\d+)\s+de\s+(\p{L}+)\s+de\s+(\d{4})/u);if(!m)return null;
+  const y2=+m[5],y1=isoOf(m[1],m[2],y2)>isoOf(m[3],m[4],y2)?y2-1:y2;return [isoOf(m[1],m[2],y1),isoOf(m[3],m[4],y2)]}
+function indList(){
+  const tLive=T&&T.rounds.find(r=>statusR(r)==='live');const tDone=T&&T.rounds.length&&T.rounds.every(r=>statusR(r)==='done');
+  return [{t:'V Trofeo C.B. Gijón',d:'Prueba de ranking · Gijón',s:'done',l:'Finalizada'},
+    T?{t:T.name,d:'Prueba de ranking · '+(T.sede.split(' del ')[0]||'')+' · '+T.players.length+' inscritos',s:tLive?'live':tDone?'done':'next',l:tLive?'En juego':tDone?'Finalizada':'Próxima',h:'#rondas'}:null,
+    {t:'Trofeo de Reyes 3B',d:'Prueba de ranking · enero (ejemplo)',s:'next',l:'Inscripción abierta'},
+    {t:'Campeonato de Asturias 3B',d:'Individual · enero (ejemplo)',s:'next',l:'Próximo'}].filter(Boolean);
+}
+function calItems(){
+  const out=[];const rg=tRange();
+  if(T&&rg){const tLive=T.rounds.find(r=>statusR(r)==='live');const tDone=T.rounds.every(r=>statusR(r)==='done');
+    out.push({iso:rg[0],fin:rg[1],t:T.name,w:(T.sede.split(' del ')[0]||'')+' · prueba de ranking',h:'#rondas',st:tLive?'live':tDone?'done':'next'})}
+  if(G)for(const j of jornadas()){const es=G.enc.filter(x=>x.j===j);if(!es.length)continue;const st=jStatus(j);
+    out.push({iso:es[0].fecha,t:'Liga 3B · '+jTit(j),w:st==='done'?es.map(e=>{const r=encRes(e);return (G.AB[e.loc]||e.loc)+' '+r.l+'-'+r.v+' '+(G.AB[e.vis]||e.vis)}).join(' · '):(desc(j)?'Descansa '+(G.AB[desc(j)]||desc(j)):'Sedes de los clubes'),h:'#liga',j,st})}
+  out.push({iso:'2027-01-11',t:'Trofeo de Reyes 3B',w:'Prueba de ranking · ejemplo',st:'next'},{iso:'2027-01-23',t:'Campeonato de Asturias 3B',w:'Individual · ejemplo',st:'next'});
+  return out.filter(c=>c.iso).sort((a,b)=>a.iso<b.iso?-1:1);
+}
+const STL={done:'Jugada',live:'En juego',next:'Próxima',pend:'Próxima'};
+function vCal(){
+  const items=calItems();const groups={};for(const c of items){const k=c.iso.slice(0,7);(groups[k]=groups[k]||[]).push(c)}
+  return `<div class="rhead"><h2>Calendario de la temporada</h2><span class="rmeta">${items.length} citas · torneos y liga</span></div>
+  <div class="cols2">${Object.entries(groups).map(([k,cs])=>{const [y,m]=k.split('-').map(Number);
+    return `<div class="box"><h3>${title(MESES[m-1])} ${y}</h3>${cs.map(c=>{const [yy,mm,dd]=c.iso.split('-').map(Number);let sub=MESES[mm-1].slice(0,3);if(c.fin){const [,m2,d2]=c.fin.split('-').map(Number);sub+=' – '+d2+' '+MESES[m2-1].slice(0,3)}
+      return `<${c.h?`a href="${c.h}"${c.j?` data-j="${c.j}"`:''}`:'div'} class="item cal" style="grid-template-columns:4.2em minmax(0,1fr) auto"><span class="d">${dd}<span>${sub}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span><span class="tag st-${c.st==='pend'?'next':c.st}">${STL[c.st]||''}</span></${c.h?'a':'div'}>`}).join('')}</div>`}).join('')}</div>
+  <p class="legend">Las citas marcadas como ejemplo son ilustrativas; las del Memorial y la liga salen de sus Excel.</p>`;
+}
+let rkq='';
+function vRank(){
+  const rows=T?T.rk:[];const q=norm(rkq);
+  return `<div class="rhead"><h2>Ranking regional de tres bandas</h2><span class="rmeta">${rows.length} jugadores · suma de las seis últimas pruebas (A a F)</span></div>
+  <div class="search" style="max-width:360px;margin:0 0 14px"><input id="rkq" type="search" placeholder="Filtrar por nombre" value="${esc(rkq)}" aria-label="Filtrar ranking"></div>
+  <div class="scroll"><table><thead><tr><th>Pos.</th><th class="l">Jugador</th>${['A','B','C','D','E','F'].map(x=>`<th class="hide-s">${x}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${rows.map((p,i)=>({p,i})).filter(({p})=>!q||norm(p.name).includes(q)).map(({p,i})=>`<tr><td class="pos">${p.nw?'–':(i+1)+'º'}</td><td class="l nm"><button data-p="${esc(p.name)}">${esc(p.name)}</button>${p.nw?' <span class="tag">Nuevo</span>':''}</td>${p.pr.map(v=>`<td class="hide-s">${v??''}</td>`).join('')}<td class="pts">${p.nw?'':p.t}</td></tr>`).join('')}
+  </tbody></table></div><p class="legend">Fuente: tabla de ranking del Excel del torneo en curso. En el móvil se muestra solo el total.</p>`;
+}
+function vComp(){
+  const ljs=G?jornadas().filter(j=>jStatus(j)==='done'):[];const lnx=G?jornadas().find(j=>jStatus(j)!=='done'):null;
+  return `<div class="rhead"><h2>Temporada 2026-27</h2></div><div class="cols2">
+  <div class="box"><h3>Individual · pruebas de ranking</h3>${indList().map(c=>`<${c.h?'a href="'+c.h+'"':'div'} class="item comp"><span><b>${esc(c.t)}</b><br><small>${esc(c.d)}</small></span><span class="tag st-${c.s}">${esc(c.l)}</span></${c.h?'a':'div'}>`).join('')}</div>
+  <div class="box"><h3>Equipos</h3>${G?`<a class="item comp" href="#liga"><span><b>${esc(G.name.split('·')[0].trim())}</b><br><small>${ljs.length} jornadas jugadas${lnx?' · próxima: '+esc(jTit(lnx))+', '+esc(fdateL((G.enc.find(e=>e.j===lnx)||{}).fecha)):''}</small></span><span class="tag st-${lnx?'live':'done'}">${lnx?'En juego':'Finalizada'}</span></a>`:''}</div></div>`;
+}
+
 /* ---------------- router ---------------- */
 const view=document.getElementById('view');
-const HOME=['inicio','competiciones','calendario','ranking','convocatorias','noticias','reglamentos'];
+const HOME=['inicio','convocatorias','noticias','reglamentos'];
+const PAGES={competiciones:['Competiciones','Pruebas individuales y liga por equipos de la temporada 2026-27.',()=>vComp()],calendario:['Calendario','Torneos y jornadas de liga de la temporada, con sus resultados.',()=>vCal()],ranking:['Ranking','Ranking regional de tres bandas.',()=>vRank()]};
 const TT=[['rondas','Rondas'],['clasificacion','Clasificación'],['inscritos','Inscritos']];
 const LT=[['liga','Jornadas'],['liga-clasificacion','Clasificación'],['liga-jugadores','Jugadores'],['liga-calendario','Calendario']];
 let lastHome=null;
 function render(){
   const h=location.hash.slice(1);
-  const isT=TT.some(x=>x[0]===h)&&T,isL=LT.some(x=>x[0]===h)&&G;
-  const s=isT?'competiciones':isL?'liga':(HOME.includes(h)?h:'inicio');
+  const isT=TT.some(x=>x[0]===h)&&T,isL=LT.some(x=>x[0]===h)&&G,isP=!!PAGES[h];
+  const s=isT?'competiciones':isL?'liga':isP?h:(HOME.includes(h)?h:'inicio');
   document.querySelectorAll('.site a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===s));
-  document.getElementById('hero-home').style.display=isT||isL?'none':'';
+  document.getElementById('hero-home').style.display=isT||isL||isP?'none':'';
+  document.getElementById('hero-p').style.display=isP?'':'none';
   document.getElementById('hero-t').style.display=isT?'':'none';
   document.getElementById('hero-l').style.display=isL?'':'none';
   document.getElementById('tabs').style.display=isT||isL?'':'none';
-  if(isT||isL){
+  if(isP){
+    document.getElementById('p-tit').textContent=PAGES[h][0];document.getElementById('p-sub').textContent=PAGES[h][1];
+    view.innerHTML=PAGES[h][2]();if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
+  }else if(isT||isL){
     document.getElementById('tabset').innerHTML=(isT?TT:LT).map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('');
     view.innerHTML=isT?(h==='rondas'?vRondas():h==='clasificacion'?vTClas():vInscritos()):(h==='liga'?vLiga():h==='liga-clasificacion'?vLClas():h==='liga-jugadores'?vLJug():vLCal());
     if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
@@ -523,6 +579,7 @@ q.addEventListener('input',()=>{
 hits.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;hl=b.dataset.p;hits.style.display='none';q.value=hl;render();openP(hl)});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))hits.style.display='none'});
 window.addEventListener('hashchange',render);
+view.addEventListener('input',e=>{if(e.target.id==='rkq'){rkq=e.target.value;const pos=e.target.selectionStart;render();const i=document.getElementById('rkq');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
 const sv=document.querySelector('.strip svg');const fit=()=>sv.setAttribute('preserveAspectRatio',sv.clientWidth>=700?'xMidYMid meet':'xMidYMid slice');const ro=new ResizeObserver(fit);ro.observe(sv);
 {const g=document.getElementById('dia');let s='';for(let i=1;i<8;i++){const x=196+i*101;s+=`<circle cx="${x}" cy="10" r="3"/><circle cx="${x}" cy="300" r="3"/>`}for(let i=1;i<4;i++){const y=36+i*59.5;s+=`<circle cx="166" cy="${y}" r="3"/><circle cx="1034" cy="${y}" r="3"/>`}g.innerHTML=s}
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
