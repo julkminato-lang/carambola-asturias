@@ -1,0 +1,3 @@
+tor|gijon|data/trofeo-gijon-2026.txt
+tor|memorial|data/memorial-2026.txt
+liga|data/liga-3b-2026-27.txt
