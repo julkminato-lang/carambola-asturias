@@ -370,7 +370,7 @@ function buildT(R,id){
   const day=s=>{const m=String(s||'').match(/^(\p{L}+)\s+(\d+)/u);return m?title(m[1]).slice(0,3)+' '+m[2]:String(s||'')};
   const matches=(R.par||[]).map(f=>{const a=+f[2],b=+f[3];const ca=f[6],cb=f[7];let wo=num(f[12]);
     if(/^w\.?o\.?$/i.test(ca))wo=a;if(/^w\.?o\.?$/i.test(cb))wo=b;
-    return {r:f[0],p:+f[1],a,b,day:day(f[4]),h:f[5].replace(/\s*H$/i,''),ca:num(ca),cb:num(cb),e:num(f[8]),sa:num(f[9]),sb:num(f[10]),w:num(f[11]),wo,woj:f[13]==='1'}});
+    return {r:f[0],p:+f[1],a,b,day:day(f[4]),dn:dnum(f[4]),hm:hmin(f[5]),h:f[5].replace(/\s*H$/i,''),ca:num(ca),cb:num(cb),e:num(f[8]),sa:num(f[9]),sb:num(f[10]),w:num(f[11]),wo,woj:f[13]==='1'}});
   const rounds=(R.ron||[]).map(f=>f[0]);
   const clas={};for(const f of R.cla||[]){(clas[f[0]]=clas[f[0]]||[]).push({o:+f[1],win:f[2]==='1',n:+f[3],sm:num(f[4])})}
   for(const r in clas)for(const c of clas[r]){const m=matches.find(x=>x.r===r&&(x.a===c.n||x.b===c.n));if(m){const car=m.a===c.n?m.ca:m.cb;c.prom=car!=null&&m.e?car/m.e:null}}
@@ -385,7 +385,10 @@ function buildT(R,id){
   return {id,cur:null,short:(meta[0]||'Prueba').replace(/^[IVXLC]+\s+/,''),name:meta[0]||'Prueba de ranking',sub:meta[1]||'',sede:meta[2]||'',upd:meta[4]||'',players,P,matches,rounds,clas,gen,pts,ENTRY,rk,camp};
 }
 const nmT=n=>T.P[n]?T.P[n].name:'';
-const byR=r=>T.matches.filter(m=>m.r===r).sort((a,b)=>a.p-b.p);
+const dnum=s=>{const m=String(s||'').trim().match(/(\d+)$/);return m?+m[1]:1e9};
+const hmin=s=>{const t=String(s||'').trim();if(/^0?\.\d+$/.test(t))return Math.round(+t*1440);const m=t.match(/(\d{1,2})[:.](\d{2})/);return m?+m[1]*60+ +m[2]:1e9};
+// Partidas de una ronda: por día, hora y nº de partida (si la ronda cambia de mes, 30 → 1, mantiene el orden)
+const byR=r=>{const ms=T.matches.filter(m=>m.r===r);const ds=ms.map(m=>m.dn).filter(d=>d<32);const wrap=ds.length>0&&Math.max(...ds)-Math.min(...ds)>15;const k=m=>m.dn+(wrap&&m.dn<16?31:0);return ms.sort((a,b)=>k(a)-k(b)||a.hm-b.hm||a.p-b.p)};
 const played=m=>m.w!=null;
 const statusR=r=>{const ms=byR(r);if(!ms.length)return 'pend';const d=ms.filter(played).length;return d===ms.length?'done':'live'};
 let hl=null;
