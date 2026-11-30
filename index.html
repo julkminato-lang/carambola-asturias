@@ -105,6 +105,8 @@ a.brand{color:#fff;text-decoration:none}
 .site a{white-space:nowrap;flex:none}
 .top{flex-direction:column;align-items:stretch}
 @media(min-width:1000px){.top{flex-direction:row;align-items:center}}
+/* Móvil: menú en tarjetas, hileras de 4 (Inicio ya está en el nombre de la web) */
+@media(max-width:700px){.site{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding-bottom:2px}.site a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:8px 4px;border-radius:10px;background:#fff;color:#006BB0;opacity:1;font-size:12.5px;line-height:1.15;white-space:normal;-webkit-hyphens:manual;hyphens:manual;box-shadow:0 1px 3px rgba(0,10,22,.3)}.site a[aria-current]{background:#FDE467;color:#000A16}.site a[data-s=inicio]{display:none}}
 .crumb{display:inline-block;color:#fff;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:10px;opacity:.9}
 .crumb:hover{text-decoration:underline}
 .live{display:block;background:#fff;color:#06131C;text-decoration:none;border-radius:12px;padding:16px 18px;width:min(100%,400px);box-shadow:0 6px 20px rgba(0,40,80,.25)}
@@ -251,14 +253,14 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
     <a class="brand" href="#inicio">Carambola Asturias <span>· Federación de Billar</span></a>
     <nav class="site" aria-label="Secciones de carambola">
       <a href="#inicio" data-s="inicio">Inicio</a>
-      <a href="#competiciones" data-s="competiciones">Competiciones</a>
+      <a href="#competiciones" data-s="competiciones">Compe&shy;ticiones</a>
       <a href="#liga" data-s="liga">Liga 3B</a>
-      <a href="#jugadores" data-s="jugadores">Jugadores</a>
-      <a href="#calendario" data-s="calendario">Calendario</a>
+      <a href="#jugadores" data-s="jugadores">Juga&shy;dores</a>
+      <a href="#calendario" data-s="calendario">Calen&shy;dario</a>
       <a href="#ranking" data-s="ranking">Ranking</a>
-      <a href="#convocatorias" data-s="convocatorias">Convocatorias</a>
+      <a href="#convocatorias" data-s="convocatorias">Convo&shy;catorias</a>
       <a href="#noticias" data-s="noticias">Noticias</a>
-      <a href="#reglamentos" data-s="reglamentos">Reglamentos</a>
+      <a href="#reglamentos" data-s="reglamentos">Regla&shy;mentos</a>
     </nav>
   </div>
   <div class="wrap hero" id="hero-home">
