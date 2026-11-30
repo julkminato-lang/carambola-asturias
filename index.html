@@ -141,6 +141,8 @@ a.item:hover b{color:var(--cloth)}
 .st-live{background:var(--gold);color:#06131C}.st-done{background:var(--chip);color:var(--mute)}.st-next{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .mini td,.mini th{padding:7px 6px}
 .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.due.off{background:var(--line);color:var(--mute)}
+details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--cloth);font-weight:600;padding:6px 0;min-height:44px;display:flex;align-items:center}details.more .box,details.more .news{margin-top:6px}
 .nw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .nw b{font:600 18px/1.25 Lexend,system-ui,sans-serif}
 .nw small{color:var(--mute)}
@@ -523,8 +525,23 @@ function openP(name){
 const closeP=()=>document.getElementById('ov').classList.remove('on');
 
 /* ---------------- portada ---------------- */
-const CONV=[{t:'Trofeo de Reyes 3B · prueba de ranking',d:'Inscripción abierta a jugadores con licencia en vigor.',due:'Cierra 18 dic'},{t:'Campeonato de Asturias de tres bandas',d:'Clasificatorio para el Campeonato de España individual.',due:'Cierra 8 ene'},{t:'Reunión de delegados · Liga por equipos',d:'Calendario de la segunda vuelta y aplazamientos.',due:'Jue 10 dic · 20:00'}];
-const NEWS=[{f:'27 nov',c:'Torneos',t:'Memorial Conrado Suárez: en marcha la 4ª ronda',p:'Los ocho ganadores de la 3ª ronda se miden a los números 17 a 24.',h:'#rondas'},{f:'14 nov',c:'Liga',t:'RGCC «A» lidera tras la tercera jornada',p:'Pleno de victorias y 20 puntos parciales para el equipo de Gijón.',h:'#liga-clasificacion'},{f:'18 nov',c:'Federación',t:'Nueva web de resultados de carambola',p:'Cuadros, clasificaciones y ranking se publican la misma noche de cada jornada.'}];
+let CONV=[{t:'Trofeo de Reyes 3B · prueba de ranking',d:'Inscripción abierta a jugadores con licencia en vigor.',due:'Cierra 18 dic'},{t:'Campeonato de Asturias de tres bandas',d:'Clasificatorio para el Campeonato de España individual.',due:'Cierra 8 ene'},{t:'Reunión de delegados · Liga por equipos',d:'Calendario de la segunda vuelta y aplazamientos.',due:'Jue 10 dic · 20:00'}];
+let NEWS=[{f:'27 nov',c:'Torneos',t:'Memorial Conrado Suárez: en marcha la 4ª ronda',p:'Los ocho ganadores de la 3ª ronda se miden a los números 17 a 24.',h:'#rondas'},{f:'14 nov',c:'Liga',t:'RGCC «A» lidera tras la tercera jornada',p:'Pleno de victorias y 20 puntos parciales para el equipo de Gijón.',h:'#liga-clasificacion'},{f:'18 nov',c:'Federación',t:'Nueva web de resultados de carambola',p:'Cuadros, clasificaciones y ranking se publican la misma noche de cada jornada.'}];
+let CONV_EJ=true,NEWS_EJ=true,CONVS=[],NOTS=[];
+/* data/portada.txt
+   conv|publicada|cierre|título|descripción|enlace|competición   → convocatoria: sale en Convocatorias hasta el cierre y como noticia desde que se publica
+   not|fecha|sección|titular|resumen|enlace                       → noticia                                                     */
+const isoD=v=>{v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+const dCorta=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);return d+' '+MESES[m-1].slice(0,3)};
+const HOY=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function portada(txt){const L=parse0(txt);
+  CONVS=L.filter(f=>f[0]==='conv'&&f[3]).map(f=>({pub:isoD(f[1]),cie:isoD(f[2]),t:f[3],d:f[4]||'',h:f[5]||'',id:(f[6]||'').toLowerCase()})).sort((a,b)=>b.pub.localeCompare(a.pub));
+  NOTS=L.filter(f=>f[0]==='not'&&f[3]).map(f=>({iso:isoD(f[1]),c:f[2]||'',t:f[3],p:f[4]||'',h:f[5]||''}));
+  const nw=[...NOTS,...CONVS.map(c=>({iso:c.pub,c:'Convocatoria',t:'Convocatoria: '+c.t,p:c.d,h:c.h}))].sort((a,b)=>b.iso.localeCompare(a.iso)).map(n=>({...n,f:dCorta(n.iso)}));
+  if(CONVS.length)CONV_EJ=false;if(nw.length){NEWS=nw;NEWS_EJ=false}}
+const convDe=id=>CONVS.find(c=>c.id===id&&c.h);
+const parse0=txt=>txt.split(/\r?\n/).map(l=>l.trim().replace(/^"(.*)"$/,'$1').replace(/""/g,'"')).filter(l=>l&&!l.startsWith('#')).map(l=>l.split('|').map(x=>x.trim()));
+const lnk=h=>/\.pdf$/i.test(h)||/^https?:/i.test(h)?' target="_blank" rel="noopener"':'';
 const DOCS=[{t:'Reglamento de pruebas de ranking 3B',d:'Cuadro, cruces, W.O. y desempates',u:'nov 2026'},{t:'Sistema de puntuación del ranking',d:'Puntos por puesto y W.O. sin justificar',u:'nov 2026'},{t:'Normas de la liga por equipos 3B',d:'Partido, incomparecencias y alineación indebida',u:'sep 2026'},{t:'Calendario de la temporada 2026-27',d:'Pruebas individuales y jornadas de liga',u:'sep 2026'},{t:'Hoja de inscripción en pruebas',d:'Para clubes y jugadores',u:'sep 2026'},{t:'Reglamento general de carambola',d:'Real Federación Española de Billar',u:'',ext:true}];
 function liveCard(){
   const lt=mainT();if(!lt)return '';const r=tLiveR(lt);if(!r)return '';document.getElementById('live').href='#'+lt.id+'-rondas';return withT(lt,()=>{const ms=byR(r),done=ms.filter(played).length,nx=ms.find(m=>!played(m));
@@ -537,7 +554,10 @@ function home(){
   const ljs=G?jornadas().filter(j=>jStatus(j)==='done'):[];const lnx=G?jornadas().find(j=>jStatus(j)!=='done'):null;
   const IND=indList();
   return `<div class="cols3 sec">
-  <section id="convocatorias"><div class="sh"><h2>Convocatorias</h2></div><div class="box">${CONV.map(c=>`<div class="item conv"><b>${esc(c.t)}</b><span class="due">${esc(c.due)}</span><small style="grid-column:1/-1">${esc(c.d)}</small></div>`).join('')}</div><p class="legend">Contenido de ejemplo.</p></section>
+  <section id="convocatorias"><div class="sh"><h2>Convocatorias</h2></div>${(()=>{const ci=c=>`<${c.h?'a href="'+esc(c.h)+'"'+lnk(c.h):'div'} class="item conv"><b>${esc(c.t)}</b>${c.due?`<span class="due${c.off?' off':''}">${esc(c.due)}</span>`:''}<small style="grid-column:1/-1">${esc(c.d)}${c.h&&/\.pdf$/i.test(c.h)?' · <u>Ver convocatoria (PDF)</u>':''}</small></${c.h?'a':'div'}>`;
+    if(CONV_EJ)return `<div class="box">${CONV.map(ci).join('')}</div><p class="legend">Contenido de ejemplo.</p>`;
+    const hoy=HOY(),ab=CONVS.filter(c=>!c.cie||c.cie>=hoy),an=CONVS.filter(c=>c.cie&&c.cie<hoy);
+    return `<div class="box">${ab.length?ab.map(c=>ci({...c,due:c.cie?'Cierra '+dCorta(c.cie):''})).join(''):'<div class="item"><small>No hay convocatorias con la inscripción abierta.</small></div>'}</div>${an.length?`<details class="more"><summary>Convocatorias anteriores (${an.length})</summary><div class="box">${an.map(c=>ci({...c,due:'Cerrada',off:1})).join('')}</div></details>`:''}`})()}</section>
   <section id="h-calendario"><div class="sh"><h2>Próximas citas</h2><a href="#calendario">Calendario ›</a></div><div class="box">${cal.slice(0,5).map(c=>{const [y,m,d]=c.iso.split('-').map(Number);return `<${c.h?'a href="'+c.h+'"':'div'} class="item cal"><span class="d">${d}<span>${MESES[m-1].slice(0,3)}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span></${c.h?'a':'div'}>`}).join('')||'<div class="item"><small>Sin citas próximas.</small></div>'}</div></section>
   <section id="h-ranking"><div class="sh"><h2>Ranking regional</h2><a href="#ranking">Completo ›</a></div><div class="box">${rk.map((p,i)=>`<div class="item rk"><span class="p">${i+1}</span><b>${esc(p.name)}</b><span class="v">${p.t}</span><span class="b"><i style="width:${100*p.t/mx}%"></i></span></div>`).join('')}</div></section>
   </div>
@@ -545,7 +565,8 @@ function home(){
    <div class="box"><h3>Individual</h3>${IND.map(c=>`<${c.h?'a href="'+c.h+'"':'div'} class="item comp"><span><b>${esc(c.t)}</b><br><small>${esc(c.d)}</small></span><span class="tag st-${c.s}">${esc(c.l)}</span></${c.h?'a':'div'}>`).join('')}</div>
    ${G?`<a class="box" href="#liga-clasificacion" style="color:inherit;text-decoration:none;display:block"><h3>${esc(G.name.split('·')[0].trim())}</h3><p class="rmeta" style="margin:0 0 8px">${ljs.length} jornadas jugadas${lnx?' · próxima: '+esc(jTit(lnx))+', '+esc(fdateL((G.enc.find(e=>e.j===lnx)||{}).fecha)):''}</p><div class="scroll" style="border:0"><table class="mini"><thead><tr><th>Pos.</th><th class="l">Equipo</th><th>J</th><th>Parc.</th><th>Ptos.</th></tr></thead><tbody>${G.ceq.slice(0,5).map(c=>`<tr><td class="pos">${c.pos}</td><td class="l">${esc(c.eq)}</td><td>${c.j}</td><td>${c.fav}</td><td class="pts">${c.pts}</td></tr>`).join('')}</tbody></table></div><p class="legend" style="margin-bottom:12px">Actas, cruces, jugadores y calendario ›</p></a>`:''}
   </div></section>
-  <section id="noticias" class="sec"><div class="sh"><h2>Noticias</h2><a href="https://billarasturias.com">En billarasturias.com</a></div><div class="news">${NEWS.map(n=>`<${n.h?'a href="'+n.h+'"':'article'} class="nw"><small>${esc(n.f)} · ${esc(n.c)}</small><b>${esc(n.t)}</b><p>${esc(n.p)}</p></${n.h?'a':'article'}>`).join('')}</div><p class="legend">Contenido de ejemplo.</p></section>
+  <section id="noticias" class="sec"><div class="sh"><h2>Noticias</h2><a href="https://billarasturias.com">En billarasturias.com</a></div>${(()=>{const nc=n=>`<${n.h?'a href="'+esc(n.h)+'"'+lnk(n.h):'article'} class="nw"><small>${esc([n.f,n.c].filter(Boolean).join(' · '))}</small><b>${esc(n.t)}</b><p>${esc(n.p)}</p></${n.h?'a':'article'}>`;
+    return `<div class="news">${NEWS.slice(0,3).map(nc).join('')}</div>${NEWS.length>3?`<details class="more"><summary>Más noticias (${NEWS.length-3})</summary><div class="news">${NEWS.slice(3).map(nc).join('')}</div></details>`:''}${NEWS_EJ?'<p class="legend">Contenido de ejemplo.</p>':''}`})()}</section>
   <section id="reglamentos" class="sec"><div class="sh"><h2>Reglamentos y documentos</h2></div><div class="box docs">${DOCS.map(d=>`<div class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(d.u):'Externo'}</small></div>`).join('')}</div><p class="legend">Documentos de ejemplo.</p></section>`;
 }
 
@@ -750,6 +771,7 @@ function render(){
     view.innerHTML=PAGES[h][2]();if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
   }else if(isT||isL){
     document.getElementById('tabset').innerHTML=isT?TT.map(([k,t])=>`<a href="#${T.id}-${k}"${k===tk?' aria-current="page"':''}>${t}</a>`).join(''):LT.map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('');
+    if(isT){const cv=convDe(T.id);if(cv)document.getElementById('tabset').innerHTML+=`<a href="${esc(cv.h)}"${lnk(cv.h)}>Convocatoria (PDF)</a>`}
     view.innerHTML=isT?(tk==='rondas'?vRondas():tk==='clasificacion'?vTClas():vInscritos()):(h==='liga'?vLiga():h==='liga-clasificacion'?vLClas():h==='liga-jugadores'?vLJug():vLCal());
     if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
   }else{
@@ -786,10 +808,11 @@ const sv=document.querySelector('.strip svg');const fit=()=>sv.setAttribute('pre
 {const g=document.getElementById('dia');let s='';for(let i=1;i<8;i++){const x=196+i*101;s+=`<circle cx="${x}" cy="10" r="3"/><circle cx="${x}" cy="300" r="3"/>`}for(let i=1;i<4;i++){const y=36+i*59.5;s+=`<circle cx="166" cy="${y}" r="3"/><circle cx="1034" cy="${y}" r="3"/>`}g.innerHTML=s}
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 const DEF='tor|memorial|data/memorial-2026.txt\nliga|data/liga-3b-2026-27.txt';
+const portadaP=load('data/portada.txt').then(portada).catch(()=>{});
 load('data/temporada.txt').catch(()=>DEF).then(man=>{
   const items=man.split(/\r?\n/).map(l=>l.trim().split('|')).filter(f=>f[0]==='tor'||f[0]==='liga');
   return Promise.allSettled(items.map(f=>load(f[0]==='tor'?f[2]:f[1]).then(txt=>({f,txt}))));
-}).then(res=>{
+}).then(res=>portadaP.then(()=>res)).then(res=>{
   for(const x of res){if(x.status!=='fulfilled')continue;const {f,txt}=x.value;
     try{if(f[0]==='tor')TS.push(buildT(parse(txt),f[1]));else G=buildL(parse(txt))}catch(err){console.error(err)}}
   for(const t of TS)if(t.rk.length)RK=t.rk;
@@ -797,7 +820,7 @@ load('data/temporada.txt').catch(()=>DEF).then(man=>{
   if(T)tfacts();if(G)lfacts();buildM();
   document.getElementById('live').innerHTML=liveCard()||'<span class="k">Temporada 2026-27</span><strong>Carambola Asturias</strong><span class="go">Competiciones ›</span>';
   const up=[...TS.map(t=>t.upd?t.short+' '+t.upd:''),G&&G.upd?'liga '+G.upd:''].filter(Boolean).join(' · ');
-  if(up)document.getElementById('foot-note').textContent='Datos publicados desde los Excel ('+up+'). Convocatorias, noticias y documentos son contenido de ejemplo.';
+  if(up)document.getElementById('foot-note').textContent='Datos publicados desde los Excel ('+up+').'+(CONV_EJ||NEWS_EJ?' Hay contenido de ejemplo en la portada.':'');
   if(!TS.length&&!G)view.innerHTML='<div class="err"><b>No se han podido cargar los datos.</b><br><span class="dim">Comprueba que existen los ficheros de la carpeta data.</span></div>';
   else{lastHome=null;render()}
 });
