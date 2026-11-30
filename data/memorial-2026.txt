@@ -1,4 +1,4 @@
-meta|XVI Memorial Conrado Suárez|Tres bandas · prueba de ranking|Gijón del 23 de Noviembre al 4 de Diciembre de 2026|Orlando Vázquez|2026-11-28 22:30
+meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-11-30 21:53
 ron|PREVIAS
 ron|1ª RONDA
 ron|2ª RONDA
@@ -62,7 +62,7 @@ jug|50|José Alberto Flórez|0
 jug|51|Fernando Dominguez|0
 jug|52|Felix Arboleya|0
 jug|53|Gonzalo Fernández|0
-jug|54|Rafael Carril|0
+jug|54|Rafael Carril|1
 jug|55|Julio Ordieres|1
 jug|56|Brian A. Guantivar|1
 jug|57|Juan Zurrozua|1
@@ -91,14 +91,22 @@ par|3ª RONDA|5|29|38|JUEVES 26|16:15 H|24|20|50|5|4|29||0
 par|3ª RONDA|6|30|42|JUEVES 26|18:15 H|17|15|50|3|2|30||0
 par|3ª RONDA|7|31|46|JUEVES 26|16:15 H|19|19|50|3|4|46||0
 par|3ª RONDA|8|32|34|JUEVES 26|16:15 H|13|31|50|4|4|34||0
-par|4ª RONDA|1|17|30|LUNES 30|16:15 H||||||||0
-par|4ª RONDA|2|18|46|LUNES 30|18:15 H||||||||0
-par|4ª RONDA|3|19|27|LUNES 30|18:15 H||||||||0
-par|4ª RONDA|4|20|28|LUNES 30|16:15 H||||||||0
-par|4ª RONDA|5|21|29|LUNES 30|18:15 H||||||||0
-par|4ª RONDA|6|22|26|LUNES 30|16:15 H||||||||0
-par|4ª RONDA|7|23|36|LUNES 30|18:15 H||||||||0
-par|4ª RONDA|8|24|34|LUNES 30|16:15 H||||||||0
+par|4ª RONDA|1|17|30|LUNES 30|16:15 H|8|10|50|2|2|30||0
+par|4ª RONDA|2|18|46|LUNES 30|18:15 H|22|34|50|3|5|46||0
+par|4ª RONDA|3|19|27|LUNES 30|18:15 H|18|32|50|3|6|27||0
+par|4ª RONDA|4|20|28|LUNES 30|16:15 H|28|15|50|3|3|20||0
+par|4ª RONDA|5|21|29|LUNES 30|18:15 H|26|10|50|3|1|21||0
+par|4ª RONDA|6|22|26|LUNES 30|16:15 H|16|14|50|4|3|22||0
+par|4ª RONDA|7|23|36|LUNES 30|18:15 H|24|14|50|4|3|23||0
+par|4ª RONDA|8|24|34|LUNES 30|16:15 H|11|37|50|2|4|34||0
+par|5ª RONDA|1|9|30|MARTES 31|18:15 H||||||||0
+par|5ª RONDA|2|10|22|MARTES 31|18:15 H||||||||0
+par|5ª RONDA|3|11|23|MARTES 31|16:15 H||||||||0
+par|5ª RONDA|4|12|21|MARTES 31|18:15 H||||||||0
+par|5ª RONDA|5|13|20|MARTES 31|16:15 H||||||||0
+par|5ª RONDA|6|14|27|MARTES 31|18:15 H||||||||0
+par|5ª RONDA|7|15|46|MARTES 31|16:15 H||||||||0
+par|5ª RONDA|8|16|34|MARTES 31|16:15 H||||||||0
 cla|PREVIAS|1|1|57|2
 cla|PREVIAS|2||56|2
 cla|1ª RONDA|1|1|57|3
@@ -149,6 +157,30 @@ cla|3ª RONDA|13||32|4
 cla|3ª RONDA|14||40|3
 cla|3ª RONDA|15||33|2
 cla|3ª RONDA|16||37|2
+cla|4ª RONDA|1|1|34|4
+cla|4ª RONDA|2|1|46|5
+cla|4ª RONDA|3|1|27|6
+cla|4ª RONDA|4|1|20|3
+cla|4ª RONDA|5|1|21|3
+cla|4ª RONDA|6|1|23|4
+cla|4ª RONDA|7|1|22|4
+cla|4ª RONDA|8|1|30|2
+cla|4ª RONDA|9||18|3
+cla|4ª RONDA|10||19|3
+cla|4ª RONDA|11||28|3
+cla|4ª RONDA|12||26|3
+cla|4ª RONDA|13||36|3
+cla|4ª RONDA|14||24|2
+cla|4ª RONDA|15||29|1
+cla|4ª RONDA|16||17|2
+gen|25|Raúl Hoyos Laguna|1|0|22|50|440|3|52
+gen|26|Manuel García García|1|0|18|50|360|3|51
+gen|27|Francisco Estrada|2|1|39|100|480|3|50
+gen|28|Laureano Roza|2|1|40|100|520|3|49
+gen|29|Enrique Fdez. García|3|2|59|150|580|4|48
+gen|30|José Mª Rozada|1|0|11|50|220|2|47
+gen|31|Javier Alonso Ortego|2|1|34|100|480|5|46
+gen|32|Victor Delgado|1|0|8|50|160|2|45
 gen|33|Antonio Rodriguez|2|1|41|100|420|4|42
 gen|34|Manuel Martínez Chaveli|1|0|19|50|380|3|41
 gen|35|Javier Antolín|1|0|18|50|360|2|40
@@ -233,6 +265,10 @@ pto|56|18
 pto|57|-20
 pto|58|18
 pto|59|18
+pto|60|18
+pto|61|18
+pto|62|18
+pto|63|18
 rk|José Ruiz|567|77|100|100|100|90|100
 rk|Benedicto Conlledo|538|90|83|90|85|100|90
 rk|Orlando Vázquez|507|100|90|78|77|85|77
@@ -281,8 +317,8 @@ rk|Jesús Losa|124|29|0|31|32|0|32
 rk|Jaime Glez. Del Campo|120|40|0|-20|31|18|51
 rk|Luis Orea|110|0|36|46|28|0|0
 rk|Santos Romero|105|20|26|21|0|38|0
-rk|Santiago Caballero|83|0|0|0|21|0|62
 rk|José Fco. Alv. Gayo|83|35|0|-20|20|20|28
+rk|Santiago Caballero|83|0|0|0|21|0|62
 rk|José Manuel Rodriguez|80|0|0|0|19|21|40
 rk|Bernardo Gutierrez|74|0|27|47|0|0|0
 rk|José Francisco Pérez|72|0|31|-20|25|0|36
@@ -308,7 +344,7 @@ rk|José Mª Serrano|18|18|0|0|0|0|0
 rk|Gonzalo Fernández|18|0|0|0|0|18|0
 rk|Esteban Rodriguez|0|0|0|0|0|0|0
 rk|Herminio Glez. Vallina|-20|-20|0|0|0|0|0
-rk|Rafael Carril|0||||||
+rk|Rafael Carril|||||||
 rk|Julio Ordieres|||||||
 rk|Brian A. Guantivar|||||||
 rk|Juan Zurrozua|||||||
