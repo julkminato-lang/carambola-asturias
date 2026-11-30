@@ -141,6 +141,8 @@ a.item:hover b{color:var(--cloth)}
 .st-live{background:var(--gold);color:#06131C}.st-done{background:var(--chip);color:var(--mute)}.st-next{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .mini td,.mini th{padding:7px 6px}
 .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st-res{background:var(--chip);color:var(--mute)}.item.res b{color:var(--mute);font-weight:500}
+.item.per{background:var(--chip);font-style:italic}.item.per .d{color:var(--mute)}.item.ast{box-shadow:inset 3px 0 0 var(--cloth)}.box.pasado{opacity:.72}
 .due.off{background:var(--line);color:var(--mute)}
 details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--cloth);font-weight:600;padding:6px 0;min-height:44px;display:flex;align-items:center}details.more .box,details.more .news{margin-top:6px}
 .nw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
@@ -540,6 +542,15 @@ function portada(txt){const L=parse0(txt);
   const nw=[...NOTS,...CONVS.map(c=>({iso:c.pub,c:'Convocatoria',t:'Convocatoria: '+c.t,p:c.d,h:c.h}))].sort((a,b)=>b.iso.localeCompare(a.iso)).map(n=>({...n,f:dCorta(n.iso)}));
   if(CONVS.length)CONV_EJ=false;if(nw.length){NEWS=nw;NEWS_EJ=false}}
 const convDe=id=>CONVS.find(c=>c.id===id&&c.h);
+/* data/calendario.txt (sale de la hoja PUBLICAR del Excel del calendario)
+   meta|título|pdf   ·   cal|desde|hasta|ámbito|competición|sede|id web|nota
+   Las pruebas con fichero propio (id en temporada.txt) y la liga cargada usan las fechas de sus Excel. */
+let CALS=[],CAL_META=null,calScope='asturias';
+const AMB={'ASTURIAS':'Asturias','RESERVADA':'Asturias','LIGA 3B':'Liga 3B','LIGA LIBRE':'Liga libre','LIGA NACIONAL':'Liga Nacional','ESPAÑA':'España','INTERNACIONAL':'Internacional','PERIODO':''};
+const REG=a=>a==='ASTURIAS'||a==='RESERVADA'||a==='LIGA 3B'||a==='LIGA LIBRE';
+function calendario(txt){const L=parse0(txt);const m=L.find(f=>f[0]==='meta');if(m)CAL_META={t:m[1]||'',pdf:m[2]||''};
+  CALS=L.filter(f=>f[0]==='cal'&&isoD(f[1])&&f[4]).map(f=>({d:isoD(f[1]),h:isoD(f[2])||isoD(f[1]),a:(f[3]||'').toUpperCase(),t:f[4],s:f[5]||'',id:(f[6]||'').toLowerCase(),n:f[7]||''}))}
+const calSt=(d,h)=>{const hoy=HOY();return h<hoy?'done':d<=hoy?'live':'next'};
 const parse0=txt=>txt.split(/\r?\n/).map(l=>l.trim().replace(/^"(.*)"$/,'$1').replace(/""/g,'"')).filter(l=>l&&!l.startsWith('#')).map(l=>l.split('|').map(x=>x.trim()));
 const lnk=h=>/\.pdf$/i.test(h)||/^https?:/i.test(h)?' target="_blank" rel="noopener"':'';
 const DOCS=[{t:'Reglamento de pruebas de ranking 3B',d:'Cuadro, cruces, W.O. y desempates',u:'nov 2026'},{t:'Sistema de puntuación del ranking',d:'Puntos por puesto y W.O. sin justificar',u:'nov 2026'},{t:'Normas de la liga por equipos 3B',d:'Partido, incomparecencias y alineación indebida',u:'sep 2026'},{t:'Calendario de la temporada 2026-27',d:'Pruebas individuales y jornadas de liga',u:'sep 2026'},{t:'Hoja de inscripción en pruebas',d:'Para clubes y jugadores',u:'sep 2026'},{t:'Reglamento general de carambola',d:'Real Federación Española de Billar',u:'',ext:true}];
@@ -549,7 +560,7 @@ function liveCard(){
 }
 function home(){
   const today=new Date().toISOString().slice(0,10);
-  const cal=calItems().filter(c=>(c.fin||c.iso)>=today&&c.st!=='done');
+  const cal=calItems().filter(c=>REG(c.amb)&&!c.res&&(c.fin||c.iso)>=today&&c.st!=='done');
   const rk=RK.slice(0,8);const mx=rk[0]?.t||1;
   const ljs=G?jornadas().filter(j=>jStatus(j)==='done'):[];const lnx=G?jornadas().find(j=>jStatus(j)!=='done'):null;
   const IND=indList();
@@ -578,26 +589,33 @@ function tRange(){if(!T)return null;const m=T.sede.match(/del?\s+(\d+)\s+de\s+(\
 function indList(){
   return [...TS.map(t=>withT(t,()=>{const tLive=t.rounds.find(r=>statusR(r)==='live');const tDone=t.rounds.length&&t.rounds.every(r=>statusR(r)==='done');const rg=tRange();
     return {t:t.name,d:'Prueba de ranking · '+(t.sede.split(' del ')[0]||'')+(rg?' · '+fdate(rg[0])+' – '+fdate(rg[1]):'')+' · '+t.players.length+' inscritos',s:tLive?'live':tDone?'done':'next',l:tLive?'En juego':tDone?'Finalizada':'Próxima',h:'#'+t.id+'-rondas'}})),
-    {t:'Trofeo de Reyes 3B',d:'Prueba de ranking · enero (ejemplo)',s:'next',l:'Inscripción abierta'},
-    {t:'Campeonato de Asturias 3B',d:'Individual · enero (ejemplo)',s:'next',l:'Próximo'}].filter(Boolean);
+    ...(CALS.length?CALS.filter(c=>c.a==='ASTURIAS'&&!(c.id&&TS.some(t=>t.id===c.id))).map(c=>{const st=calSt(c.d,c.h);return {t:c.t,d:'Prueba de ranking · '+[c.s,fdate(c.d)+' – '+fdate(c.h)].filter(Boolean).join(' · '),s:st,l:st==='live'?'En juego':st==='done'?'Finalizada':'Próxima'}})
+    :[{t:'Trofeo de Reyes 3B',d:'Prueba de ranking · enero (ejemplo)',s:'next',l:'Inscripción abierta'},
+    {t:'Campeonato de Asturias 3B',d:'Individual · enero (ejemplo)',s:'next',l:'Próximo'}])].filter(Boolean);
 }
 function calItems(){
   const out=[];
   for(const t of TS)withT(t,()=>{const rg=tRange();if(!rg)return;const tLive=t.rounds.find(r=>statusR(r)==='live');const tDone=t.rounds.every(r=>statusR(r)==='done');
-    const fin=t.gen.find(g=>g.pos===1);out.push({iso:rg[0],fin:rg[1],t:t.name,w:(t.sede.split(' del ')[0]||'')+' · prueba de ranking'+(tDone&&fin?' · campeón: '+fin.name:''),h:'#'+t.id+'-rondas',st:tLive?'live':tDone?'done':'next'})});
+    const fin=t.gen.find(g=>g.pos===1);out.push({amb:'ASTURIAS',iso:rg[0],fin:rg[1],t:t.name,w:(t.sede.split(' del ')[0]||'')+' · prueba de ranking'+(tDone&&fin?' · campeón: '+fin.name:''),h:'#'+t.id+'-rondas',st:tLive?'live':tDone?'done':'next'})});
   if(G)for(const j of jornadas()){const es=G.enc.filter(x=>x.j===j);if(!es.length)continue;const st=jStatus(j);
-    out.push({iso:es[0].fecha,t:'Liga 3B · '+jTit(j),w:st==='done'?es.map(e=>{const r=encRes(e);return (G.AB[e.loc]||e.loc)+' '+r.l+'-'+r.v+' '+(G.AB[e.vis]||e.vis)}).join(' · '):(desc(j)?'Descansa '+(G.AB[desc(j)]||desc(j)):'Sedes de los clubes'),h:'#liga',j,st})}
-  out.push({iso:'2027-01-11',t:'Trofeo de Reyes 3B',w:'Prueba de ranking · ejemplo',st:'next'},{iso:'2027-01-23',t:'Campeonato de Asturias 3B',w:'Individual · ejemplo',st:'next'});
+    out.push({amb:'LIGA 3B',iso:es[0].fecha,t:'Liga 3B · '+jTit(j),w:st==='done'?es.map(e=>{const r=encRes(e);return (G.AB[e.loc]||e.loc)+' '+r.l+'-'+r.v+' '+(G.AB[e.vis]||e.vis)}).join(' · '):(desc(j)?'Descansa '+(G.AB[desc(j)]||desc(j)):'Sedes de los clubes'),h:'#liga',j,st})}
+  if(!CALS.length)out.push({amb:'ASTURIAS',iso:'2027-01-11',t:'Trofeo de Reyes 3B',w:'Prueba de ranking · ejemplo',st:'next'},{amb:'ASTURIAS',iso:'2027-01-23',t:'Campeonato de Asturias 3B',w:'Individual · ejemplo',st:'next'});
+  for(const c of CALS){if(c.id&&TS.some(t=>t.id===c.id))continue;if(c.a==='LIGA 3B'&&G)continue;
+    out.push({amb:c.a,iso:c.d,fin:c.h!==c.d?c.h:'',t:c.t,w:[c.a==='ASTURIAS'?'Prueba de ranking':AMB[c.a],c.s].filter(Boolean).join(' · '),st:c.a==='PERIODO'?'per':c.a==='RESERVADA'?'res':calSt(c.d,c.h),per:c.a==='PERIODO',res:c.a==='RESERVADA'})}
   return out.filter(c=>c.iso).sort((a,b)=>a.iso<b.iso?-1:1);
 }
-const STL={done:'Jugada',live:'En juego',next:'Próxima',pend:'Próxima'};
+const STL={done:'Jugada',live:'En juego',next:'Próxima',pend:'Próxima',per:'',res:'Reservada'};
+const CALSC=[['asturias','Asturias'],['nacional','Nacional'],['internacional','Internacional'],['todo','Todo']];
+const inSc=c=>calScope==='todo'||c.per||(calScope==='asturias'?REG(c.amb):calScope==='nacional'?(c.amb==='LIGA NACIONAL'||c.amb==='ESPAÑA'):c.amb==='INTERNACIONAL');
 function vCal(){
-  const items=calItems();const groups={};for(const c of items){const k=c.iso.slice(0,7);(groups[k]=groups[k]||[]).push(c)}
-  return `<div class="rhead"><h2>Calendario de la temporada</h2><span class="rmeta">${items.length} citas · torneos y liga</span></div>
+  const all=calItems(),items=all.filter(inSc);const groups={};for(const c of items){const k=c.iso.slice(0,7);(groups[k]=groups[k]||[]).push(c)}
+  const n=items.filter(c=>!c.per).length,mes=HOY().slice(0,7);
+  return `<div class="rhead"><h2>${esc(CAL_META?.t||'Calendario de la temporada')}</h2><span class="rmeta">${n} citas${CAL_META?.pdf?` · <a href="${esc(CAL_META.pdf)}" target="_blank" rel="noopener">Calendario oficial (PDF)</a>`:''}</span></div>
+  <div class="seg" role="group" aria-label="Ámbito" style="margin-bottom:14px">${CALSC.map(([k,t])=>`<button data-sc="cal" data-v="${k}" aria-pressed="${calScope===k}">${t}</button>`).join('')}</div>
   <div class="cols2">${Object.entries(groups).map(([k,cs])=>{const [y,m]=k.split('-').map(Number);
-    return `<div class="box"><h3>${title(MESES[m-1])} ${y}</h3>${cs.map(c=>{const [yy,mm,dd]=c.iso.split('-').map(Number);let sub=MESES[mm-1].slice(0,3);if(c.fin){const [,m2,d2]=c.fin.split('-').map(Number);sub+=' – '+d2+' '+MESES[m2-1].slice(0,3)}
-      return `<${c.h?`a href="${c.h}"${c.j?` data-j="${c.j}"`:''}`:'div'} class="item cal" style="grid-template-columns:4.2em minmax(0,1fr) auto"><span class="d">${dd}<span>${sub}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span><span class="tag st-${c.st==='pend'?'next':c.st}">${STL[c.st]||''}</span></${c.h?'a':'div'}>`}).join('')}</div>`}).join('')}</div>
-  <p class="legend">Las citas marcadas como ejemplo son ilustrativas; las del Memorial y la liga salen de sus Excel.</p>`;
+    return `<div class="box${k<mes?' pasado':''}"${k===mes?' id="cal-hoy"':''}><h3>${title(MESES[m-1])} ${y}${k===mes?' <span class="tag st-live">Este mes</span>':''}</h3>${cs.map(c=>{const [yy,mm,dd]=c.iso.split('-').map(Number);let sub=MESES[mm-1].slice(0,3);if(c.fin){const [,m2,d2]=c.fin.split('-').map(Number);sub+=' – '+d2+' '+MESES[m2-1].slice(0,3)}
+      return `<${c.h?`a href="${c.h}"${c.j?` data-j="${c.j}"`:''}`:'div'} class="item cal${c.per?' per':''}${c.res?' res':''}${c.amb==='ASTURIAS'?' ast':''}" style="grid-template-columns:4.2em minmax(0,1fr) auto"><span class="d">${dd}<span>${sub}</span></span><span><b>${esc(c.t)}</b>${c.w?`<br><small>${esc(c.w)}</small>`:''}</span><span>${STL[c.st]?`<span class="tag st-${c.st==='pend'?'next':c.st}">${STL[c.st]}</span>`:''}</span></${c.h?'a':'div'}>`}).join('')}</div>`}).join('')}</div>
+  <p class="legend">${CALS.length?'Torneos y liga con sus fechas reales, tomadas de sus Excel. El resto, según el calendario de la Federación, que puede cambiar a lo largo de la temporada.':'Las citas marcadas como ejemplo son ilustrativas; las del Memorial y la liga salen de sus Excel.'}</p>`;
 }
 let rkq='';
 function vRank(){
@@ -783,7 +801,7 @@ view.addEventListener('click',e=>{
   const tr=e.target.closest('[data-tr]');if(tr){const [id,rr]=tr.dataset.tr.split('|');const t=TS.find(x=>x.id===id);if(t)t.cur=rr}
   const r=e.target.closest('[data-r]');if(r){T.cur=r.dataset.r;render();return}
   const j=e.target.closest('[data-j]');if(j){jcur=+j.dataset.j;if(location.hash!=='#liga'){e.preventDefault();location.hash='liga'}else render();return}
-  const sc=e.target.closest('[data-sc]');if(sc){const v=sc.dataset.v;if(sc.dataset.sc==='j')jScope=v;else if(sc.dataset.sc==='ld')ldScope=v;else h2hScope=v;render();return}
+  const sc=e.target.closest('[data-sc]');if(sc){const v=sc.dataset.v;if(sc.dataset.sc==='cal')calScope=v;else if(sc.dataset.sc==='j')jScope=v;else if(sc.dataset.sc==='ld')ldScope=v;else h2hScope=v;render();return}
   const hh=e.target.closest('[data-h2h]');if(hh){h2hA=hh.dataset.h2h;h2hB=''}
   const b=e.target.closest('[data-p]');if(b){e.preventDefault();goP(b.dataset.p)}
 });
@@ -808,7 +826,7 @@ const sv=document.querySelector('.strip svg');const fit=()=>sv.setAttribute('pre
 {const g=document.getElementById('dia');let s='';for(let i=1;i<8;i++){const x=196+i*101;s+=`<circle cx="${x}" cy="10" r="3"/><circle cx="${x}" cy="300" r="3"/>`}for(let i=1;i<4;i++){const y=36+i*59.5;s+=`<circle cx="166" cy="${y}" r="3"/><circle cx="1034" cy="${y}" r="3"/>`}g.innerHTML=s}
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 const DEF='tor|memorial|data/memorial-2026.txt\nliga|data/liga-3b-2026-27.txt';
-const portadaP=load('data/portada.txt').then(portada).catch(()=>{});
+const portadaP=Promise.all([load('data/portada.txt').then(portada).catch(()=>{}),load('data/calendario.txt').then(calendario).catch(()=>{})]);
 load('data/temporada.txt').catch(()=>DEF).then(man=>{
   const items=man.split(/\r?\n/).map(l=>l.trim().split('|')).filter(f=>f[0]==='tor'||f[0]==='liga');
   return Promise.allSettled(items.map(f=>load(f[0]==='tor'?f[2]:f[1]).then(txt=>({f,txt}))));
