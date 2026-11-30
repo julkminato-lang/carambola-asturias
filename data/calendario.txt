@@ -1,0 +1,57 @@
+meta|Calendario deportivo · temporada 2026-2027|data/calendario-2026-27.pdf
+cal|07/09/2026|13/09/2026|LIGA NACIONAL|Liga Nacional 3B · 1ª jornada|En casa||
+cal|18/09/2026|18/09/2026|LIGA 3B|XXVII Liga 3B · 1ª jornada||liga|
+cal|21/09/2026|27/09/2026|LIGA NACIONAL|Liga Nacional 3B · 2ª jornada|Fuera||
+cal|21/09/2026|27/09/2026|INTERNACIONAL|Cto. del Mundo Absoluto 3 Bandas|Blois (Francia)||En el PDF figura "Blots"
+cal|28/09/2026|04/10/2026|ESPAÑA|1º Gran Premio de España 3 Bandas|Gandía (Valencia)||
+cal|05/10/2026|11/10/2026|LIGA NACIONAL|Liga Nacional 3B · 3ª jornada|En casa||
+cal|12/10/2026|18/10/2026|ESPAÑA|Cto. de España Cuadro 47/2|Cervera (Lleida)||
+cal|19/10/2026|25/10/2026|LIGA NACIONAL|Liga Nacional 3B · 4ª jornada|Descansa||
+cal|23/10/2026|23/10/2026|LIGA 3B|XXVII Liga 3B · 2ª jornada||liga|
+cal|26/10/2026|06/11/2026|ASTURIAS|V Trofeo C.B. Gijón 3 Bandas|Sede Federación|gijon|Fechas reales (el calendario inicial decía 5-18 oct)
+cal|02/11/2026|08/11/2026|INTERNACIONAL|Copa del Mundo 3 Bandas|Seúl (Corea del Sur)||
+cal|09/11/2026|15/11/2026|LIGA NACIONAL|Liga Nacional 3B · 5ª jornada|Fuera||
+cal|13/11/2026|13/11/2026|LIGA 3B|XXVII Liga 3B · 3ª jornada||liga|
+cal|16/11/2026|22/11/2026|ESPAÑA|2º Gran Premio de España 3 Bandas|Tomelloso (Ciudad Real)||
+cal|23/11/2026|04/12/2026|ASTURIAS|XVI Memorial Conrado Suárez 3 Bandas|R.G.C.C.|memorial|Fechas reales (el calendario inicial decía 9-22 nov)
+cal|23/11/2026|29/11/2026|LIGA NACIONAL|Liga Nacional 3B · 6ª jornada|Fuera||
+cal|30/11/2026|06/12/2026|ESPAÑA|Cto. de España Cuadro 71/2|Vic (Barcelona)||
+cal|07/12/2026|13/12/2026|INTERNACIONAL|Copa del Mundo 3 Bandas|Egipto||
+cal|11/12/2026|11/12/2026|LIGA 3B|XXVII Liga 3B · 4ª jornada||liga|
+cal|14/12/2026|20/12/2026|LIGA NACIONAL|Liga Nacional 3B · 7ª jornada|En casa||
+cal|18/12/2026|18/12/2026|LIGA 3B|XXVII Liga 3B · 5ª jornada||liga|
+cal|21/12/2026|03/01/2027|PERIODO|Navidad - Año Nuevo|||
+cal|04/01/2027|10/01/2027|RESERVADA|Fecha reservada|||
+cal|04/01/2027|10/01/2027|ESPAÑA|Cto. de España Banda|Sueca (Valencia)||
+cal|11/01/2027|24/01/2027|ASTURIAS|XLI Campeonato de Asturias 3 Bandas|C.B. Vetusta||
+cal|18/01/2027|24/01/2027|ESPAÑA|Cto. de España de Clubes Juegos de Serie|Granollers (Barcelona)||
+cal|25/01/2027|31/01/2027|ESPAÑA|Cto. de España Absoluto 3 Bandas|Sede R.F.E.B.||
+cal|01/02/2027|07/02/2027|RESERVADA|Fecha reservada|||
+cal|08/02/2027|21/02/2027|ASTURIAS|Trofeo Centenario C.A.O. 3 Bandas|C.A. Oviedo||
+cal|08/02/2027|14/02/2027|LIGA NACIONAL|Liga Nacional 3B · 8ª jornada|Fuera||
+cal|15/02/2027|21/02/2027|ESPAÑA|Cto. de España por Equipos 5 Quillas|Baeza (Jaén)||
+cal|15/02/2027|21/02/2027|INTERNACIONAL|Cto. del Mundo de Selecciones Nacionales 3 Bandas|Viersen (Alemania)||
+cal|22/02/2027|28/02/2027|LIGA NACIONAL|Liga Nacional 3B · 9ª jornada|En casa||
+cal|26/02/2027|26/02/2027|LIGA 3B|XXVII Liga 3B · 6ª jornada||liga|
+cal|01/03/2027|07/03/2027|RESERVADA|Fecha reservada|||Recuadro verde en el calendario
+cal|01/03/2027|07/03/2027|LIGA NACIONAL|Liga Nacional 3B · 10ª jornada|Fuera||
+cal|08/03/2027|14/03/2027|ESPAÑA|3º Gran Premio de España 3 Bandas|Zaragoza||
+cal|15/03/2027|21/03/2027|LIGA NACIONAL|Liga Nacional 3B · 11ª jornada|Descansa||
+cal|19/03/2027|19/03/2027|LIGA 3B|XXVII Liga 3B · 7ª jornada||liga|
+cal|22/03/2027|28/03/2027|PERIODO|Semana Santa|||
+cal|29/03/2027|04/04/2027|LIGA NACIONAL|Liga Nacional 3B · 12ª jornada|En casa||
+cal|02/04/2027|02/04/2027|LIGA 3B|XXVII Liga 3B · 8ª jornada||liga|
+cal|05/04/2027|11/04/2027|RESERVADA|Fecha reservada|||
+cal|05/04/2027|11/04/2027|ESPAÑA|Cto. de España 5 Quillas|Albacete||
+cal|05/04/2027|11/04/2027|INTERNACIONAL|Copa del Mundo 3 Bandas|Colombia||
+cal|12/04/2027|25/04/2027|ASTURIAS|XVII Trofeo C.B. Vetusta 3 Bandas|Oviedo||
+cal|12/04/2027|18/04/2027|LIGA NACIONAL|Liga Nacional 3B · 13ª jornada|En casa||
+cal|30/04/2027|30/04/2027|LIGA 3B|XXVII Liga 3B · 9ª jornada||liga|
+cal|03/05/2027|16/05/2027|ASTURIAS|XXVI Copa Federación 3 Bandas|Sede Federación||
+cal|17/05/2027|23/05/2027|LIGA NACIONAL|Liga Nacional 3B · 14ª jornada|Fuera||
+cal|17/05/2027|23/05/2027|INTERNACIONAL|Copa del Mundo 3 Bandas|Ho Chi Minh (Vietnam)||
+cal|19/05/2027|19/05/2027|LIGA 3B|XXVII Liga 3B · Semifinal||liga|
+cal|20/05/2027|20/05/2027|LIGA 3B|XXVII Liga 3B · Final||liga|
+cal|24/05/2027|30/05/2027|ESPAÑA|4º Gran Premio de España 3 Bandas|Madrid||
+cal|31/05/2027|06/06/2027|LIGA NACIONAL|Liga Nacional 3B · Playoff 2ª División|Valladolid||
+cal|07/06/2027|13/06/2027|INTERNACIONAL|Copa del Mundo 3 Bandas|Ankara (Turquía)||
