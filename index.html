@@ -177,6 +177,8 @@ details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--clo
 .acta td.jv{text-align:left;white-space:normal}
 .acta td.ps{color:var(--mute);font-weight:600;text-align:center}
 .acta tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+@media(max-width:600px){.acta table td,.acta table th{padding:7px 5px}.acta td.ps,.acta th:first-child{padding-left:8px;padding-right:2px}.acta .ent{text-align:center}}
+@media(max-width:340px){.acta table td,.acta table th{padding:7px 3px}}
 .win{color:var(--red);font-weight:700}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px}
 .mx th,.mx td{text-align:center;padding:7px 6px}
@@ -480,13 +482,13 @@ function lfacts(){
 function acta(en){
   const r=encRes(en);const hasScore=r.done>0||en.sc;
   const rows=[1,2,3,4].map(pos=>{const p=r.ps.find(x=>x.pos===pos);const x=p?ptsP(p):null;
-    if(!p)return `<tr><td class="ps">${pos}º</td><td class="jl dim">–</td><td></td><td class="hide-s"></td><td class="hide-s"></td><td></td><td class="jv dim">–</td></tr>`;
+    if(!p)return `<tr><td class="ps">${pos}º</td><td class="jl dim">–</td><td></td><td class="hide-s"></td><td class="ent"></td><td></td><td class="jv dim">–</td></tr>`;
     const pl=x&&x[0]===2,pv=x&&x[1]===2;const cl=num(p.cl),cv=num(p.cv);
-    return `<tr><td class="ps">${pos}º</td><td class="jl${pl?' win':''}"><button class="nm" data-p="${esc(p.jl)}" style="all:unset;cursor:pointer">${esc(p.jl||'')}</button></td><td class="${pl?'win':''}">${esc(p.cl??'')}</td><td class="dim hide-s">${cl!=null&&p.e?f3(cl/p.e):''}</td><td class="dim hide-s">${p.e??''}</td><td class="${pv?'win':''}">${esc(p.cv??'')}</td><td class="jv${pv?' win':''}"><button class="nm" data-p="${esc(p.jv)}" style="all:unset;cursor:pointer">${esc(p.jv||'')}</button></td></tr>`}).join('');
+    return `<tr><td class="ps">${pos}º</td><td class="jl${pl?' win':''}"><button class="nm" data-p="${esc(p.jl)}" style="all:unset;cursor:pointer">${esc(p.jl||'')}</button></td><td class="${pl?'win':''}">${esc(p.cl??'')}</td><td class="dim hide-s">${cl!=null&&p.e?f3(cl/p.e):''}</td><td class="dim ent">${p.e??''}</td><td class="${pv?'win':''}">${esc(p.cv??'')}</td><td class="jv${pv?' win':''}"><button class="nm" data-p="${esc(p.jv)}" style="all:unset;cursor:pointer">${esc(p.jv||'')}</button></td></tr>`}).join('');
   const sum=k=>r.ps.reduce((s,p)=>s+(num(p[k])||0),0),ent=r.ps.reduce((s,p)=>s+(p.e||0),0);
   return `<article class="acta"><div class="eh"><b>${esc(en.loc)}</b><span class="score">${hasScore?`<span class="${r.l>r.v?'w':''}">${r.l}</span> – <span class="${r.v>r.l?'w':''}">${r.v}</span>`:'<span class="dim" style="font-size:18px">'+esc(fdateL(en.fecha))+'</span>'}</span><b class="r">${esc(en.vis)}</b></div>
   ${en.sc?`<p class="legend" style="padding:0 14px">Sanción: ${esc(en.sc.toLowerCase())} el encuentro por 8-0.</p>`:''}
-  <div class="scroll" style="border:0;border-radius:0"><table><thead><tr><th>Pos.</th><th style="text-align:right">Local</th><th>Car.</th><th class="hide-s">Prom.</th><th class="hide-s">Ent.</th><th>Car.</th><th class="l">Visitante</th></tr></thead><tbody>${rows}${r.done?`<tr class="tot"><td></td><td class="jl">Total</td><td>${sum('cl')}</td><td class="dim hide-s">${ent?f3(sum('cl')/ent):''}</td><td class="dim hide-s">${ent}</td><td>${sum('cv')}</td><td class="jv"></td></tr>`:''}</tbody></table></div></article>`;
+  <div class="scroll" style="border:0;border-radius:0"><table><thead><tr><th>Pos.</th><th style="text-align:right">Local</th><th>Car.</th><th class="hide-s">Prom.</th><th class="ent">Ent.</th><th>Car.</th><th class="l">Visitante</th></tr></thead><tbody>${rows}${r.done?`<tr class="tot"><td></td><td class="jl">Total</td><td>${sum('cl')}</td><td class="dim hide-s">${ent?f3(sum('cl')/ent):''}</td><td class="dim ent">${ent}</td><td>${sum('cv')}</td><td class="jv"></td></tr>`:''}</tbody></table></div></article>`;
 }
 function vLiga(){
   const js=jornadas();if(jcur==null)jcur=[...js].reverse().find(j=>jStatus(j)!=='pend')||js[0];
