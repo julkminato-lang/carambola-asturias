@@ -591,8 +591,9 @@ function home(){
 
 /* ---------------- páginas: competiciones, calendario, ranking ---------------- */
 const isoOf=(d,mes,y)=>{const mi=MESES.indexOf(String(mes).toLowerCase());return mi<0?null:`${y}-${String(mi+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
-function tRange(){if(!T)return null;const m=T.sede.match(/del?\s+(\d+)\s+de\s+(\p{L}+)\s+al\s+(\d+)\s+de\s+(\p{L}+)\s+de\s+(\d{4})/u);if(!m)return null;
-  const y2=+m[5],y1=isoOf(m[1],m[2],y2)>isoOf(m[3],m[4],y2)?y2-1:y2;return [isoOf(m[1],m[2],y1),isoOf(m[3],m[4],y2)]}
+function tRange(){if(!T)return null;const m=T.sede.match(/del?\s+(\d+)\s+de\s+(\p{L}+)\s+al\s+(\d+)\s+de\s+(\p{L}+)(?:\s+de\s+(\d{4}))?/u);if(!m)return null;
+  let y2=+m[5];if(!y2){/* sin año en la sede: se toma el del sello de publicación (o el de hoy) */const ref=(String(T.upd||'').match(/^\d{4}-\d{2}-\d{2}/)||[new Date().toISOString().slice(0,10)])[0];y2=+ref.slice(0,4);const e=isoOf(m[3],m[4],y2);if(e&&e<String(y2)+ref.slice(4)&&(new Date(ref)-new Date(e))>180*864e5)y2++}
+  const y1=isoOf(m[1],m[2],y2)>isoOf(m[3],m[4],y2)?y2-1:y2;return [isoOf(m[1],m[2],y1),isoOf(m[3],m[4],y2)]}
 function indList(){
   return [...TS.map(t=>withT(t,()=>{const tLive=t.rounds.find(r=>statusR(r)==='live');const tDone=t.rounds.length&&t.rounds.every(r=>statusR(r)==='done');const rg=tRange();
     return {t:t.name,d:'Prueba de ranking · '+(t.sede.split(' del ')[0]||'')+(rg?' · '+fdate(rg[0])+' – '+fdate(rg[1]):'')+' · '+t.players.length+' inscritos',s:tLive?'live':tDone?'done':'next',l:tLive?'En juego':tDone?'Finalizada':'Próxima',h:'#'+t.id+'-rondas'}})),
