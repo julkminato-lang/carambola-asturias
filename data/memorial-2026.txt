@@ -65,7 +65,7 @@ jug|53|Gonzalo Fernández|0
 jug|54|Rafael Carril|1
 jug|55|Julio Ordieres|1
 jug|56|Brian A. Guantivar|1
-jug|57|Juan Zurrozua|1
+jug|57|Juan Zorrozua|1
 par|PREVIAS|1|56|57|LUNES 23|16:15 H|16|17|50|2|2|57||0
 par|1ª RONDA|1|41|57|MARTES 24|16:15 H|14|19|50|2|3|57||0
 par|1ª RONDA|2|42|55|MARTES 24|16:15 H|12|6|50|2|1|42||0
@@ -194,7 +194,7 @@ gen|42|José Manuel Tamargo|1|0|15|50|300|2|31
 gen|43|Santos Romero|2|1|29|100|300|2|30
 gen|44|José Fco. Alv. Gayo|1|1|13|50|260|2|29
 gen|45|José Eugenio Torres|2|1|29|100|320|2|28
-gen|46|Juan Zurrozua|3|2|49|150|380|3|27
+gen|46|Juan Zorrozua|3|2|49|150|380|3|27
 gen|47|Ramón Antuña|1|0|12|50|240|2|26
 gen|48|José Manuel Rodriguez|2|1|17|100|200|2|25
 gen|49|Fernando Dominguez|1|0|15|50|300|2|22
@@ -347,4 +347,4 @@ rk|Herminio Glez. Vallina|-20|-20|0|0|0|0|0
 rk|Rafael Carril|||||||
 rk|Julio Ordieres|||||||
 rk|Brian A. Guantivar|||||||
-rk|Juan Zurrozua|||||||
+rk|Juan Zorrozua|||||||

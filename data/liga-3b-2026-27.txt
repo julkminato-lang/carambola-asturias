@@ -60,7 +60,7 @@ par|1|C.A. OVIEDO|2|Fernando Alonso|Juan Rafael López|28|27|50|3|4
 par|1|C.A. OVIEDO|3|Fernando Menéndez|José Luis Piñeiro|18|18|50|2|4
 par|1|C.A. OVIEDO|4|Avelino Aller|José Alberto Flórez|29|7|50|3|1
 par|1|R.G.C.C. "A"|1|Antonio Menéndez|José Ramón Arboleya|28|20|50|4|3
-par|1|R.G.C.C. "A"|2|Juan Turueño García|Juan Zurrozua|31|15|50|3|3
+par|1|R.G.C.C. "A"|2|Juan Turueño García|Juan Zorrozua|31|15|50|3|3
 par|1|R.G.C.C. "A"|3|José Manuel Tamargo|Gonzalo Fernández|7|7|50|2|2
 par|1|R.G.C.C. "A"|4|Pablo García Lagar|Rafael Carril|19|17|50|2|2
 par|2|C.B. MIERES|1|David Mejido|José Ruiz|33|40|50|5|5
@@ -145,7 +145,7 @@ cju|38|Juan Rafael López|C.B. MIERES|3|0|0|3|74|150|540|4|0
 cju|39|José Ramón Arboleya|R.G.C.C. "B"|1|0|0|1|20|50|400|3|0
 cju|40|Enrique Fdez. García|C.B. MIERES|1|0|0|1|17|50|340|3|0
 cju|41|Rafael Carril|R.G.C.C. "B"|1|0|0|1|17|50|340|2|0
-cju|42|Juan Zurrozua|R.G.C.C. "B"|1|0|0|1|15|50|300|3|0
+cju|42|Juan Zorrozua|R.G.C.C. "B"|1|0|0|1|15|50|300|3|0
 cju|43|Adolfo Laguna|C.B. MIERES|1|0|0|1|14|50|280|3|0
 cju|44|José Luis Maestre|C.B. GIJÓN "B"|3|0|0|3|37|150|300|2|0
 cju|45|José Mª Rozada|C.A.H. AVILÉS "B"|2|0|0|2|24|100|240|4|0
