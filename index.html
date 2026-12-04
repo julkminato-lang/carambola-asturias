@@ -33,6 +33,7 @@ header{background:var(--cloth);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding-block:18px 22px}
 h1{font:700 clamp(30px,4.4vw,46px)/1.08 Lexend,system-ui,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .sub{margin:8px 0 0;color:#fff;font-size:16px}
+.upd{margin:6px 0 0;color:#fff;font-size:14px;opacity:.85}.upd:empty{display:none}
 .facts{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px;margin:0}
 .facts div{display:flex;flex-direction:column}
 .facts dt{font-size:14px;color:#f1f7fc;order:2}
@@ -277,6 +278,7 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
       <a class="crumb" href="#competiciones">‹ Competiciones · Pruebas de ranking</a>
       <h1 id="t-tit">Prueba de ranking</h1>
       <p class="sub" id="t-sub"></p>
+      <p class="upd" id="t-upd"></p>
     </div>
     <dl class="facts" id="facts"></dl>
   </div>
@@ -292,6 +294,7 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
       <a class="crumb" href="#competiciones">‹ Competiciones · Equipos</a>
       <h1 id="l-tit">Liga por equipos</h1>
       <p class="sub" id="l-sub"></p>
+      <p class="upd" id="l-upd"></p>
     </div>
     <dl class="facts" id="lfacts"></dl>
   </div>
@@ -334,7 +337,7 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
 <footer class="wrap foot">
   <div><b>Carambola Asturias</b><br>Sección de carambola de la Federación de Billar del Principado de Asturias.</div>
   <div>Web general: <a href="https://billarasturias.com">billarasturias.com</a><br>Pool: <a href="https://competicionespool.billarasturias.com">competicionespool.billarasturias.com</a></div>
-  <div id="foot-note">Prototipo. Torneo, liga y ranking salen de los ficheros publicados desde los Excel; convocatorias, noticias y documentos son contenido de ejemplo.</div>
+  <div id="foot-note"></div>
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="pn"><div class="sheet" id="sheet"></div></div>
@@ -406,11 +409,23 @@ function pState(n){
   if(ms.length)return {txt:'Clasificado para la siguiente ronda'};
   return {txt:er?'Entra en '+LABEL(er).toLowerCase():'Inscrito'};
 }
+/* «actualizado el 3 dic a las 10:33» a partir del sello del fichero (campo sello de meta) */
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function updTxt(s){const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return '';
+  return 'actualizado el '+(+m[3])+' '+MES[+m[2]-1]+(+m[1]!==new Date().getFullYear()?' de '+m[1]:'')+(m[4]!=null?' a las '+m[4].padStart(2,'0')+':'+m[5]:'')}
+const DEL=r=>({'PREVIAS':'las previas','OCTAVOS':'los octavos','CUARTOS':'los cuartos','SEMIFINALES':'las semifinales','FINAL':'la final'}[r]||'la '+LABEL(r));
+function tUpd(){const sts=T.rounds.map(statusR);
+  if(T.rounds.length&&sts.every(x=>x==='done')){const c=T.gen.find(g=>g.pos===1);return 'Finalizado'+(c?' · Campeón: '+c.name:'')}
+  const lv=T.rounds.find(r=>statusR(r)==='live'),dn=[...T.rounds].reverse().find(r=>statusR(r)==='done');let a;
+  const np=lv?byR(lv).filter(played).length:0;
+  if(lv&&np)a=LABEL(lv)+' en juego: '+np+' de '+byR(lv).length+' partidas jugadas';
+  else a=(dn?'Resultados hasta '+DEL(dn):'Inscritos publicados')+(lv?' · emparejamientos de '+DEL(lv)+' publicados':'');
+  const u=updTxt(T.upd);return a+(u?' · '+u:'')}
 function tfacts(){
   const pl=T.matches.filter(played);const live=T.rounds.find(r=>statusR(r)==='live');
   const best=pl.flatMap(m=>[[m.ca,m.e],[m.cb,m.e]]).filter(x=>x[0]!=null&&x[1]).map(x=>x[0]/x[1]);
   document.getElementById('facts').innerHTML=[[T.players.length,'inscritos'],[live?LABEL(live):'–','en juego'],[best.length?f3(Math.max(...best)):'–','mejor promedio']].map(([v,t])=>`<div><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  document.getElementById('t-tit').textContent=T.name;document.getElementById('t-sub').textContent=T.sub+(T.sede?' · '+T.sede:'');
+  document.getElementById('t-tit').textContent=T.name;document.getElementById('t-sub').textContent=T.sub+(T.sede?' · '+T.sede:'');document.getElementById('t-upd').textContent=tUpd();
 }
 function tplayer(m,side){
   const n=side==='a'?m.a:m.b,car=side==='a'?m.ca:m.cb,sm=side==='a'?m.sa:m.sb;const win=m.w===n,wo=m.wo===n;
@@ -478,6 +493,9 @@ function lfacts(){
   const lid=G.ceq[0];
   document.getElementById('lfacts').innerHTML=[[last?last+'ª':'–','última jornada'],[lid?G.AB[lid.eq]||lid.eq:'–','líder'],[lid?lid.pts:'–','puntos']].map(([v,t])=>`<div><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('');
   document.getElementById('l-tit').textContent=G.name.split('·')[0].trim();document.getElementById('l-sub').textContent=(G.name.split('·')[1]||'Tres bandas').trim()+' · temporada '+G.temp+' · 4 partidas por encuentro, a 40 carambolas o 50 entradas';
+  const nx=jornadas().find(j=>jStatus(j)!=='done'),u=updTxt(G.upd);
+  const a=!nx?'Temporada finalizada':jStatus(nx)==='live'?jTit(nx)+' en juego':last?'Resultados hasta la '+jTit(last):'Pendiente de la 1ª jornada';
+  document.getElementById('l-upd').textContent=a+(nx&&u?' · '+u:'');
 }
 function acta(en){
   const r=encRes(en);const hasScore=r.done>0||en.sc;
@@ -846,7 +864,8 @@ load('data/temporada.txt').catch(()=>DEF).then(man=>{
   if(T)tfacts();if(G)lfacts();buildM();
   document.getElementById('live').innerHTML=liveCard()||'<span class="k">Temporada 2026-27</span><strong>Carambola Asturias</strong><span class="go">Competiciones ›</span>';
   const up=[...TS.map(t=>t.upd?t.short+' '+t.upd:''),G&&G.upd?'liga '+G.upd:''].filter(Boolean).join(' · ');
-  if(up)document.getElementById('foot-note').textContent='Datos publicados desde los Excel ('+up+').'+(CONV_EJ||NEWS_EJ?' Hay contenido de ejemplo en la portada.':'');
+  const PRUEBAS=new URLSearchParams(location.search).has('pruebas');
+  document.getElementById('foot-note').textContent=(PRUEBAS&&up?'Ficheros publicados: '+up+'.':'')+(CONV_EJ||NEWS_EJ?' Hay contenido de ejemplo en la portada.':'');
   if(!TS.length&&!G)view.innerHTML='<div class="err"><b>No se han podido cargar los datos.</b><br><span class="dim">Comprueba que existen los ficheros de la carpeta data.</span></div>';
   else{lastHome=null;render()}
 });
