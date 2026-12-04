@@ -1,4 +1,4 @@
-meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-03 10:33
+meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-04 10:33
 ron|PREVIAS
 ron|1ª RONDA
 ron|2ª RONDA
@@ -115,10 +115,12 @@ par|OCTAVOS|5|5|9|MIÉRCOLES 2|16:15 H|40|20|45|7|2|5||0
 par|OCTAVOS|6|6|11|MIÉRCOLES 2|18:15 H|19|20|50|4|2|11||0
 par|OCTAVOS|7|7|34|MIÉRCOLES 2|18:15 H|39|35|50|6|3|7||0
 par|OCTAVOS|8|8|20|MIÉRCOLES 2|18:15 H|26|26|50|4|3|8||0
-par|CUARTOS|1|2|11|JUEVES 3|16:15 H||||||||0
-par|CUARTOS|2|5|8|JUEVES 3|18:15 H||||||||0
-par|CUARTOS|3|46|12|JUEVES 3|16:15 H||||||||0
-par|CUARTOS|4|4|7|JUVES 3|18:15 H||||||||0
+par|CUARTOS|1|2|11|JUEVES 3|16:15 H|25|17|50|3|4|2||0
+par|CUARTOS|2|5|8|JUEVES 3|18:15 H|29|21|50|3|4|5||0
+par|CUARTOS|3|46|12|JUEVES 3|16:15 H|17|25|50|6|5|12||0
+par|CUARTOS|4|4|7|JUVES 3|18:15 H|34|30|50|3|5|4||0
+par|SEMIFINALES|1|4|2|VIERNES 4|16:00 H||||||||0
+par|SEMIFINALES|2|5|12|VIERNES 4|16:00 H||||||||0
 cla|PREVIAS|1|1|57|2
 cla|PREVIAS|2||56|2
 cla|1ª RONDA|1|1|57|3
@@ -217,6 +219,18 @@ cla|OCTAVOS|13||6|4
 cla|OCTAVOS|14||27|4
 cla|OCTAVOS|15||22|4
 cla|OCTAVOS|16||3|
+cla|CUARTOS|1|1|4|3
+cla|CUARTOS|2|1|5|3
+cla|CUARTOS|3|1|12|5
+cla|CUARTOS|4|1|2|3
+cla|CUARTOS|5||7|5
+cla|CUARTOS|6||8|4
+cla|CUARTOS|7||46|6
+cla|CUARTOS|8||11|4
+gen|5|Julián Ruiz|2|1|69|100|780|6|78
+gen|6|David Mejido|2|1|47|100|520|4|77
+gen|7|Santiago Rguez. García|6|6|137|300|680|6|76
+gen|8|Javier García Torre|3|2|69|150|640|4|75
 gen|9|Jesús Peñalver|5|4|166|250|740|4|72
 gen|10|Benito Eguiagaray|3|2|87|150|660|4|71
 gen|11|Angel Albir Martínez|2|1|48|95|560|4|70
