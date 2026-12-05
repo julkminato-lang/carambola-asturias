@@ -1,4 +1,4 @@
-meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-04 10:33
+meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-05 8:43
 ron|PREVIAS
 ron|1ª RONDA
 ron|2ª RONDA
@@ -109,7 +109,7 @@ par|5ª RONDA|7|15|46|MARTES 1|16:15 H|18|25|50|3|4|46||0
 par|5ª RONDA|8|16|34|MARTES 1|16:15 H|27|32|50|6|4|34||0
 par|OCTAVOS|1|1|12|MIÉRCOLES 2|16:15 H|22|36|50|4|5|12||0
 par|OCTAVOS|2|2|27|MIÉRCOLES 2|16:15 H|40|12|40|6|4|2||0
-par|OCTAVOS|3|3|46|MIÉRCOLES 2|18:15 H|WO|||||46||0
+par|OCTAVOS|3|3|46|MIÉRCOLES 2|18:15 H|WO|||||46||1
 par|OCTAVOS|4|4|22|MIÉRCOLES 2|16:15 H|40|14|50|7|4|4||0
 par|OCTAVOS|5|5|9|MIÉRCOLES 2|16:15 H|40|20|45|7|2|5||0
 par|OCTAVOS|6|6|11|MIÉRCOLES 2|18:15 H|19|20|50|4|2|11||0
@@ -119,8 +119,9 @@ par|CUARTOS|1|2|11|JUEVES 3|16:15 H|25|17|50|3|4|2||0
 par|CUARTOS|2|5|8|JUEVES 3|18:15 H|29|21|50|3|4|5||0
 par|CUARTOS|3|46|12|JUEVES 3|16:15 H|17|25|50|6|5|12||0
 par|CUARTOS|4|4|7|JUVES 3|18:15 H|34|30|50|3|5|4||0
-par|SEMIFINALES|1|4|2|VIERNES 4|16:00 H||||||||0
-par|SEMIFINALES|2|5|12|VIERNES 4|16:00 H||||||||0
+par|SEMIFINALES|1|4|2|VIERNES 4|16:00 H|37|31|50|4|4|4||0
+par|SEMIFINALES|2|5|12|VIERNES 4|16:00 H|26|28|50|5|4|12||0
+par|FINAL|1|4|12|VIERNES 4|18:15 H|40|22|47|6|3|4||0
 cla|PREVIAS|1|1|57|2
 cla|PREVIAS|2||56|2
 cla|1ª RONDA|1|1|57|3
@@ -227,6 +228,16 @@ cla|CUARTOS|5||7|5
 cla|CUARTOS|6||8|4
 cla|CUARTOS|7||46|6
 cla|CUARTOS|8||11|4
+cla|SEMIFINALES|1|1|4|4
+cla|SEMIFINALES|2|1|12|4
+cla|SEMIFINALES|3||2|4
+cla|SEMIFINALES|4||5|5
+cla|FINAL|1|1|4|6
+cla|FINAL|2||12|3
+gen|1|Antonio Rguez. Mesa|4|4|151|197|851|7|100
+gen|2|Luis Espinosa|5|4|131|247|720|5|90
+gen|3|José Ruiz|3|2|96|140|1000|6|85
+gen|4|Victor Jaramillo|3|2|95|145|889|7|83
 gen|5|Julián Ruiz|2|1|69|100|780|6|78
 gen|6|David Mejido|2|1|47|100|520|4|77
 gen|7|Santiago Rguez. García|6|6|137|300|680|6|76
@@ -238,47 +249,47 @@ gen|12|Orlando Vázquez|1|0|22|50|440|4|69
 gen|13|Antonio Menéndez|1|0|19|50|380|4|68
 gen|14|Antonio López Hernández|4|3|88|190|640|6|67
 gen|15|José Fernández Cordero|3|2|57|150|540|4|66
-gen|16|Fernando Menéndez|1|0|27|50|540|6|65
-gen|17|José Luis García Méndez|2|1|47|100|480|5|62
-gen|18|Adolfo Laguna|3|2|46|150|380|4|61
-gen|19|Manuel Gutierrez|1|0|19|50|380|3|60
-gen|20|Avelino Aller|1|0|19|50|380|3|59
-gen|21|Roberto B. Pinho|1|0|18|50|360|3|58
-gen|22|Rubén Alvarez Lao|2|1|39|100|520|3|57
-gen|23|Mario Guglielmetti|1|0|10|50|200|3|56
-gen|24|Raúl Hoyos Laguna|1|0|22|50|440|3|55
-gen|25|Manuel García García|1|0|18|50|360|3|52
-gen|26|Francisco Estrada|2|1|39|100|480|3|51
-gen|27|Laureano Roza|2|1|40|100|520|3|50
-gen|28|Enrique Fdez. García|3|2|59|150|580|4|49
-gen|29|José Mª Rozada|1|0|11|50|220|2|48
-gen|30|Javier Alonso Ortego|2|1|34|100|480|5|47
-gen|31|Victor Delgado|1|0|8|50|160|2|46
-gen|32|Antonio Rodriguez|2|1|41|100|420|4|45
-gen|33|Manuel Martínez Chaveli|1|0|19|50|380|3|42
-gen|34|Javier Antolín|1|0|18|50|360|2|41
-gen|35|Jaime Glez. Del Campo|3|2|49|150|440|3|40
-gen|36|Juan Turueño García|1|0|13|50|260|4|39
-gen|37|Isidro Peñalver|2|1|33|100|420|3|38
-gen|38|José Ramón Arboleya|2|1|32|100|400|4|37
-gen|39|Patricio Suárez|2|1|27|100|380|2|36
-gen|40|José Luis Maestre|1|1|17|50|340|3|35
-gen|41|José Manuel Tamargo|1|0|15|50|300|2|32
-gen|42|Santos Romero|2|1|29|100|300|2|31
-gen|43|José Fco. Alv. Gayo|1|1|13|50|260|2|30
-gen|44|José Eugenio Torres|2|1|29|100|320|2|29
-gen|45|Juan Zorrozua|3|2|49|150|380|3|28
-gen|46|Ramón Antuña|1|0|12|50|240|2|27
-gen|47|José Manuel Rodriguez|2|1|17|100|200|2|26
-gen|48|Fernando Dominguez|1|0|15|50|300|2|25
-gen|49|Jesús Losa|1|0|14|50|280|2|22
-gen|50|José Alberto Flórez|1|0|13|50|260|2|21
-gen|51|Rafael Carril|1|0|12|50|240|2|20
-gen|52|Felix Arboleya|1|0|7|50|140|1|19
-gen|53|Julio Ordieres|1|0|6|50|120|1|18
-gen|54|Gonzalo Fernández|0|0|0|0|||18
-gen|55|Brian A. Guantivar|1|0|16|50|320|2|18
-gen|56|Benedicto Conlledo|0|0|0|0|||-20
+gen|16|Benedicto Conlledo|0|0|0|0|||65
+gen|17|Fernando Menéndez|1|0|27|50|540|6|62
+gen|18|José Luis García Méndez|2|1|47|100|480|5|61
+gen|19|Adolfo Laguna|3|2|46|150|380|4|60
+gen|20|Manuel Gutierrez|1|0|19|50|380|3|59
+gen|21|Avelino Aller|1|0|19|50|380|3|58
+gen|22|Roberto B. Pinho|1|0|18|50|360|3|57
+gen|23|Rubén Alvarez Lao|2|1|39|100|520|3|56
+gen|24|Mario Guglielmetti|1|0|10|50|200|3|55
+gen|25|Raúl Hoyos Laguna|1|0|22|50|440|3|52
+gen|26|Manuel García García|1|0|18|50|360|3|51
+gen|27|Francisco Estrada|2|1|39|100|480|3|50
+gen|28|Laureano Roza|2|1|40|100|520|3|49
+gen|29|Enrique Fdez. García|3|2|59|150|580|4|48
+gen|30|José Mª Rozada|1|0|11|50|220|2|47
+gen|31|Javier Alonso Ortego|2|1|34|100|480|5|46
+gen|32|Victor Delgado|1|0|8|50|160|2|45
+gen|33|Antonio Rodriguez|2|1|41|100|420|4|42
+gen|34|Manuel Martínez Chaveli|1|0|19|50|380|3|41
+gen|35|Javier Antolín|1|0|18|50|360|2|40
+gen|36|Jaime Glez. Del Campo|3|2|49|150|440|3|39
+gen|37|Juan Turueño García|1|0|13|50|260|4|38
+gen|38|Isidro Peñalver|2|1|33|100|420|3|37
+gen|39|José Ramón Arboleya|2|1|32|100|400|4|36
+gen|40|Patricio Suárez|2|1|27|100|380|2|35
+gen|41|José Luis Maestre|1|1|17|50|340|3|32
+gen|42|José Manuel Tamargo|1|0|15|50|300|2|31
+gen|43|Santos Romero|2|1|29|100|300|2|30
+gen|44|José Fco. Alv. Gayo|1|1|13|50|260|2|29
+gen|45|José Eugenio Torres|2|1|29|100|320|2|28
+gen|46|Juan Zorrozua|3|2|49|150|380|3|27
+gen|47|Ramón Antuña|1|0|12|50|240|2|26
+gen|48|José Manuel Rodriguez|2|1|17|100|200|2|25
+gen|49|Fernando Dominguez|1|0|15|50|300|2|22
+gen|50|Jesús Losa|1|0|14|50|280|2|21
+gen|51|José Alberto Flórez|1|0|13|50|260|2|20
+gen|52|Rafael Carril|1|0|12|50|240|2|19
+gen|53|Felix Arboleya|1|0|7|50|140|1|18
+gen|54|Julio Ordieres|1|0|6|50|120|1|18
+gen|55|Gonzalo Fernández|0|0|0|0|||18
+gen|56|Brian A. Guantivar|1|0|16|50|320|2|18
 gen|57|Jesús Arribas|0|0|0|0|||-20
 pto|1|100
 pto|2|90
@@ -335,7 +346,7 @@ pto|52|19
 pto|53|18
 pto|54|18
 pto|55|18
-pto|56|-20
+pto|56|18
 pto|57|-20
 pto|58|18
 pto|59|18
@@ -343,82 +354,82 @@ pto|60|18
 pto|61|18
 pto|62|18
 pto|63|18
-rk|José Ruiz|567|77|100|100|100|90|100
-rk|Benedicto Conlledo|538|90|83|90|85|100|90
-rk|Orlando Vázquez|507|100|90|78|77|85|77
-rk|Antonio Rguez. Mesa|467|76|78|85|90|68|70
-rk|Victor Jaramillo|463|85|76|83|78|69|72
-rk|Antonio Menéndez|443|72|75|69|66|83|78
-rk|Julián Ruiz|435|62|66|62|83|77|85
-rk|David Mejido|434|75|69|71|75|75|69
-rk|Angel Albir Martínez|425|65|67|77|69|72|75
-rk|Manuel Gutierrez|423|69|72|67|71|76|68
-rk|Javier García Torre|416|68|58|68|68|78|76
-rk|Luis Espinosa|414|70|85|65|49|62|83
-rk|Avelino Aller|409|67|71|76|70|65|60
-rk|Mario Guglielmetti|370|59|57|72|60|56|66
-rk|Roberto B. Pinho|366|61|61|58|59|70|57
-rk|Fernando Menéndez|366|42|62|48|76|71|67
-rk|Victor Delgado|344|58|60|55|57|55|59
-rk|Raúl Hoyos Laguna|330|31|68|32|72|66|61
-rk|Manuel García García|324|83|51|60|42|58|30
+rk|José Ruiz|575|85|100|100|100|90|100
+rk|Benedicto Conlledo|513|65|83|90|85|100|90
+rk|Antonio Rguez. Mesa|491|100|78|85|90|68|70
+rk|Orlando Vázquez|476|69|90|78|77|85|77
+rk|Victor Jaramillo|461|83|76|83|78|69|72
+rk|Julián Ruiz|451|78|66|62|83|77|85
+rk|Antonio Menéndez|439|68|75|69|66|83|78
+rk|David Mejido|436|77|69|71|75|75|69
+rk|Luis Espinosa|434|90|85|65|49|62|83
+rk|Angel Albir Martínez|430|70|67|77|69|72|75
+rk|Javier García Torre|423|75|58|68|68|78|76
+rk|Manuel Gutierrez|413|59|72|67|71|76|68
+rk|Avelino Aller|400|58|71|76|70|65|60
+rk|Fernando Menéndez|386|62|62|48|76|71|67
+rk|Mario Guglielmetti|366|55|57|72|60|56|66
+rk|Roberto B. Pinho|362|57|61|58|59|70|57
+rk|Raúl Hoyos Laguna|351|52|68|32|72|66|61
+rk|José Fernández Cordero|332|66|50|45|56|57|58
+rk|Victor Delgado|331|45|60|55|57|55|59
+rk|José Luis García Méndez|326|61|56|61|51|49|48
 rk|Benito Eguiagaray|322|71|70|70|0|61|50
-rk|Rubén Alvarez Lao|318|57|49|50|48|67|47
-rk|José Fernández Cordero|315|49|50|45|56|57|58
-rk|José Luis García Méndez|312|47|56|61|51|49|48
-rk|José Mª Rozada|305|56|59|49|50|45|46
-rk|Javier Antolín|295|48|52|40|52|48|55
-rk|Laureano Roza|291|51|51|37|55|41|56
-rk|Antonio López Hernández|284|60|55|56|62|51|0
-rk|José Luis Piñeiro|275|66|77|59|0|31|42
-rk|Francisco Estrada|272|52|46|38|47|37|52
-rk|Javier Alonso Ortego|266|32|41|29|67|52|45
-rk|Adolfo Laguna|262|45|30|42|38|42|65
-rk|Manuel Martínez Chaveli|262|38|47|57|40|39|41
-rk|Juan Turueño García|251|55|39|20|39|59|39
-rk|José Ramón Arboleya|239|46|48|52|46|47|0
-rk|Juan Carlos Menéndez|237|39|37|27|61|35|38
-rk|Jesús Peñalver|218|78|65|75|0|0|0
-rk|José Manuel Tamargo|215|36|35|41|41|27|35
-rk|Enrique Fdez. García|214|28|40|51|45|50|0
-rk|Patricio Suárez|212|37|42|35|35|32|31
-rk|Felix Naves|196|30|45|30|36|26|29
-rk|Antonio Rodriguez|191|0|0|36|58|60|37
-rk|Marcelino Vázquez|158|27|25|28|26|25|27
-rk|Ramón Antuña|151|25|29|26|27|18|26
-rk|Isidro Peñalver|146|41|0|39|37|29|0
-rk|Jesús Losa|124|29|0|31|32|0|32
-rk|Jaime Glez. Del Campo|120|40|0|-20|31|18|51
+rk|Rubén Alvarez Lao|317|56|49|50|48|67|47
+rk|José Mª Rozada|296|47|59|49|50|45|46
+rk|Manuel García García|292|51|51|60|42|58|30
+rk|Antonio López Hernández|291|67|55|56|62|51|0
+rk|Laureano Roza|289|49|51|37|55|41|56
+rk|Javier Antolín|287|40|52|40|52|48|55
+rk|Javier Alonso Ortego|280|46|41|29|67|52|45
+rk|Adolfo Laguna|277|60|30|42|38|42|65
+rk|Francisco Estrada|270|50|46|38|47|37|52
+rk|Manuel Martínez Chaveli|265|41|47|57|40|39|41
+rk|Enrique Fdez. García|234|48|40|51|45|50|0
+rk|Juan Turueño García|234|38|39|20|39|59|39
+rk|Antonio Rodriguez|233|42|0|36|58|60|37
+rk|José Ramón Arboleya|229|36|48|52|46|47|0
+rk|Jesús Peñalver|212|72|65|75|0|0|0
+rk|Patricio Suárez|210|35|42|35|35|32|31
+rk|José Manuel Tamargo|210|31|35|41|41|27|35
+rk|José Luis Piñeiro|209|0|77|59|0|31|42
+rk|Juan Carlos Menéndez|198|0|37|27|61|35|38
+rk|Felix Naves|166|0|45|30|36|26|29
+rk|Ramón Antuña|152|26|29|26|27|18|26
+rk|Isidro Peñalver|142|37|0|39|37|29|0
+rk|Marcelino Vázquez|131|0|25|28|26|25|27
+rk|Santiago Rguez. García|126|76|28|0|22|0|0
+rk|Jaime Glez. Del Campo|119|39|0|-20|31|18|51
+rk|Jesús Losa|116|21|0|31|32|0|32
+rk|Santos Romero|115|30|26|21|0|38|0
 rk|Luis Orea|110|0|36|46|28|0|0
-rk|Santos Romero|105|20|26|21|0|38|0
-rk|José Fco. Alv. Gayo|83|35|0|-20|20|20|28
+rk|José Manuel Rodriguez|105|25|0|0|19|21|40
 rk|Santiago Caballero|83|0|0|0|21|0|62
-rk|José Manuel Rodriguez|80|0|0|0|19|21|40
+rk|José Fco. Alv. Gayo|77|29|0|-20|20|20|28
 rk|Bernardo Gutierrez|74|0|27|47|0|0|0
+rk|José Eugenio Torres|72|28|0|22|0|22|0
 rk|José Francisco Pérez|72|0|31|-20|25|0|36
 rk|Fernando Alonso|71|0|0|0|0|0|71
-rk|Santiago Rguez. García|68|18|28|0|22|0|0
+rk|José Luis Maestre|68|32|0|0|0|36|0
 rk|Fernando Fraile|66|0|0|66|0|0|0
-rk|José Eugenio Torres|63|19|0|22|0|22|0
 rk|Juan Rafael López|62|0|32|0|0|30|0
-rk|Ignacio Iglesias|50|50|0|0|0|0|0
 rk|Samuel Moreno|49|0|0|0|0|0|49
+rk|José Alberto Flórez|48|20|0|0|0|28|0
 rk|Mauricio Vizán De Uña|46|0|0|0|0|46|0
-rk|Jesús Arribas|40|0|0|0|0|40|0
-rk|José Luis Maestre|36|0|0|0|0|36|0
+rk|Felix Arboleya|37|18|0|0|0|19|0
+rk|Gonzalo Fernández|36|18|0|0|0|18|0
 rk|Angel Albir Rañón|30|0|0|0|30|0|0
 rk|Adolfo Sánchez|29|0|0|0|29|0|0
-rk|José Alberto Flórez|28|0|0|0|0|28|0
-rk|Rafael Lozoya|26|26|0|0|0|0|0
+rk|Juan Zorrozua|27|27|||||
 rk|Fernando Dominguez|22|22|0|0|0|0|0
-rk|Matías Rguez. Santamarta|21|21|0|0|0|0|0
+rk|Jesús Arribas|20|-20|0|0|0|40|0
+rk|Rafael Carril|19|19|||||
 rk|Fernando Barril|19|0|0|19|0|0|0
-rk|Felix Arboleya|19|0|0|0|0|19|0
-rk|José Mª Serrano|18|18|0|0|0|0|0
-rk|Gonzalo Fernández|18|0|0|0|0|18|0
+rk|Julio Ordieres|18|18|||||
+rk|Brian A. Guantivar|18|18|||||
+rk|Ignacio Iglesias|0|0|0|0|0|0|0
+rk|Rafael Lozoya|0|0|0|0|0|0|0
+rk|Matías Rguez. Santamarta|0|0|0|0|0|0|0
+rk|José Mª Serrano|0|0|0|0|0|0|0
 rk|Esteban Rodriguez|0|0|0|0|0|0|0
-rk|Herminio Glez. Vallina|-20|-20|0|0|0|0|0
-rk|Rafael Carril|||||||
-rk|Julio Ordieres|||||||
-rk|Brian A. Guantivar|||||||
-rk|Juan Zorrozua|||||||
+rk|Herminio Glez. Vallina|0|0|0|0|0|0|0
