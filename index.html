@@ -610,18 +610,18 @@ function vIns(I){const st=insEst(I),pr=I.modo==='prueba';
   const plazo=`Del ${fLarga(I.abre)} al ${fLarga(I.cie)}`+(I.baj&&I.baj!==I.cie?` · bajas hasta el ${fLarga(I.baj)}`:'');
   const form=!SVC?`<p class="note"><b>Inscripción en preparación.</b> Todavía no está conectado el servicio de inscripciones.</p>`:st==='antes'?`<p class="note">La inscripción se abre el <b>${esc(fLarga(I.abre))}</b>.</p>`:st==='cerrada'?`<p class="note">El plazo de inscripción terminó el <b>${esc(fLarga(I.cie))}</b>.</p>`:`<form id="insf" class="insf" novalidate>
    <fieldset><legend>1. Jugador</legend>
-    <div id="ins-bus"><input type="text" id="ins-q" placeholder="Escribe nombre o apellido" autocomplete="off" aria-label="Buscar jugador" aria-describedby="ins-qh"><small class="legend" id="ins-qh">Elige el nombre de la lista oficial (ranking tras el último torneo).</small><div class="ihits" id="ins-hits" hidden></div><button type="button" class="lnk" id="ins-new">No aparezco en la lista</button></div>
+    <div id="ins-bus"><input type="text" id="ins-q" placeholder="Escribe tu nombre o un apellido" autocomplete="off" aria-label="Buscar jugador" aria-describedby="ins-qh"><small class="legend" id="ins-qh">Escribe al menos 3 letras y elige tu nombre en la lista que aparecerá debajo. Si no apareces, pulsa «No aparezco en la lista».</small><div class="ihits" id="ins-hits" hidden></div><button type="button" class="lnk" id="ins-new">No aparezco en la lista</button></div>
     <div id="ins-sel" hidden></div>
     <div id="ins-nuevo" hidden><div class="f2"><label>Nombre<input type="text" id="ins-nom" autocomplete="given-name"></label><label>Primer apellido<input type="text" id="ins-ap1"></label><label>Segundo apellido<input type="text" id="ins-ap2"></label><label>Club<input type="text" id="ins-club"></label></div><small class="legend">Como en el DNI. La Federación revisará el alta.</small><button type="button" class="lnk" id="ins-vuelve">‹ Volver a la lista</button></div>
    </fieldset>
    <fieldset><legend>2. ¿Quién hace la inscripción?</legend>
     <label class="opt"><input type="radio" name="quien" value="yo" checked> Soy el jugador</label>
     <label class="opt"><input type="radio" name="quien" value="otro"> Inscribo a otro jugador</label>
-    <label id="ins-porw" hidden>Tu nombre y apellidos<input type="text" id="ins-por" autocomplete="name"></label>
+    <label id="ins-porw" hidden>Tu nombre y apellidos<input type="text" id="ins-por" autocomplete="name"><small class="legend">El enlace de confirmación te llegará a ti, al email que pongas abajo.</small></label>
    </fieldset>
-   <fieldset><legend>3. Contacto (no se publica)</legend>
-    <div class="f2"><label>Email<input type="email" id="ins-email" autocomplete="email" inputmode="email"></label><label>Móvil<input type="tel" id="ins-movil" autocomplete="tel" inputmode="tel"></label></div>
-    <small class="legend">Al menos uno. Con email recibirás un enlace para confirmar la inscripción.</small>
+   <fieldset><legend>3. Email (no se publica)</legend>
+    <label>Email<input type="email" id="ins-email" autocomplete="email" inputmode="email"></label>
+    <small class="legend">Recibirás un enlace para confirmar la inscripción. Hasta que lo pulses, figurará como pendiente.</small>
    </fieldset>
    <label class="opt"><input type="checkbox" id="ins-acepto"> <span>Acepto las bases de la prueba y que la Federación use estos datos solo para gestionar la inscripción y avisarme.</span></label>
    <input type="text" id="ins-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -635,7 +635,7 @@ function vIns(I){const st=insEst(I),pr=I.modo==='prueba';
     <p class="legend">La cuota se paga en efectivo en la sede, el día de la primera partida.</p></section>
    <section><div class="rhead"><h2>Inscritos</h2><span class="rmeta" id="ins-n"></span></div><div id="ins-lista"><p class="dim">Cargando…</p></div>
     <p class="legend">Lista provisional, por puesto en el ranking. «Pendiente»: falta confirmar el email o que la Federación revise la inscripción. El orden del cuadro se publica al cerrar la inscripción.</p>
-    ${SVC&&st!=='antes'&&HOY()<=I.baj?`<details class="more"><summary>Darse de baja</summary><form id="insb" class="insf" novalidate><label>Jugador<select id="insb-j"><option value="">Elige…</option></select></label><div class="f2" style="margin-top:10px"><label>Email<input type="email" id="insb-email" autocomplete="email"></label><label>Móvil<input type="tel" id="insb-movil" autocomplete="tel"></label></div><small class="legend">El mismo email o móvil que se usó al inscribirse.</small><label class="opt"><input type="checkbox" id="insb-ok"> Confirmo que quiero darme de baja</label><button type="submit" class="btn sec">Darme de baja</button><div id="insb-msg" class="imsg" role="status" hidden></div></form></details>`:''}
+    ${SVC&&st!=='antes'&&HOY()<=I.baj?`<details class="more"><summary>Darse de baja</summary><form id="insb" class="insf" novalidate><label>Jugador<select id="insb-j"><option value="">Elige…</option></select></label><label style="margin-top:10px">Email<input type="email" id="insb-email" autocomplete="email"></label><small class="legend">El mismo email que se usó al inscribirse.</small><label class="opt"><input type="checkbox" id="insb-ok"> Confirmo que quiero darme de baja</label><button type="submit" class="btn sec">Darme de baja</button><div id="insb-msg" class="imsg" role="status" hidden></div></form></details>`:''}
    </section>
   </div>`}
 function insLista(I){const el=document.getElementById('ins-lista');if(!el)return;if(!SVC){el.innerHTML='<p class="note">Todavía no hay inscritos.</p>';return}
@@ -664,12 +664,12 @@ function insInit(I){insLista(I);const ge=id=>document.getElementById(id);
     f.addEventListener('input',()=>{conf.hidden=true});
     f.addEventListener('submit',e=>{e.preventDefault();msg.hidden=true;conf.hidden=true;
       const v=id=>ge(id).value.trim(),quien=f.querySelector('[name=quien]:checked').value;
-      const d={accion:'alta',prueba:I.id,quien,por:quien==='otro'?v('ins-por'):'',email:v('ins-email'),movil:v('ins-movil'),web:ge('ins-web').value};
+      const d={accion:'alta',prueba:I.id,quien,por:quien==='otro'?v('ins-por'):'',email:v('ins-email'),web:ge('ins-web').value};
       if(nuevo)Object.assign(d,{nuevo:true,nom:v('ins-nom'),ap1:v('ins-ap1'),ap2:v('ins-ap2'),club:v('ins-club')});else d.jugador=sel?sel.n:'';
-      const err=!nuevo&&!sel?'Elige el jugador en la lista (escribe al menos 3 letras de su nombre o apellido).':nuevo&&(!d.nom||!d.ap1)?'Escribe el nombre y el primer apellido.':quien==='otro'&&!d.por?'Escribe tu nombre: quien hace la inscripción.':!d.email&&!d.movil?'Indica un email o un móvil.':d.email&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)?'El email no parece correcto.':d.movil&&!/^(\+?34|0034)?[6789]\d{8}$/.test(d.movil.replace(/[\s.()-]/g,''))?'El móvil debe tener 9 cifras.':!ge('ins-acepto').checked?'Marca la casilla de aceptación.':'';
+      const err=!nuevo&&!sel?'Elige el jugador en la lista (escribe al menos 3 letras de su nombre o apellido).':nuevo&&(!d.nom||!d.ap1)?'Escribe el nombre y el primer apellido.':quien==='otro'&&!d.por?'Escribe tu nombre: quien hace la inscripción.':!d.email?'Indica un email.':!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)?'El email no parece correcto.':!ge('ins-acepto').checked?'Marca la casilla de aceptación.':'';
       if(err)return insMsg(msg,false,err);
       const nm=nuevo?[d.nom,d.ap1,d.ap2].filter(Boolean).join(' '):sel.n;pend=d;
-      conf.innerHTML=`<p style="margin:0 0 10px">Vas a inscribir a <b>${esc(nm)}</b> ${nuevo?'(alta nueva)':'(nº '+sel.pos+' del ranking)'} en <b>${esc(I.t)}</b>.${quien==='otro'?'<br>Inscripción hecha por: <b>'+esc(d.por)+'</b>.':''}<br><small class="dim">Contacto: ${esc([d.email,d.movil].filter(Boolean).join(' · '))}</small></p><p style="margin:0 0 4px"><b>${quien==='otro'?'¿Es correcto?':'¿Eres tú?'}</b></p><div class="ibtns"><button type="button" class="btn" id="ins-si">${quien==='otro'?'Sí, inscribirle':'Sí, soy yo: inscribirme'}</button><button type="button" class="btn sec" id="ins-no">Corregir</button></div>`;
+      conf.innerHTML=`<p style="margin:0 0 10px">Vas a inscribir a <b>${esc(nm)}</b> ${nuevo?'(alta nueva)':'(nº '+sel.pos+' del ranking)'} en <b>${esc(I.t)}</b>.${quien==='otro'?'<br>Inscripción hecha por: <b>'+esc(d.por)+'</b>.':''}<br><small class="dim">Email: ${esc(d.email)}</small></p><p style="margin:0 0 4px"><b>${quien==='otro'?'¿Es correcto?':'¿Eres tú?'}</b></p><div class="ibtns"><button type="button" class="btn" id="ins-si">${quien==='otro'?'Sí, inscribirle':'Sí, soy yo: inscribirme'}</button><button type="button" class="btn sec" id="ins-no">Corregir</button></div>`;
       conf.hidden=false;conf.scrollIntoView({block:'nearest',behavior:'smooth'})});
     conf.addEventListener('click',e=>{
       if(e.target.id==='ins-no'){conf.hidden=true;return}
@@ -679,8 +679,8 @@ function insInit(I){insLista(I);const ge=id=>document.getElementById(id);
   }
   const fb=ge('insb');
   if(fb)fb.addEventListener('submit',e=>{e.preventDefault();const m=ge('insb-msg'),b=fb.querySelector('button');
-    const d={accion:'baja',prueba:I.id,jugador:ge('insb-j').value,email:ge('insb-email').value.trim(),movil:ge('insb-movil').value.trim()};
-    if(!d.jugador)return insMsg(m,false,'Elige el jugador.');if(!d.email&&!d.movil)return insMsg(m,false,'Indica el email o el móvil de la inscripción.');if(!ge('insb-ok').checked)return insMsg(m,false,'Marca la casilla para confirmar la baja.');
+    const d={accion:'baja',prueba:I.id,jugador:ge('insb-j').value,email:ge('insb-email').value.trim()};
+    if(!d.jugador)return insMsg(m,false,'Elige el jugador.');if(!d.email)return insMsg(m,false,'Indica el email de la inscripción.');if(!ge('insb-ok').checked)return insMsg(m,false,'Marca la casilla para confirmar la baja.');
     b.disabled=true;insPost(d).then(r=>{insMsg(m,r.ok,r.msg||'Respuesta no válida.');if(r.ok){fb.reset();insLista(I)}}).catch(()=>insMsg(m,false,'No se ha podido enviar. Inténtalo de nuevo.')).finally(()=>{b.disabled=false})});
 }
 /* data/calendario.txt (sale de la hoja PUBLICAR del Excel del calendario)
