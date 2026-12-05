@@ -165,6 +165,31 @@ details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--clo
 @media(prefers-reduced-motion:reduce){#cue,#route{animation:none!important}}
 #route{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .4s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+/* inscripciones */
+.insw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 32px;align-items:start}
+@media(max-width:860px){.insw{grid-template-columns:1fr}}
+.insf fieldset{border:0;padding:0;margin:0 0 18px}
+.insf legend{font:600 17px Lexend,system-ui,sans-serif;margin-bottom:8px;padding:0}
+.insf label{display:block;font-size:14px;color:var(--mute)}
+.insf label input,.insf label select,.insf>div>input,#ins-bus>input{display:block;width:100%;margin-top:4px;font:16px Lexend,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:46px}
+.insf input:focus,.insf select:focus{outline:3px solid light-dark(#006BB0,#FDE467);outline-offset:1px}
+.insf .opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font-size:15px}
+.insf .opt input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--cloth)}
+.insf small.legend{display:block;margin-top:6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.f2{grid-template-columns:1fr}}
+.ihits{border:1px solid var(--line);border-radius:8px;margin-top:6px;overflow:hidden;background:var(--card)}
+.ihits button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Lexend,system-ui,sans-serif;padding:10px 12px;min-height:46px;cursor:pointer}
+.ihits button:first-child{border-top:0}.ihits button:hover{background:var(--chip)}.ihits small{color:var(--mute);white-space:nowrap}
+.isel{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--cloth);border-radius:10px;background:var(--card)}
+.btn{font:600 16px Lexend,system-ui,sans-serif;padding:12px 20px;border-radius:8px;border:0;background:var(--cloth);color:#fff;min-height:48px;cursor:pointer;margin-top:8px}
+.btn.sec{background:var(--chip);color:var(--ink)}.btn[disabled]{opacity:.6;cursor:wait}
+.lnk{border:0;background:none;color:var(--cloth);font:600 15px Lexend,system-ui,sans-serif;padding:8px 0;cursor:pointer;min-height:44px}
+.ibtns{display:flex;gap:10px;flex-wrap:wrap}
+.iconf{margin-top:16px;padding:16px;border:2px solid var(--gold);border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.imsg{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:500}
+.imsg.ok{background:color-mix(in srgb,var(--cloth) 14%,var(--card))}.imsg.ko{background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.insw [hidden]{display:none!important}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* liga + data loading */
 .acta{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -567,6 +592,97 @@ function portada(txt){const L=parse0(txt);
   const nw=[...NOTS,...CONVS.map(c=>({iso:c.pub,c:'Convocatoria',t:'Convocatoria: '+c.t,p:c.d,h:c.h}))].sort((a,b)=>b.iso.localeCompare(a.iso)).map(n=>({...n,f:dCorta(n.iso)}));
   if(CONVS.length)CONV_EJ=false;if(nw.length){NEWS=nw;NEWS_EJ=false}}
 const convDe=id=>CONVS.find(c=>c.id===id&&c.h);
+/* data/inscripciones.txt
+   servicio|url de la aplicación web de Google (termina en /exec)
+   ins|id|título|sede y fechas|apertura|cierre|fin de bajas|lista oficial (fichero con líneas rk)|modo (prueba = solo con ?pruebas) */
+const PRUEBAS=new URLSearchParams(location.search).has('pruebas');
+let INS=[],SVC='';
+function inscripciones(txt){const L=parse0(txt);const s=L.find(f=>f[0]==='servicio');SVC=s&&/^https:\/\/script\.google\.com\//.test(s[1]||'')?s[1]:'';
+  INS=L.filter(f=>f[0]==='ins'&&f[1]).map(f=>({id:f[1].toLowerCase(),t:f[2]||f[1],sede:f[3]||'',abre:isoD(f[4]),cie:isoD(f[5]),baj:isoD(f[6])||isoD(f[5]),lista:f[7]||'',modo:(f[8]||'').toLowerCase()})).filter(i=>i.modo!=='prueba'||PRUEBAS)}
+const insEst=i=>{const h=HOY();return i.abre&&h<i.abre?'antes':i.cie&&h>i.cie?'cerrada':'abierta'};
+const fLarga=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);return d+' de '+MESES[m-1]+(y!==new Date().getFullYear()?' de '+y:'')};
+const insConv=(i,corto)=>({t:corto?'Inscripción en la web ›':i.t,d:(i.modo==='prueba'?'PRUEBA · ':'')+(insEst(i)==='abierta'?'Inscripción abierta en la web':'Inscripción en la web desde el '+fLarga(i.abre))+(corto?'':' · '+i.sede),h:'#'+i.id+'-inscripcion',due:insEst(i)==='abierta'?'Cierra '+dCorta(i.cie):'Abre '+dCorta(i.abre)});
+const RKF={};
+const insJug=I=>RKF[I.lista]||(RKF[I.lista]=load(I.lista).then(t=>parse0(t).filter(f=>f[0]==='rk'&&f[1]).map((f,i)=>({n:f[1],pos:i+1}))).catch(()=>[]));
+const insPost=d=>fetch(SVC,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
+const insMsg=(el,ok,t)=>{el.hidden=false;el.className='imsg '+(ok?'ok':'ko');el.textContent=t};
+function vIns(I){const st=insEst(I),pr=I.modo==='prueba';
+  const plazo=`Del ${fLarga(I.abre)} al ${fLarga(I.cie)}`+(I.baj&&I.baj!==I.cie?` · bajas hasta el ${fLarga(I.baj)}`:'');
+  const form=!SVC?`<p class="note"><b>Inscripción en preparación.</b> Todavía no está conectado el servicio de inscripciones.</p>`:st==='antes'?`<p class="note">La inscripción se abre el <b>${esc(fLarga(I.abre))}</b>.</p>`:st==='cerrada'?`<p class="note">El plazo de inscripción terminó el <b>${esc(fLarga(I.cie))}</b>.</p>`:`<form id="insf" class="insf" novalidate>
+   <fieldset><legend>1. Jugador</legend>
+    <div id="ins-bus"><input type="text" id="ins-q" placeholder="Escribe nombre o apellido" autocomplete="off" aria-label="Buscar jugador" aria-describedby="ins-qh"><small class="legend" id="ins-qh">Elige el nombre de la lista oficial (ranking tras el último torneo).</small><div class="ihits" id="ins-hits" hidden></div><button type="button" class="lnk" id="ins-new">No aparezco en la lista</button></div>
+    <div id="ins-sel" hidden></div>
+    <div id="ins-nuevo" hidden><div class="f2"><label>Nombre<input type="text" id="ins-nom" autocomplete="given-name"></label><label>Primer apellido<input type="text" id="ins-ap1"></label><label>Segundo apellido<input type="text" id="ins-ap2"></label><label>Club<input type="text" id="ins-club"></label></div><small class="legend">Como en el DNI. La Federación revisará el alta.</small><button type="button" class="lnk" id="ins-vuelve">‹ Volver a la lista</button></div>
+   </fieldset>
+   <fieldset><legend>2. ¿Quién hace la inscripción?</legend>
+    <label class="opt"><input type="radio" name="quien" value="yo" checked> Soy el jugador</label>
+    <label class="opt"><input type="radio" name="quien" value="otro"> Inscribo a otro jugador</label>
+    <label id="ins-porw" hidden>Tu nombre y apellidos<input type="text" id="ins-por" autocomplete="name"></label>
+   </fieldset>
+   <fieldset><legend>3. Contacto (no se publica)</legend>
+    <div class="f2"><label>Email<input type="email" id="ins-email" autocomplete="email" inputmode="email"></label><label>Móvil<input type="tel" id="ins-movil" autocomplete="tel" inputmode="tel"></label></div>
+    <small class="legend">Al menos uno. Con email recibirás un enlace para confirmar la inscripción.</small>
+   </fieldset>
+   <label class="opt"><input type="checkbox" id="ins-acepto"> <span>Acepto las bases de la prueba y que la Federación use estos datos solo para gestionar la inscripción y avisarme.</span></label>
+   <input type="text" id="ins-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button type="submit" class="btn">Revisar inscripción</button>
+   <div id="ins-conf" class="iconf" hidden></div>
+   <div id="ins-msg" class="imsg" role="status" hidden></div>
+  </form>`;
+  return `${pr?'<p class="note" style="margin-top:20px"><b>Inscripción de prueba.</b> No es una convocatoria oficial: las fechas son provisionales y las inscripciones de prueba se borrarán.</p>':''}
+  <div class="insw">
+   <section><div class="rhead"><h2>Inscripción</h2><span class="rmeta">${esc(plazo)}</span></div>${form}
+    <p class="legend">La cuota se paga en efectivo en la sede, el día de la primera partida.</p></section>
+   <section><div class="rhead"><h2>Inscritos</h2><span class="rmeta" id="ins-n"></span></div><div id="ins-lista"><p class="dim">Cargando…</p></div>
+    <p class="legend">Lista provisional, por puesto en el ranking. «Pendiente»: falta confirmar el email o que la Federación revise la inscripción. El orden del cuadro se publica al cerrar la inscripción.</p>
+    ${SVC&&st!=='antes'&&HOY()<=I.baj?`<details class="more"><summary>Darse de baja</summary><form id="insb" class="insf" novalidate><label>Jugador<select id="insb-j"><option value="">Elige…</option></select></label><div class="f2" style="margin-top:10px"><label>Email<input type="email" id="insb-email" autocomplete="email"></label><label>Móvil<input type="tel" id="insb-movil" autocomplete="tel"></label></div><small class="legend">El mismo email o móvil que se usó al inscribirse.</small><label class="opt"><input type="checkbox" id="insb-ok"> Confirmo que quiero darme de baja</label><button type="submit" class="btn sec">Darme de baja</button><div id="insb-msg" class="imsg" role="status" hidden></div></form></details>`:''}
+   </section>
+  </div>`}
+function insLista(I){const el=document.getElementById('ins-lista');if(!el)return;if(!SVC){el.innerHTML='<p class="note">Todavía no hay inscritos.</p>';return}
+  fetch(SVC+'?accion=lista&prueba='+encodeURIComponent(I.id)).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;const L=r.inscritos||[];
+    document.getElementById('ins-n').textContent=L.length?L.length+(L.length===1?' jugador':' jugadores'):'';
+    el.innerHTML=L.length?`<div class="scroll"><table><thead><tr><th>Ranking</th><th class="l">Jugador</th><th class="l">Estado</th></tr></thead><tbody>${L.map(x=>`<tr><td class="pos">${x.pos||'–'}</td><td class="l nm">${esc(x.n)}${x.pos?'':' <span class="tag">Nuevo</span>'}</td><td class="l">${x.e==='Inscrito'?'Inscrito':'<span class="tag">Pendiente</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Todavía no hay inscritos.</p>';
+    const s=document.getElementById('insb-j');if(s){const v=s.value;s.innerHTML='<option value="">Elige…</option>'+L.map(x=>`<option${x.n===v?' selected':''}>${esc(x.n)}</option>`).join('')}
+  }).catch(()=>{el.innerHTML='<p class="note">No se ha podido cargar la lista de inscritos.</p>'})}
+function insInit(I){insLista(I);const ge=id=>document.getElementById(id);
+  const f=ge('insf');
+  if(f){let sel=null,nuevo=false,pend=null;
+    const conf=ge('ins-conf'),msg=ge('ins-msg');
+    insJug(I).then(js=>{const q=ge('ins-q'),hits=ge('ins-hits');
+      q.addEventListener('input',()=>{const v=norm(q.value).split(/\s+/).filter(Boolean);if(v.join('').length<3){hits.hidden=true;return}
+        const r=js.filter(j=>{const n=norm(j.n);return v.every(w=>n.includes(w))}).slice(0,8);
+        hits.innerHTML=r.length?r.map(j=>`<button type="button" data-insj="${esc(j.n)}"><span>${esc(j.n)}</span><small>nº ${j.pos} del ranking</small></button>`).join(''):'<p class="dim" style="padding:10px 12px;margin:0">Ningún jugador coincide. Si no estás en la lista, usa «No aparezco en la lista».</p>';hits.hidden=false});
+      hits.addEventListener('click',e=>{const b=e.target.closest('[data-insj]');if(!b)return;sel=js.find(x=>x.n===b.dataset.insj);if(!sel)return;
+        ge('ins-sel').innerHTML=`<div class="isel"><span><b>${esc(sel.n)}</b><br><small class="dim">nº ${sel.pos} del ranking</small></span><button type="button" class="lnk" id="ins-cambia">Cambiar</button></div>`;
+        ge('ins-sel').hidden=false;ge('ins-bus').hidden=true;hits.hidden=true;conf.hidden=true});
+    });
+    const aLista=()=>{sel=null;nuevo=false;ge('ins-sel').hidden=true;ge('ins-nuevo').hidden=true;ge('ins-bus').hidden=false;ge('ins-q').value='';ge('ins-hits').hidden=true};
+    ge('ins-sel').addEventListener('click',e=>{if(e.target.id==='ins-cambia'){aLista();ge('ins-q').focus()}});
+    ge('ins-new').addEventListener('click',()=>{nuevo=true;sel=null;ge('ins-bus').hidden=true;ge('ins-nuevo').hidden=false;ge('ins-nom').focus()});
+    ge('ins-vuelve').addEventListener('click',aLista);
+    f.addEventListener('change',e=>{if(e.target.name==='quien')ge('ins-porw').hidden=e.target.value!=='otro'});
+    f.addEventListener('input',()=>{conf.hidden=true});
+    f.addEventListener('submit',e=>{e.preventDefault();msg.hidden=true;conf.hidden=true;
+      const v=id=>ge(id).value.trim(),quien=f.querySelector('[name=quien]:checked').value;
+      const d={accion:'alta',prueba:I.id,quien,por:quien==='otro'?v('ins-por'):'',email:v('ins-email'),movil:v('ins-movil'),web:ge('ins-web').value};
+      if(nuevo)Object.assign(d,{nuevo:true,nom:v('ins-nom'),ap1:v('ins-ap1'),ap2:v('ins-ap2'),club:v('ins-club')});else d.jugador=sel?sel.n:'';
+      const err=!nuevo&&!sel?'Elige el jugador en la lista (escribe al menos 3 letras de su nombre o apellido).':nuevo&&(!d.nom||!d.ap1)?'Escribe el nombre y el primer apellido.':quien==='otro'&&!d.por?'Escribe tu nombre: quien hace la inscripción.':!d.email&&!d.movil?'Indica un email o un móvil.':d.email&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)?'El email no parece correcto.':d.movil&&!/^(\+?34|0034)?[6789]\d{8}$/.test(d.movil.replace(/[\s.()-]/g,''))?'El móvil debe tener 9 cifras.':!ge('ins-acepto').checked?'Marca la casilla de aceptación.':'';
+      if(err)return insMsg(msg,false,err);
+      const nm=nuevo?[d.nom,d.ap1,d.ap2].filter(Boolean).join(' '):sel.n;pend=d;
+      conf.innerHTML=`<p style="margin:0 0 10px">Vas a inscribir a <b>${esc(nm)}</b> ${nuevo?'(alta nueva)':'(nº '+sel.pos+' del ranking)'} en <b>${esc(I.t)}</b>.${quien==='otro'?'<br>Inscripción hecha por: <b>'+esc(d.por)+'</b>.':''}<br><small class="dim">Contacto: ${esc([d.email,d.movil].filter(Boolean).join(' · '))}</small></p><p style="margin:0 0 4px"><b>${quien==='otro'?'¿Es correcto?':'¿Eres tú?'}</b></p><div class="ibtns"><button type="button" class="btn" id="ins-si">${quien==='otro'?'Sí, inscribirle':'Sí, soy yo: inscribirme'}</button><button type="button" class="btn sec" id="ins-no">Corregir</button></div>`;
+      conf.hidden=false;conf.scrollIntoView({block:'nearest',behavior:'smooth'})});
+    conf.addEventListener('click',e=>{
+      if(e.target.id==='ins-no'){conf.hidden=true;return}
+      if(e.target.id!=='ins-si'||!pend)return;const b=e.target;b.disabled=true;b.textContent='Enviando…';
+      insPost(pend).then(r=>{conf.hidden=true;insMsg(msg,r.ok,r.msg||'Respuesta no válida.');if(r.ok){f.reset();ge('ins-porw').hidden=true;aLista();pend=null;insLista(I)}})
+        .catch(()=>{conf.hidden=true;insMsg(msg,false,'No se ha podido enviar. Comprueba la conexión e inténtalo de nuevo.')})});
+  }
+  const fb=ge('insb');
+  if(fb)fb.addEventListener('submit',e=>{e.preventDefault();const m=ge('insb-msg'),b=fb.querySelector('button');
+    const d={accion:'baja',prueba:I.id,jugador:ge('insb-j').value,email:ge('insb-email').value.trim(),movil:ge('insb-movil').value.trim()};
+    if(!d.jugador)return insMsg(m,false,'Elige el jugador.');if(!d.email&&!d.movil)return insMsg(m,false,'Indica el email o el móvil de la inscripción.');if(!ge('insb-ok').checked)return insMsg(m,false,'Marca la casilla para confirmar la baja.');
+    b.disabled=true;insPost(d).then(r=>{insMsg(m,r.ok,r.msg||'Respuesta no válida.');if(r.ok){fb.reset();insLista(I)}}).catch(()=>insMsg(m,false,'No se ha podido enviar. Inténtalo de nuevo.')).finally(()=>{b.disabled=false})});
+}
 /* data/calendario.txt (sale de la hoja PUBLICAR del Excel del calendario)
    meta|título|pdf   ·   cal|desde|hasta|ámbito|competición|sede|id web|nota
    Las pruebas con fichero propio (id en temporada.txt) y la liga cargada usan las fechas de sus Excel. */
@@ -591,9 +707,11 @@ function home(){
   const IND=indList();
   return `<div class="cols3 sec">
   <section id="convocatorias"><div class="sh"><h2>Convocatorias</h2></div>${(()=>{const ci=c=>`<${c.h?'a href="'+esc(c.h)+'"'+lnk(c.h):'div'} class="item conv"><b>${esc(c.t)}</b>${c.due?`<span class="due${c.off?' off':''}">${esc(c.due)}</span>`:''}<small style="grid-column:1/-1">${esc(c.d)}${c.h&&/\.pdf$/i.test(c.h)?' · <u>Ver convocatoria (PDF)</u>':''}</small></${c.h?'a':'div'}>`;
-    if(CONV_EJ)return `<div class="box">${CONV.map(ci).join('')}</div><p class="legend">Contenido de ejemplo.</p>`;
+    const IA=INS.filter(i=>insEst(i)!=='cerrada');
+    if(CONV_EJ&&!IA.length)return `<div class="box">${CONV.map(ci).join('')}</div><p class="legend">Contenido de ejemplo.</p>`;
     const hoy=HOY(),ab=CONVS.filter(c=>!c.cie||c.cie>=hoy),an=CONVS.filter(c=>c.cie&&c.cie<hoy);
-    return `<div class="box">${ab.length?ab.map(c=>ci({...c,due:c.cie?'Cierra '+dCorta(c.cie):''})).join(''):'<div class="item"><small>No hay convocatorias con la inscripción abierta.</small></div>'}</div>${an.length?`<details class="more"><summary>Convocatorias anteriores (${an.length})</summary><div class="box">${an.map(c=>ci({...c,due:'Cerrada',off:1})).join('')}</div></details>`:''}`})()}</section>
+    const its=[...IA.filter(i=>!ab.some(c=>c.id===i.id)).map(i=>ci(insConv(i))),...ab.flatMap(c=>{const i=IA.find(x=>x.id===c.id);return [ci({...c,due:c.cie?'Cierra '+dCorta(c.cie):''}),...(i?[ci(insConv(i,1))]:[])]})];
+    return `<div class="box">${its.length?its.join(''):'<div class="item"><small>No hay convocatorias con la inscripción abierta.</small></div>'}</div>${an.length?`<details class="more"><summary>Convocatorias anteriores (${an.length})</summary><div class="box">${an.map(c=>ci({...c,due:'Cerrada',off:1})).join('')}</div></details>`:''}`})()}</section>
   <section id="h-calendario"><div class="sh"><h2>Próximas citas</h2><a href="#calendario">Calendario ›</a></div><div class="box">${cal.slice(0,5).map(c=>{const [y,m,d]=c.iso.split('-').map(Number);return `<${c.h?'a href="'+c.h+'"':'div'} class="item cal"><span class="d">${d}<span>${MESES[m-1].slice(0,3)}</span></span><span><b>${esc(c.t)}</b><br><small>${esc(c.w)}</small></span></${c.h?'a':'div'}>`}).join('')||'<div class="item"><small>Sin citas próximas.</small></div>'}</div></section>
   <section id="h-ranking"><div class="sh"><h2>Ranking regional</h2><a href="#ranking">Completo ›</a></div><div class="box">${rk.map((p,i)=>`<div class="item rk"><span class="p">${i+1}</span><b>${esc(p.name)}</b><span class="v">${p.t}</span><span class="b"><i style="width:${100*p.t/mx}%"></i></span></div>`).join('')}</div></section>
   </div>
@@ -796,8 +914,9 @@ function render(){
   const h=location.hash.slice(1);
   const mt=h.match(/^(?:([a-z0-9]+)-)?(rondas|clasificacion|inscritos)$/);let isT=false,tk=null;
   if(mt){const t=mt[1]?TS.find(x=>x.id===mt[1]):mainT();if(t){if(T!==t){T=t;tfacts()}isT=true;tk=mt[2]}}
-  const isL=LT.some(x=>x[0]===h)&&G,isJ=JT.some(x=>x[0]===h)||(h.startsWith('j-')&&!!SLUG[h.slice(2)]),isP=!!PAGES[h]||isJ;
-  const s=isT?'competiciones':isL?'liga':isJ?'jugadores':isP?h:(HOME.includes(h)?h:'inicio');
+  const mi=h.match(/^([a-z0-9]+)-inscripcion$/),IN=mi?INS.find(i=>i.id===mi[1]):null;
+  const isL=LT.some(x=>x[0]===h)&&G,isJ=JT.some(x=>x[0]===h)||(h.startsWith('j-')&&!!SLUG[h.slice(2)]),isP=!!PAGES[h]||isJ||!!IN;
+  const s=isT?'competiciones':isL?'liga':isJ?'jugadores':IN?'competiciones':isP?h:(HOME.includes(h)?h:'inicio');
   document.querySelectorAll('.site a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===s));
   document.getElementById('hero-home').style.display=isT||isL||isP?'none':'';
   document.getElementById('hero-p').style.display=isP?'':'none';
@@ -810,6 +929,9 @@ function render(){
     document.getElementById('tabset').innerHTML=JT.map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('');
     view.innerHTML=fn?vFicha(fn):h==='lideres'?vLideres():h==='cara-a-cara'?vH2H():vJugadores();drawEvo();
     if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
+  }else if(IN){
+    document.getElementById('p-tit').textContent=IN.t;document.getElementById('p-sub').textContent=IN.sede;
+    if(lastHome!==h){view.innerHTML=vIns(IN);insInit(IN);window.scrollTo(0,0)}lastHome=h;
   }else if(isP){
     document.getElementById('p-tit').textContent=PAGES[h][0];document.getElementById('p-sub').textContent=PAGES[h][1];
     view.innerHTML=PAGES[h][2]();if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
@@ -852,7 +974,7 @@ const sv=document.querySelector('.strip svg');const fit=()=>sv.setAttribute('pre
 {const g=document.getElementById('dia');let s='';for(let i=1;i<8;i++){const x=196+i*101;s+=`<circle cx="${x}" cy="10" r="3"/><circle cx="${x}" cy="300" r="3"/>`}for(let i=1;i<4;i++){const y=36+i*59.5;s+=`<circle cx="166" cy="${y}" r="3"/><circle cx="1034" cy="${y}" r="3"/>`}g.innerHTML=s}
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 const DEF='tor|memorial|data/memorial-2026.txt\nliga|data/liga-3b-2026-27.txt';
-const portadaP=Promise.all([load('data/portada.txt').then(portada).catch(()=>{}),load('data/calendario.txt').then(calendario).catch(()=>{})]);
+const portadaP=Promise.all([load('data/portada.txt').then(portada).catch(()=>{}),load('data/calendario.txt').then(calendario).catch(()=>{}),load('data/inscripciones.txt').then(inscripciones).catch(()=>{})]);
 load('data/temporada.txt').catch(()=>DEF).then(man=>{
   const items=man.split(/\r?\n/).map(l=>l.trim().split('|')).filter(f=>f[0]==='tor'||f[0]==='liga');
   return Promise.allSettled(items.map(f=>load(f[0]==='tor'?f[2]:f[1]).then(txt=>({f,txt}))));
@@ -864,7 +986,6 @@ load('data/temporada.txt').catch(()=>DEF).then(man=>{
   if(T)tfacts();if(G)lfacts();buildM();
   document.getElementById('live').innerHTML=liveCard()||'<span class="k">Temporada 2026-27</span><strong>Carambola Asturias</strong><span class="go">Competiciones ›</span>';
   const up=[...TS.map(t=>t.upd?t.short+' '+t.upd:''),G&&G.upd?'liga '+G.upd:''].filter(Boolean).join(' · ');
-  const PRUEBAS=new URLSearchParams(location.search).has('pruebas');
   document.getElementById('foot-note').textContent=(PRUEBAS&&up?'Ficheros publicados: '+up+'.':'')+(CONV_EJ||NEWS_EJ?' Hay contenido de ejemplo en la portada.':'');
   if(!TS.length&&!G)view.innerHTML='<div class="err"><b>No se han podido cargar los datos.</b><br><span class="dim">Comprueba que existen los ficheros de la carpeta data.</span></div>';
   else{lastHome=null;render()}
