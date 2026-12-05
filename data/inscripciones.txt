@@ -9,5 +9,5 @@
 #   - lista oficial: fichero del último torneo jugado; valen los nombres de sus líneas rk (ranking).
 #   - modo: prueba = solo se ve con ?pruebas en la dirección · vacío = visible para todos.
 #
-servicio|PEGAR_AQUI_LA_URL_DEL_SCRIPT
+servicio|https://script.google.com/macros/s/AKfycbweKz1-iIJARY95H0NVaAOX6HnyaD4UKMNeuGhejVkS5gjlM8rKhc9G-zjp7_Zl6gNvrw/exec
 ins|asturias|XLI Campeonato de Asturias · 3 Bandas|C.B. Vetusta (Oviedo) · del 11 al 24 de enero de 2027|05/12/2026|31/12/2026||data/memorial-2026.txt|prueba
