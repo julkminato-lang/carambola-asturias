@@ -1,4 +1,4 @@
-meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-05 8:43
+meta|XVI MEMORIAL CONRADO SUÁREZ|Tres bandas · prueba de ranking|Gijón, del 23 de Noviembre al 4 de Diciembre|Orlando Vázquez|2026-12-05 11:33
 ron|PREVIAS
 ron|1ª RONDA
 ron|2ª RONDA
@@ -385,8 +385,8 @@ rk|Javier Alonso Ortego|280|46|41|29|67|52|45
 rk|Adolfo Laguna|277|60|30|42|38|42|65
 rk|Francisco Estrada|270|50|46|38|47|37|52
 rk|Manuel Martínez Chaveli|265|41|47|57|40|39|41
-rk|Enrique Fdez. García|234|48|40|51|45|50|0
 rk|Juan Turueño García|234|38|39|20|39|59|39
+rk|Enrique Fdez. García|234|48|40|51|45|50|0
 rk|Antonio Rodriguez|233|42|0|36|58|60|37
 rk|José Ramón Arboleya|229|36|48|52|46|47|0
 rk|Jesús Peñalver|212|72|65|75|0|0|0
@@ -407,8 +407,8 @@ rk|José Manuel Rodriguez|105|25|0|0|19|21|40
 rk|Santiago Caballero|83|0|0|0|21|0|62
 rk|José Fco. Alv. Gayo|77|29|0|-20|20|20|28
 rk|Bernardo Gutierrez|74|0|27|47|0|0|0
-rk|José Eugenio Torres|72|28|0|22|0|22|0
 rk|José Francisco Pérez|72|0|31|-20|25|0|36
+rk|José Eugenio Torres|72|28|0|22|0|22|0
 rk|Fernando Alonso|71|0|0|0|0|0|71
 rk|José Luis Maestre|68|32|0|0|0|36|0
 rk|Fernando Fraile|66|0|0|66|0|0|0
