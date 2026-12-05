@@ -1,0 +1,13 @@
+# INSCRIPCIONES DESDE LA WEB · las líneas que empiezan por # no se usan
+# Fechas en formato dd/mm/aaaa. No usar el carácter | dentro de los textos.
+#
+# servicio|dirección de la aplicación web de Google (Implementar → Aplicación web → URL que termina en /exec)
+#
+# ins|id|título|sede y fechas|apertura|cierre|fin de bajas|lista oficial de jugadores|modo
+#   - id: el mismo que tendrá el torneo en temporada.txt y en portada.txt (asturias, oviedo…).
+#   - fin de bajas: vacío = hasta el cierre de la inscripción.
+#   - lista oficial: fichero del último torneo jugado; valen los nombres de sus líneas rk (ranking).
+#   - modo: prueba = solo se ve con ?pruebas en la dirección · vacío = visible para todos.
+#
+servicio|PEGAR_AQUI_LA_URL_DEL_SCRIPT
+ins|asturias|XLI Campeonato de Asturias · 3 Bandas|C.B. Vetusta (Oviedo) · del 11 al 24 de enero de 2027|05/12/2026|31/12/2026||data/memorial-2026.txt|prueba
