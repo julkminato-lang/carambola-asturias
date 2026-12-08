@@ -1,3 +1,9 @@
 tor|gijon|data/trofeo-gijon-2026.txt
 tor|memorial|data/memorial-2026.txt
 liga|data/liga-3b-2026-27.txt
+tor|gijon25|data/2025-26/trofeo-gijon-2025.txt|25-26|E
+tor|memorial25|data/2025-26/memorial-2025.txt|25-26|A
+tor|asturias25|data/2025-26/campeonato-asturias-2026.txt|25-26|C
+tor|oviedo25|data/2025-26/trofeo-oviedo-2026.txt|25-26|B
+tor|vetusta25|data/2025-26/trofeo-vetusta-2026.txt|25-26|D
+tor|copa25|data/2025-26/copa-federacion-2026.txt|25-26|F
