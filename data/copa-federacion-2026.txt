@@ -1,0 +1,248 @@
+meta|XXV Copa Federación|Tres bandas · prueba de ranking|Oviedo del 7 de Mayo al 22 de Mayo de 2026||2026-12-08 11:00
+ron|PREVIAS
+ron|1ª RONDA
+ron|2ª RONDA
+ron|3ª RONDA
+ron|OCTAVOS
+ron|CUARTOS
+ron|SEMIFINALES
+ron|FINAL
+jug|1|Benedicto Conlledo|0
+jug|2|José Ruiz|0
+jug|3|Orlando Vázquez|0
+jug|4|Antonio Rguez. Mesa|0
+jug|5|David Mejido|0
+jug|6|Manuel Gutierrez|0
+jug|7|Angel Albir Martínez|0
+jug|8|Antonio Menéndez|0
+jug|9|Julián Ruiz|0
+jug|10|Avelino Aller|0
+jug|11|Luis Espinosa|0
+jug|12|Javier García Torre|0
+jug|13|Mario Guglielmetti|0
+jug|14|Roberto B. Pinho|0
+jug|15|Victor Delgado|0
+jug|16|Victor Jaramillo|0
+jug|17|Fernando Menéndez|0
+jug|18|Raúl Hoyos Laguna|0
+jug|19|José Mª Rozada|0
+jug|20|José Luis García Méndez|0
+jug|21|José Fernández Cordero|0
+jug|22|Javier Antolín|0
+jug|23|Benito Eguiagaray|0
+jug|24|Rubén Alvarez Lao|0
+jug|25|Javier Alonso Ortego|0
+jug|26|Francisco Estrada|0
+jug|27|Juan Carlos Menéndez|0
+jug|28|Laureano Roza|0
+jug|29|José Luis Piñeiro|0
+jug|30|Manuel Martínez Chaveli|0
+jug|31|José Manuel Tamargo|0
+jug|32|Antonio Rodriguez|0
+jug|33|Adolfo Laguna|0
+jug|34|Manuel García García|0
+jug|35|Jesús Losa|0
+jug|36|Felix Naves|0
+jug|37|Ramón Antuña|0
+jug|38|Patricio Suárez|0
+jug|39|Marcelino Vázquez|0
+jug|40|Juan Turueño García|0
+jug|41|José Fco. Alv. Gayo|0
+jug|42|José Manuel Rodriguez|0
+jug|43|Jaime Glez. Del Campo|0
+jug|44|José Francisco Pérez|0
+jug|45|Santiago Caballero|0
+jug|46|Fernando Alonso|0
+jug|47|Samuel Moreno|0
+par|PREVIAS|1|40|41|JUEVES 7|16:45 H|20|11|50|4|4|40||0
+par|PREVIAS|2|39|42|JUEVES 7|16:45 H|7|8|50|2|1|42||0
+par|PREVIAS|3|38|43|JUEVES 7|18:15 H|19|22|50|3|4|43||0
+par|PREVIAS|4|37|44|JUEVES 7|18:15 H|5|10|50|2|3|44||0
+par|PREVIAS|5|36|45|JUEVES 7|18:15 H|14|24|50|2|5|45||0
+par|PREVIAS|6|35|46|JUEVES 7|18:15 H|25|28|50|3|4|46||0
+par|PREVIAS|7|34|47|JUEVES 7|18:15 H|19|21|50|2|3|47||0
+par|1ª RONDA|1|25|40|||21|13|50|2|2|25||0
+par|1ª RONDA|2|26|42|||15|15|50|3|3|26||0
+par|1ª RONDA|3|27|43|||12|20|50|3|3|43||0
+par|1ª RONDA|4|28|44|||16|11|50|4|3|28||0
+par|1ª RONDA|5|29|45|||27|30|50|6|5|45||0
+par|1ª RONDA|6|30|46|||25|33|50|3|4|46||0
+par|1ª RONDA|7|31|47|||WO|||||47|31|1
+par|1ª RONDA|8|32|33|||12|16|50|3|2|33||0
+par|2ª RONDA|1|24|46|MIÉRCOLES 13|16:45 H|14|32|50|3|7|46||0
+par|2ª RONDA|2|20|28|MIÉRCOLES 13|16:45 H|14|16|50|4|3|28||0
+par|2ª RONDA|3|17|26|MIÉRCOLES 13|18:15 H|31|25|50|5|4|17||0
+par|2ª RONDA|4|21|43|MIÉRCOLES 13|18:15 H|22|21|50|2|2|21||0
+par|2ª RONDA|5|18|47|JUEVES 14|16:45 H|18|17|50|3|2|18||0
+par|2ª RONDA|6|22|25|JUEVES 14|16:45 H|27|9|50|3|2|22||0
+par|2ª RONDA|7|23|45|JUEVES 14|18:15 H|20|35|50|3|5|45||0
+par|2ª RONDA|8|19|33|JUEVES 14|18:15 H|13|17|50|3|2|33||0
+par|3ª RONDA|1|13|22|VIERNES 15|16:45 H|22|7|50|2|1|13||0
+par|3ª RONDA|2|11|18|VIERNES 15|16:45 H|32|16|50|3|2|11||0
+par|3ª RONDA|3|14|17|VIERNES 15|18:15 H|14|18|50|2|2|17||0
+par|3ª RONDA|4|16|45|VIERNES 15|18:15 H|40|17|47|4|4|16||0
+par|3ª RONDA|5|12|21|LUNES 18|16:45 H|31|15|50|4|2|12||0
+par|3ª RONDA|6|15|46|LUNES 18|16:45 H|16|32|50|2|6|46||0
+par|3ª RONDA|7|10|33|LUNES 18|18:15 H|16|16|50|2|2|33||0
+par|3ª RONDA|8|9|28|LUNES 18|18:15 H|31|7|50|3|2|9||0
+par|OCTAVOS|1|1|33|MARTES 19|16:45 H|40|14|46|5|2|1||0
+par|OCTAVOS|2|6|11|MARTES 19|16:45 H|19|26|50|3|3|11||0
+par|OCTAVOS|3|2|17|MARTES 19|18:15 H|29|17|50|4|4|2||0
+par|OCTAVOS|4|7|46|MARTES 19|18:15 H|29|29|50|4|3|7||0
+par|OCTAVOS|5|3|13|MIÉRCOLES 20|16:45 H|34|17|50|5|2|3||0
+par|OCTAVOS|6|8|16|MIÉRCOLES 20|16:45 H|38|33|50|7|5|8||0
+par|OCTAVOS|7|4|9|MIÉRCOLES 20|18:15 H|25|27|50|3|4|9||0
+par|OCTAVOS|8|5|12|MIÉRCOLES 20|18:15 H|21|24|50|5|3|12||0
+par|CUARTOS|1|2|7|JUEVES 21|16:30 H|40|10|30|6|2|2||0
+par|CUARTOS|2|8|11|JUEVES 21|16:30 H|25|26|50|4|3|11||0
+par|CUARTOS|3|1|12|JUEVES 21|18:00 H|28|19|50|4|2|1||0
+par|CUARTOS|4|3|9|JUEVES 21|18:00 H|20|24|50|3|2|9||0
+par|SEMIFINALES|1|2|9|VIERNES 22|16:30 H|40|24|28|6|6|2||0
+par|SEMIFINALES|2|1|11|VIERNES 22|16:30 H|28|23|50|3|3|1||0
+par|FINAL|1|2|1|VIERNES 22|18:45 H|40|39|37|7|8|2||0
+cla|PREVIAS|1|1|35|3
+cla|PREVIAS|2|1|38|3
+cla|PREVIAS|3|1|34|2
+cla|PREVIAS|4|1|36|2
+cla|PREVIAS|5|1|41|4
+cla|PREVIAS|6|1|39|2
+cla|PREVIAS|7|1|37|2
+cla|1ª RONDA|1|1|46|4
+cla|1ª RONDA|2|1|45|5
+cla|1ª RONDA|3|1|25|2
+cla|1ª RONDA|4|1|43|3
+cla|1ª RONDA|5|1|28|4
+cla|1ª RONDA|6|1|33|2
+cla|1ª RONDA|7|1|47|0
+cla|1ª RONDA|8|1|26|3
+cla|2ª RONDA|1|1|45|5
+cla|2ª RONDA|2|1|46|7
+cla|2ª RONDA|3|1|17|5
+cla|2ª RONDA|4|1|22|3
+cla|2ª RONDA|5|1|21|2
+cla|2ª RONDA|6|1|18|3
+cla|2ª RONDA|7|1|33|2
+cla|2ª RONDA|8|1|28|3
+cla|3ª RONDA|1|1|16|4
+cla|3ª RONDA|2|1|46|6
+cla|3ª RONDA|3|1|11|3
+cla|3ª RONDA|4|1|12|4
+cla|3ª RONDA|5|1|9|3
+cla|3ª RONDA|6|1|13|2
+cla|3ª RONDA|7|1|17|2
+cla|3ª RONDA|8|1|33|2
+cla|OCTAVOS|1|1|1|5
+cla|OCTAVOS|2|1|8|7
+cla|OCTAVOS|3|1|3|5
+cla|OCTAVOS|4|1|2|4
+cla|OCTAVOS|5|1|7|4
+cla|OCTAVOS|6|1|9|4
+cla|OCTAVOS|7|1|11|3
+cla|OCTAVOS|8|1|12|3
+cla|CUARTOS|1|1|2|6
+cla|CUARTOS|2|1|1|4
+cla|CUARTOS|3|1|11|3
+cla|CUARTOS|4|1|9|2
+gen|1|José Ruiz|4|4|149|145|1429|7|100
+gen|2|Benedicto Conlledo|4|3|135|183|1054|8|90
+gen|3|Julián Ruiz|4|3|106|178|857|6|85
+gen|4|Luis Espinosa|4|3|107|200|640|3|83
+gen|5|Antonio Menéndez|2|1|63|100|760|7|78
+gen|6|Orlando Vázquez|2|1|54|100|680|5|77
+gen|7|Javier García Torre|3|2|74|150|620|4|76
+gen|8|Angel Albir Martínez|2|1|39|80|580|4|75
+gen|9|Victor Jaramillo|2|1|73|97|851|5|72
+gen|10|Fernando Alonso|5|4|154|250|660|7|71
+gen|11|Antonio Rguez. Mesa|1|0|25|50|500|3|70
+gen|12|David Mejido|1|0|21|50|420|5|69
+gen|13|Manuel Gutierrez|1|0|19|50|380|3|68
+gen|14|Fernando Menéndez|3|2|66|150|620|5|67
+gen|15|Mario Guglielmetti|2|1|39|100|440|2|66
+gen|16|Adolfo Laguna|4|3|63|196|340|2|65
+gen|17|Santiago Caballero|4|3|106|197|700|5|62
+gen|18|Raúl Hoyos Laguna|2|1|34|100|360|3|61
+gen|19|Avelino Aller|1|0|16|50|320|2|60
+gen|20|Victor Delgado|1|0|16|50|320|2|59
+gen|21|José Fernández Cordero|2|1|37|100|440|2|58
+gen|22|Roberto B. Pinho|1|0|14|50|280|2|57
+gen|23|Laureano Roza|3|2|39|150|320|4|56
+gen|24|Javier Antolín|2|1|34|100|540|3|55
+gen|25|Francisco Estrada|2|1|40|100|500|4|52
+gen|26|Jaime Glez. Del Campo|3|2|63|150|440|4|51
+gen|27|Benito Eguiagaray|1|0|20|50|400|3|50
+gen|28|Samuel Moreno|3|2|38|100|420|3|49
+gen|29|José Luis García Méndez|1|0|14|50|280|4|48
+gen|30|Rubén Alvarez Lao|1|0|14|50|280|3|47
+gen|31|José Mª Rozada|1|0|13|50|260|3|46
+gen|32|Javier Alonso Ortego|2|1|30|100|420|2|45
+gen|33|José Luis Piñeiro|1|0|27|50|540|6|42
+gen|34|Manuel Martínez Chaveli|1|0|25|50|500|3|41
+gen|35|José Manuel Rodriguez|2|1|23|100|300|3|40
+gen|36|Juan Turueño García|2|1|33|100|400|4|39
+gen|37|Juan Carlos Menéndez|1|0|12|50|240|3|38
+gen|38|Antonio Rodriguez|1|0|12|50|240|3|37
+gen|39|José Francisco Pérez|2|1|21|100|220|3|36
+gen|40|José Manuel Tamargo|0|0|0|0|||35
+gen|41|Jesús Losa|1|0|25|50|500|3|32
+gen|42|Patricio Suárez|1|0|19|50|380|3|31
+gen|43|Manuel García García|1|0|19|50|380|2|30
+gen|44|Felix Naves|1|0|14|50|280|2|29
+gen|45|José Fco. Alv. Gayo|1|0|11|50|220|4|28
+gen|46|Marcelino Vázquez|1|0|7|50|140|2|27
+gen|47|Ramón Antuña|1|0|5|50|100|2|26
+pto|1|100
+pto|2|90
+pto|3|85
+pto|4|83
+pto|5|78
+pto|6|77
+pto|7|76
+pto|8|75
+pto|9|72
+pto|10|71
+pto|11|70
+pto|12|69
+pto|13|68
+pto|14|67
+pto|15|66
+pto|16|65
+pto|17|62
+pto|18|61
+pto|19|60
+pto|20|59
+pto|21|58
+pto|22|57
+pto|23|56
+pto|24|55
+pto|25|52
+pto|26|51
+pto|27|50
+pto|28|49
+pto|29|48
+pto|30|47
+pto|31|46
+pto|32|45
+pto|33|42
+pto|34|41
+pto|35|40
+pto|36|39
+pto|37|38
+pto|38|37
+pto|39|36
+pto|40|35
+pto|41|32
+pto|42|31
+pto|43|30
+pto|44|29
+pto|45|28
+pto|46|27
+pto|47|26
+pto|48|25
+pto|49|22
+pto|50|21
+pto|51|20
+pto|52|19
+pto|53|18
+pto|54|18
+pto|55|18
+pto|56|18
