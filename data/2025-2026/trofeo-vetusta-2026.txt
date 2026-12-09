@@ -162,7 +162,7 @@ gen|12|Angel Albir Martínez|1|0|19|50|380|2|69
 gen|13|Javier García Torre|2|1|50|100|640|5|68
 gen|14|Javier Alonso Ortego|4|3|89|200|520|4|67
 gen|15|Antonio Menéndez|2|1|39|100|520|2|66
-gen|16|Jesús Peñalver|0|0|0|0|||65
+gen|16|Jesús Peñalver|0|0|0|0|||
 gen|17|Antonio López Hernández|1|0|22|50|440|4|62
 gen|18|Juan Carlos Menéndez|3|2|55|150|400|3|61
 gen|19|Mario Guglielmetti|1|0|20|50|400|2|60
