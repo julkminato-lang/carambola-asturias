@@ -302,13 +302,13 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
       <a href="#ranking" data-s="ranking">Ranking</a>
       <a href="#convocatorias" data-s="convocatorias">Convo&shy;catorias</a>
       <a href="#noticias" data-s="noticias">Noticias</a>
-      <a href="#reglamentos" data-s="reglamentos">Regla&shy;mentos</a>
+      <a href="#documentos" data-s="documentos">Docu&shy;mentos</a>
     </nav>
   </div>
   <div class="wrap hero" id="hero-home">
     <div>
       <h1>Carambola</h1>
-      <p class="sub">Tres bandas y modalidades de carambola en Asturias: pruebas de ranking, liga por equipos, convocatorias y reglamentos.</p>
+      <p class="sub">Tres bandas y modalidades de carambola en Asturias: pruebas de ranking, liga por equipos, convocatorias y documentos.</p>
     </div>
     <div class="live" id="live"></div>
   </div>
@@ -714,7 +714,13 @@ function calendario(txt){const L=parse0(txt);const m=L.find(f=>f[0]==='meta');if
 const calSt=(d,h)=>{const hoy=HOY();return h<hoy?'done':d<=hoy?'live':'next'};
 const parse0=txt=>txt.split(/\r?\n/).map(l=>l.trim().replace(/^"(.*)"$/,'$1').replace(/""/g,'"')).filter(l=>l&&!l.startsWith('#')).map(l=>l.split('|').map(x=>x.trim()));
 const lnk=h=>/\.pdf$/i.test(h)||/^https?:/i.test(h)?' target="_blank" rel="noopener"':'';
-const DOCS=[{t:'Reglamento de pruebas de ranking 3B',d:'Cuadro, cruces, W.O. y desempates',u:'nov 2026'},{t:'Sistema de puntuación del ranking',d:'Puntos por puesto y W.O. sin justificar',u:'nov 2026'},{t:'Normas de la liga por equipos 3B',d:'Partido, incomparecencias y alineación indebida',u:'sep 2026'},{t:'Calendario de la temporada 2026-27',d:'Pruebas individuales y jornadas de liga',u:'sep 2026'},{t:'Hoja de inscripción en pruebas',d:'Para clubes y jugadores',u:'sep 2026'},{t:'Reglamento general de carambola',d:'Real Federación Española de Billar',u:'',ext:true}];
+let DOCS_EJ=true;
+/* data/documentos.txt: doc|grupo|título|descripción|enlace|actualizado (dd/mm/aaaa)
+   Documentos = lo que se consulta durante toda la temporada (normativa, formularios, listados). Noticias = lo que pasa, con fecha. */
+const DGR=['General','Pruebas de ranking','Liga por equipos'];
+function documentos(txt){const L=parse0(txt).filter(f=>f[0]==='doc'&&f[2]);if(!L.length)return;DOCS_EJ=false;
+  DOCS=L.map(f=>({g:f[1]||'General',t:f[2],d:f[3]||'',h:f[4]||'',u:isoD(f[5]),ext:/^https?:/i.test(f[4]||'')&&!/\.pdf$/i.test(f[4]||'')}))}
+let DOCS=[{t:'Reglamento de pruebas de ranking 3B',d:'Cuadro, cruces, W.O. y desempates',u:'nov 2026'},{t:'Sistema de puntuación del ranking',d:'Puntos por puesto y W.O. sin justificar',u:'nov 2026'},{t:'Normas de la liga por equipos 3B',d:'Partido, incomparecencias y alineación indebida',u:'sep 2026'},{t:'Calendario de la temporada 2026-27',d:'Pruebas individuales y jornadas de liga',u:'sep 2026'},{t:'Hoja de inscripción en pruebas',d:'Para clubes y jugadores',u:'sep 2026'},{t:'Reglamento general de carambola',d:'Real Federación Española de Billar',u:'',ext:true}];
 /* Tarjeta de la cabecera de la portada:
    - torneo en juego → «Ahora en juego»
    - si no: «Próxima prueba» (convocatoria o inscripción abierta) y «Último torneo» (los DIAS_ULTIMO días siguientes a su final)
@@ -774,8 +780,11 @@ function home(){
    ${G?`<a class="box" href="#liga-clasificacion" style="color:inherit;text-decoration:none;display:block"><h3>${esc(G.name.split('·')[0].trim())}</h3><p class="rmeta" style="margin:0 0 8px">${ljs.length} jornadas jugadas${lnx?' · próxima: '+esc(jTit(lnx))+', '+esc(fdateL((G.enc.find(e=>e.j===lnx)||{}).fecha)):''}</p><div class="scroll" style="border:0"><table class="mini"><thead><tr><th>Pos.</th><th class="l">Equipo</th><th>J</th><th>Parc.</th><th>Ptos.</th></tr></thead><tbody>${G.ceq.slice(0,5).map(c=>`<tr><td class="pos">${c.pos}</td><td class="l">${esc(c.eq)}</td><td>${c.j}</td><td>${c.fav}</td><td class="pts">${c.pts}</td></tr>`).join('')}</tbody></table></div><p class="legend" style="margin-bottom:12px">Actas, cruces, jugadores y calendario ›</p></a>`:''}
   </div></section>
   <section id="noticias" class="sec"><div class="sh"><h2>Noticias</h2><a href="https://billarasturias.com">En billarasturias.com</a></div>${(()=>{const nc=n=>`<${n.h?'a href="'+esc(n.h)+'"'+lnk(n.h):'article'} class="nw"><small>${esc([n.f,n.c].filter(Boolean).join(' · '))}</small><b>${esc(n.t)}</b><p>${esc(n.p)}</p></${n.h?'a':'article'}>`;
-    return `<div class="news">${NEWS.slice(0,3).map(nc).join('')}</div>${NEWS.length>3?`<details class="more"><summary>Más noticias (${NEWS.length-3})</summary><div class="news">${NEWS.slice(3).map(nc).join('')}</div></details>`:''}${NEWS_EJ?'<p class="legend">Contenido de ejemplo.</p>':''}`})()}</section>
-  <section id="reglamentos" class="sec"><div class="sh"><h2>Reglamentos y documentos</h2></div><div class="box docs">${DOCS.map(d=>`<div class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(d.u):'Externo'}</small></div>`).join('')}</div><p class="legend">Documentos de ejemplo.</p></section>`;
+    return `<div class="news">${NEWS.slice(0,3).map(nc).join('')}</div>${NEWS.length>3?`<details class="more"><summary>Más noticias (${NEWS.length-3})</summary><div class="news">${NEWS.slice(3).map(nc).join('')}</div></details>`:''}${NEWS_EJ?'<p class="legend">Contenido de ejemplo.</p>':'<p class="legend">Lo que va pasando: convocatorias, resultados publicados y avisos. La normativa y los formularios están en Documentos.</p>'}`})()}</section>
+  <section id="documentos" class="sec"><div class="sh"><h2>Documentos</h2></div>${(()=>{const di=d=>`<${d.h?'a href="'+esc(d.h)+'"'+lnk(d.h):'div'} class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(dCorta(d.u)):d.ext?'Externo':''}</small></${d.h?'a':'div'}>`;
+    if(DOCS_EJ)return `<div class="box docs">${DOCS.map(di).join('')}</div><p class="legend">Documentos de ejemplo.</p>`;
+    const gs=[...new Set([...DGR,...DOCS.map(d=>d.g)])].filter(g=>DOCS.some(d=>d.g===g));
+    return `<div class="cols${gs.length>2?3:2}">${gs.map(g=>`<div class="box"><h3>${esc(g)}</h3>${DOCS.filter(d=>d.g===g).map(di).join('')}</div>`).join('')}</div><p class="legend">Normativa, formularios y listados vigentes durante la temporada. Cuando se publica uno nuevo, se avisa en Noticias.</p>`})()}</section>`;
 }
 
 
@@ -983,13 +992,14 @@ function drawEvo(){
 
 /* ---------------- router ---------------- */
 const view=document.getElementById('view');
-const HOME=['inicio','convocatorias','noticias','reglamentos'];
+const HOME=['inicio','convocatorias','noticias','documentos'];
 const PAGES={temporadas:['Temporadas anteriores','Cuadros y clasificaciones de las pruebas de temporadas pasadas.',()=>vTemps()],competiciones:['Competiciones','Pruebas individuales y liga por equipos de la temporada 2026-27.',()=>vComp()],calendario:['Calendario','Torneos y jornadas de liga de la temporada, con sus resultados.',()=>vCal()],ranking:['Ranking','Ranking regional de tres bandas.',()=>vRank()]};
 const TT=[['rondas','Rondas'],['clasificacion','Clasificación'],['inscritos','Inscritos']];
 const LT=[['liga','Jornadas'],['liga-clasificacion','Clasificación'],['liga-jugadores','Jugadores'],['liga-calendario','Calendario']];
+const LDOC=()=>DOCS_EJ?'':DOCS.some(d=>d.g==='Liga por equipos')?'<a href="#documentos">Documentos</a>':'';
 let lastHome=null;
 function render(){
-  const h=location.hash.slice(1);
+  let h=location.hash.slice(1);if(h==='reglamentos')h='documentos';
   const mt=h.match(/^(?:([a-z0-9]+)-)?(rondas|clasificacion|inscritos)$/);let isT=false,tk=null;
   if(mt){const t=mt[1]?ALLT().find(x=>x.id===mt[1]):mainT();if(t){if(T!==t){T=t;tfacts()}isT=true;tk=mt[2]}}
   const mi=h.match(/^([a-z0-9]+)-inscripcion$/),IN=mi?INS.find(i=>i.id===mi[1]):null;
@@ -1014,7 +1024,7 @@ function render(){
     document.getElementById('p-tit').textContent=PAGES[h][0];document.getElementById('p-sub').textContent=PAGES[h][1];
     view.innerHTML=PAGES[h][2]();if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
   }else if(isT||isL){
-    document.getElementById('tabset').innerHTML=isT?TT.map(([k,t])=>`<a href="#${T.id}-${k}"${k===tk?' aria-current="page"':''}>${t}</a>`).join(''):LT.map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('');
+    document.getElementById('tabset').innerHTML=isT?TT.map(([k,t])=>`<a href="#${T.id}-${k}"${k===tk?' aria-current="page"':''}>${t}</a>`).join(''):LT.map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('')+LDOC();
     if(isT){const cv=convDe(T.id);if(cv)document.getElementById('tabset').innerHTML+=`<a href="${esc(cv.h)}"${lnk(cv.h)}>Convocatoria (PDF)</a>`}
     view.innerHTML=isT?(tk==='rondas'?vRondas():tk==='clasificacion'?vTClas():vInscritos()):(h==='liga'?vLiga():h==='liga-clasificacion'?vLClas():h==='liga-jugadores'?vLJug():vLCal());
     if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
@@ -1052,7 +1062,7 @@ const sv=document.querySelector('.strip svg');const fit=()=>sv.setAttribute('pre
 {const g=document.getElementById('dia');let s='';for(let i=1;i<8;i++){const x=196+i*101;s+=`<circle cx="${x}" cy="10" r="3"/><circle cx="${x}" cy="300" r="3"/>`}for(let i=1;i<4;i++){const y=36+i*59.5;s+=`<circle cx="166" cy="${y}" r="3"/><circle cx="1034" cy="${y}" r="3"/>`}g.innerHTML=s}
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 const DEF='tor|memorial|data/memorial-2026.txt\nliga|data/liga-3b-2026-27.txt';
-const portadaP=Promise.all([load('data/portada.txt').then(portada).catch(()=>{}),load('data/calendario.txt').then(calendario).catch(()=>{}),load('data/inscripciones.txt').then(inscripciones).catch(()=>{})]);
+const portadaP=Promise.all([load('data/portada.txt').then(portada).catch(()=>{}),load('data/calendario.txt').then(calendario).catch(()=>{}),load('data/inscripciones.txt').then(inscripciones).catch(()=>{}),load('data/documentos.txt').then(documentos).catch(()=>{})]);
 load('data/temporada.txt').catch(()=>DEF).then(man=>{
   const items=man.split(/\r?\n/).map(l=>l.trim().split('|')).filter(f=>f[0]==='tor'||f[0]==='liga');
   return Promise.allSettled(items.map(f=>load(f[0]==='tor'?f[2]:f[1]).then(txt=>({f,txt}))));
