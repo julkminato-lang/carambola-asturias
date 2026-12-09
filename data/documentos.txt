@@ -1,0 +1,13 @@
+# DOCUMENTOS DE LA WEB · una línea = un documento · las líneas que empiezan por # no se publican
+# Aquí va lo que se consulta durante toda la temporada (normativa, formularios, listados).
+# Lo que pasa en un momento dado (convocatorias, resultados, avisos) va en portada.txt.
+# Fechas en formato dd/mm/aaaa. No usar el carácter | dentro de los textos.
+#
+# doc|grupo|título|descripción|enlace|actualizado
+#   grupo: General, Pruebas de ranking o Liga por equipos
+#   Para sustituir un documento por una versión nueva: subir el PDF con el mismo nombre y cambiar la fecha.
+#
+doc|General|Normativa de pruebas de ranking y ligas regionales 2026-27|Ranking 3 Bandas, Campeonatos de Asturias de Juegos de Serie y Ligas Regionales por equipos|data/doc-normativa-2026-27.pdf|09/12/2026
+doc|General|Calendario deportivo 2026-27|Calendario oficial de la Federación|data/calendario-2026-27.pdf|30/11/2026
+doc|Liga por equipos|Equipos y orden de fuerza 2026-27|XXVII Liga Regional por Equipos · Billar a Tres Bandas|data/doc-liga-3b-equipos-2026-27.pdf|09/12/2026
+doc|Liga por equipos|Modelo de acta de partido|Para rellenar en cada encuentro y enviar a la Dirección Deportiva|data/doc-liga-3b-modelo-acta.pdf|09/12/2026
