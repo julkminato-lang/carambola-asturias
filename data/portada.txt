@@ -10,3 +10,4 @@
 #
 conv|07/11/2026|16/11/2026|XVI Memorial Conrado Suárez · 3 Bandas|2ª prueba del Ranking Regional 2026-27 · Grupo Begoña (Gijón) · K.O. directo a 40 carambolas o 50 entradas|data/convoc-xvi-conrado-suarez.pdf|memorial
 conv|15/09/2026|27/09/2026|V Trofeo C.B. Gijón · 3 Bandas|1ª prueba del Ranking Regional 2026-27 · Palacio de Deportes de La Guía (Gijón) · K.O. directo a 40 carambolas o 50 entradas|data/convoc-v-trofeo-cb-gijon.pdf|gijon
+not|09/12/2026|Federación|Publicada la normativa de la temporada 2026-27|Pruebas de ranking, Campeonatos de Asturias de Juegos de Serie y Ligas Regionales por equipos.|#documentos
