@@ -973,7 +973,7 @@ function vFicha(name){
   <h3>Por competición</h3><div class="scroll"><table><thead><tr><th class="l"></th><th>J</th><th>G</th><th>E</th><th>P</th><th>% G</th><th class="hide-s">Car.</th><th class="hide-s">Ent.</th><th>Prom.</th><th>Mejor P.</th><th>SM</th></tr></thead><tbody>${line('torneo','Torneos')}${line('liga','Liga')}${S.torneo.J&&S.liga.J?line('todo','Total').replace('<tr>','<tr class="cut">'):''}</tbody></table></div>
   ${porT}
   <h3>Evolución del promedio</h3><div class="evo" data-n="${esc(name)}" role="img" aria-label="Promedio de cada partida de ${esc(name)}"></div>
-  <p class="legend">Cada punto es una partida (azul: torneos, amarillo: liga). La línea discontinua es su promedio general.</p>
+  <p class="legend">Cada punto es una partida, en orden de fecha (azul: torneos, amarillo: liga); debajo, el mes de cada tramo. La línea discontinua horizontal es su promedio general; la vertical, el cambio de temporada. Pasa el cursor por un punto para ver la fecha exacta y el resultado.</p>
   <h3>Partidas</h3><div class="box">${[...rs].reverse().map(r=>`<div class="item mrow"><span class="md">${esc(fdateL(r.iso))}</span><span><a href="${r.h}"${r.att||''} class="mc">${esc(r.comp==='liga'?'Liga · '+r.et:r.et)}</a><br>vs ${PL[r.riv]?pLink(r.riv):esc(r.riv)}</span><span class="ms ${r.res==='G'?'win':r.res==='E'?'':'lost'}">${r.wo?(r.res==='G'?'W.O.':'–'):`${r.car}–${r.rc}`}<small>${r.res==='G'?'Ganada':r.res==='E'?'Empate':'Perdida'}</small></span><span class="mx2">${r.ent?`${r.ent} ent. · ${f3(r.car/r.ent)}${r.sm!=null?' · SM '+r.sm:''}`:'Sin promedio'}</span></div>`).join('')}</div>
   <h3>Rivales</h3><div class="box rivs">${rivs.map(([n,o])=>`<div class="item comp"><span>${PL[n]?pLink(n):esc(n)}</span><span class="dim">${o.G}G ${o.E}E ${o.P}P</span></div>`).join('')||'<div class="item"><small>Sin rivales.</small></div>'}</div>`;
 }
@@ -984,9 +984,14 @@ function drawEvo(){
     const s=stats(rs),vals=rs.map(r=>r.car/r.ent),mx=Math.max(...vals,s.prom)*1.15,L=40,R=W<520?14:70,Tp=14,B=28,iw=W-L-R,ih=H-Tp-B;
     const X=i=>L+(rs.length===1?iw/2:i*iw/(rs.length-1)),Y=v=>Tp+ih-(v/mx)*ih;
     const step=mx>1.2?0.5:0.25;let g='';for(let v=0;v<=mx;v+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v.toFixed(2).replace('.',',')}</text>`}
+    /* Eje X: mes y año en la primera partida de cada mes; línea discontinua y rótulo al cambiar de temporada */
+    let xt='',lastX=-1e9;rs.forEach((r,i)=>{const m=(r.iso||'').slice(0,7);if(!m||(i&&m===(rs[i-1].iso||'').slice(0,7)))return;const x=X(i);
+      if(i&&r.temp!==rs[i-1].temp){const xs=(X(i-1)+x)/2;xt+=`<line x1="${xs}" x2="${xs}" y1="${Tp}" y2="${Tp+ih}" class="avg"/><text x="${xs+4}" y="${Tp+10}" class="ax">${esc(r.temp)}</text>`}
+      const an=i===0?'start':x>W-R-22?'end':'middle',cx=an==='start'?x+20:an==='end'?x-20:x;if(cx-lastX<50)return;lastX=cx;const [y,mm]=m.split('-');xt+=`<line x1="${x}" x2="${x}" y1="${Tp+ih}" y2="${Tp+ih+4}" class="gl"/><text x="${x}" y="${H-8}" text-anchor="${an}" class="ax">${MESES[+mm-1].slice(0,3)} ${y.slice(2)}</text>`});
+    if(rs.some(r=>r.temp!==rs[0].temp))xt+=`<text x="${L+4}" y="${Tp+10}" class="ax">${esc(rs[0].temp)}</text>`;
     const path=rs.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(vals[i]).toFixed(1)).join(' ');
     const pts=rs.map((r,i)=>`<g class="pt"><circle cx="${X(i)}" cy="${Y(vals[i])}" r="12" fill="transparent"/><circle cx="${X(i)}" cy="${Y(vals[i])}" r="5" class="${r.comp}"/><title>${esc(fdateL(r.iso))} · ${esc(r.comp==='liga'?'Liga, '+r.et:r.et)} · vs ${esc(r.riv)}: ${r.car}-${r.rc} en ${r.ent} ent. = ${f3(vals[i])}</title></g>`).join('');
-    el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<line x1="${L}" x2="${W-R}" y1="${Y(s.prom)}" y2="${Y(s.prom)}" class="avg"/>${W>=520?`<text x="${W-R+6}" y="${Y(s.prom)+4}" class="ax">${f3(s.prom)}</text>`:''}<path d="${path}" class="ln"/>${pts}<text x="${L}" y="${H-8}" class="ax">${esc(fdateL(rs[0].iso))}</text><text x="${W-R}" y="${H-8}" text-anchor="end" class="ax">${esc(fdateL(rs[rs.length-1].iso))}</text></svg>`;
+    el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<line x1="${L}" x2="${W-R}" y1="${Y(s.prom)}" y2="${Y(s.prom)}" class="avg"/>${W>=520?`<text x="${W-R+6}" y="${Y(s.prom)+4}" class="ax">${f3(s.prom)}</text>`:''}<path d="${path}" class="ln"/>${pts}${xt}</svg>`;
   }
 }
 
