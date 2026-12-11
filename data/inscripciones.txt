@@ -10,4 +10,5 @@
 #   - modo: prueba = solo se ve con ?pruebas en la dirección · vacío = visible para todos.
 #
 servicio|https://script.google.com/macros/s/AKfycbweKz1-iIJARY95H0NVaAOX6HnyaD4UKMNeuGhejVkS5gjlM8rKhc9G-zjp7_Zl6gNvrw/exec
-ins|asturias|XLI Campeonato de Asturias · 3 Bandas|C.B. Vetusta (Oviedo) · del 11 al 24 de enero de 2027|05/12/2026|31/12/2026||data/memorial-2026.txt|prueba
+# APLAZADA (11-dic-2026): el Campeonato de Asturias se inscribe a mano en su Excel. Para volver a probar, quitar el # de la línea siguiente.
+#ins|asturias|XLI Campeonato de Asturias · 3 Bandas|C.B. Vetusta, Naón (Granda) · del 11 al 22 de enero de 2027|05/12/2026|29/12/2026||data/memorial-2026.txt|prueba

@@ -23,7 +23,7 @@ cal|18/12/2026|18/12/2026|LIGA 3B|XXVII Liga 3B · 5ª jornada||liga|
 cal|21/12/2026|03/01/2027|PERIODO|Navidad - Año Nuevo|||
 cal|04/01/2027|10/01/2027|RESERVADA|Fecha reservada|||
 cal|04/01/2027|10/01/2027|ESPAÑA|Cto. de España Banda|Sueca (Valencia)||
-cal|11/01/2027|24/01/2027|ASTURIAS|XLI Campeonato de Asturias 3 Bandas|C.B. Vetusta||
+cal|11/01/2027|22/01/2027|ASTURIAS|XLI Campeonato de Asturias 3 Bandas|C.B. Vetusta|asturias|
 cal|18/01/2027|24/01/2027|ESPAÑA|Cto. de España de Clubes Juegos de Serie|Granollers (Barcelona)||
 cal|25/01/2027|31/01/2027|ESPAÑA|Cto. de España Absoluto 3 Bandas|Sede R.F.E.B.||
 cal|01/02/2027|07/02/2027|RESERVADA|Fecha reservada|||
