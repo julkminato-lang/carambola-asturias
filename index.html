@@ -522,7 +522,9 @@ function buildL(R){
   const cju=(R.cju||[]).map(f=>({pos:+f[0],name:f[1],eq:f[2],j:+f[3],g:+f[4],e:+f[5],p:+f[6],car:+f[7],ent:+f[8],pp:num(f[9])/1000,sm:num(f[10]),pts:+f[11]}));
   return {name:meta[0]||'Liga por equipos',temp:meta[1]||'',jpub:+meta[2]||0,upd:meta[3]||'',eq,AB,enc,par,ceq,cju};
 }
-const ptsP=(p)=>{const a=p.cl,b=p.cv;if(a==='NP'&&b==='NP')return null;if(a==='NP')return [0,2];if(b==='NP')return [2,0];const x=num(a),y=num(b);if(x==null||y==null)return null;return x>y?[2,0]:y>x?[0,2]:[1,1]};
+/* Incomparecencia del equipo: WO (antes NP) en las carambolas del equipo que no presenta jugador */
+const isWO=v=>/^(w\.?o\.?|np)$/i.test(String(v??'').trim());
+const ptsP=(p)=>{const a=p.cl,b=p.cv;if(isWO(a)&&isWO(b))return null;if(isWO(a))return [0,2];if(isWO(b))return [2,0];const x=num(a),y=num(b);if(x==null||y==null)return null;return x>y?[2,0]:y>x?[0,2]:[1,1]};
 function encRes(en){
   const ps=G.par.filter(p=>p.j===en.j&&p.loc===en.loc).sort((a,b)=>a.pos-b.pos);
   const pp=ps.map(ptsP);const done=pp.filter(Boolean).length;
@@ -548,7 +550,7 @@ function acta(en){
   const rows=[1,2,3,4].map(pos=>{const p=r.ps.find(x=>x.pos===pos);const x=p?ptsP(p):null;
     if(!p)return `<tr><td class="ps">${pos}º</td><td class="jl dim">–</td><td></td><td class="hide-s"></td><td class="ent"></td><td></td><td class="jv dim">–</td></tr>`;
     const pl=x&&x[0]===2,pv=x&&x[1]===2;const cl=num(p.cl),cv=num(p.cv);
-    return `<tr><td class="ps">${pos}º</td><td class="jl${pl?' win':''}"><button class="nm" data-p="${esc(p.jl)}" style="all:unset;cursor:pointer">${esc(p.jl||'')}</button></td><td class="${pl?'win':''}">${esc(p.cl??'')}</td><td class="dim hide-s">${cl!=null&&p.e?f3(cl/p.e):''}</td><td class="dim ent">${p.e??''}</td><td class="${pv?'win':''}">${esc(p.cv??'')}</td><td class="jv${pv?' win':''}"><button class="nm" data-p="${esc(p.jv)}" style="all:unset;cursor:pointer">${esc(p.jv||'')}</button></td></tr>`}).join('');
+    return `<tr><td class="ps">${pos}º</td><td class="jl${pl?' win':''}"><button class="nm" data-p="${esc(p.jl)}" style="all:unset;cursor:pointer">${esc(isWO(p.cl)?'WO':p.jl||'')}</button></td><td class="${pl?'win':''}">${isWO(p.cl)?'':esc(p.cl??'')}</td><td class="dim hide-s">${cl!=null&&p.e?f3(cl/p.e):''}</td><td class="dim ent">${p.e??''}</td><td class="${pv?'win':''}">${isWO(p.cv)?'':esc(p.cv??'')}</td><td class="jv${pv?' win':''}"><button class="nm" data-p="${esc(p.jv)}" style="all:unset;cursor:pointer">${esc(isWO(p.cv)?'WO':p.jv||'')}</button></td></tr>`}).join('');
   const sum=k=>r.ps.reduce((s,p)=>s+(num(p[k])||0),0),ent=r.ps.reduce((s,p)=>s+(p.e||0),0);
   return `<article class="acta"><div class="eh"><b>${esc(en.loc)}</b><span class="score">${hasScore?`<span class="${r.l>r.v?'w':''}">${r.l}</span> – <span class="${r.v>r.l?'w':''}">${r.v}</span>`:'<span class="dim" style="font-size:18px">'+esc(fdateL(en.fecha))+'</span>'}</span><b class="r">${esc(en.vis)}</b></div>
   ${en.sc?`<p class="legend" style="padding:0 14px">Sanción: ${esc(en.sc.toLowerCase())} el encuentro por 8-0.</p>`:''}
@@ -877,9 +879,9 @@ function buildM(){
       const base={comp:'liga',temp:TACT,cn:'Liga 3B',et:jTit(p.j),iso:en.fecha||'',h:'#liga',j:p.j,att:` data-j="${p.j}"`};
       const sides=[[p.jl,p.jv,p.cl,p.cv,p.sl,x?x[0]:null,p.loc,'PIERDE LOCAL'],[p.jv,p.jl,p.cv,p.cl,p.sv,x?x[1]:null,en.vis,'PIERDE VISITANTE']];
       for(const [me,ot,c,oc,sm,pt,team,lose] of sides){
-        if(!me||c==='NP')continue;
+        if(!me||isWO(c))continue;
         let res=pt===2?'G':pt===1?'E':'P';if(en.sc)res=en.sc===lose?'P':'G';
-        const wo=oc==='NP';M.push({...base,p:me,riv:wo?'(no presentado)':ot,team,car:wo?null:num(c),rc:wo?null:num(oc),ent:wo?null:p.e,sm:wo?null:sm,res,wo});
+        const wo=isWO(oc);M.push({...base,p:me,riv:wo?'(no presentado)':ot,team,car:wo?null:num(c),rc:wo?null:num(oc),ent:wo?null:p.e,sm:wo?null:sm,res,wo});
       }
     }
   }
