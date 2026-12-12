@@ -1,4 +1,4 @@
-meta|XXVII Liga Regional por Equipos · Tres bandas|2026-27|4|2026-12-12 9:46
+meta|XXVII Liga Regional por Equipos · Tres bandas|2026-27|4|2026-12-12 11:56
 equ|C.B. VETUSTA|Vetusta
 equ|R.G.C.C. "A"|RGCC A
 equ|C.A.H. AVILÉS "A"|Avilés A
@@ -98,7 +98,7 @@ par|3|C.A.H. AVILÉS "A"|4|Jesús Arribas|Manuel Gutierrez|23|30|50|3|4
 par|4|C.A. OVIEDO|1|Ricardo Gil|José Ruiz|25|38|50|2|5
 par|4|C.A. OVIEDO|2|Fernando Alonso|Angel Albir Martínez|30|21|50|4|4
 par|4|C.A. OVIEDO|3|Fernando Menéndez|Jesús Arribas|27|21|50|3|4
-par|4|C.A. OVIEDO|4|Avelino Aller||||||
+par|4|C.A. OVIEDO|4|Avelino Aller|||WO|||
 par|4|C.B. GIJÓN "B"|1|Santos Romero|Julián Ruiz|23|29|50|3|5
 par|4|C.B. GIJÓN "B"|2|Jaime Glez. Del Campo|Benito Eguiagaray|18|18|50|3|5
 par|4|C.B. GIJÓN "B"|3|José Fco. Alv. Gayo|Antonio López Hernández|6|17|50|2|2
@@ -106,23 +106,23 @@ par|4|C.B. GIJÓN "B"|4|José Luis Maestre|José Manuel Rodriguez|16|18|50|3|4
 par|4|R.G.C.C. "A"|1|Rubén Estrada Mdez.|Orlando Vázquez|40|20|31|10|5
 par|4|R.G.C.C. "A"|2|Jesús Peñalver|Victor Jaramillo|38|28|50|6|4
 par|4|R.G.C.C. "A"|3|Manuel Gutierrez|Raúl Hoyos Laguna|33|21|50|5|4
-par|4|R.G.C.C. "A"|4|Antonio Menéndez||||||
+par|4|R.G.C.C. "A"|4|Antonio Menéndez|||WO|||
 par|4|C.A.H. AVILÉS "B"|1|Antonio Rodriguez|Isidro Peñalver|16|15|50|4|2
 par|4|C.A.H. AVILÉS "B"|2|Juan Carlos Menéndez|Felix Arboleya|20|16|50|2|3
 par|4|C.A.H. AVILÉS "B"|3|Rubén Alvarez Lao|Juan Zorrozua|22|17|50|5|3
 par|4|C.A.H. AVILÉS "B"|4|José Mª Rozada|Rafael Carril|4|7|50|1|2
-ceq|1|R.G.C.C. "A"|3|3|0|0|303|581|20|4|9
-ceq|2|C.B. VETUSTA|3|3|0|0|258|599|19|5|9
-ceq|3|C.A. OVIEDO|3|2|1|0|295|596|17|7|7
-ceq|4|C.A.H. AVILÉS "A"|3|2|0|1|358|581|16|8|6
-ceq|5|C.B. GIJÓN "A"|2|2|0|0|212|398|16|0|6
+ceq|1|R.G.C.C. "A"|4|4|0|0|414|712|28|4|12
+ceq|2|C.A. OVIEDO|4|3|1|0|377|746|23|9|10
+ceq|3|C.B. VETUSTA|3|3|0|0|258|599|19|5|9
+ceq|4|C.A.H. AVILÉS "A"|4|2|0|2|438|731|18|14|6
+ceq|5|C.B. GIJÓN "A"|3|2|0|1|281|529|16|8|6
 ceq|6|C.A.H. AVILÉS "B"|4|1|1|2|254|799|12|20|4
 ceq|7|C.B. GIJÓN "B"|4|0|0|4|229|796|6|26|0
 ceq|8|R.G.C.C. "B"|3|0|0|3|159|600|5|19|0
 ceq|9|C.B. MIERES|3|0|0|3|232|598|1|23|0
-cju|1|José Ruiz|C.A.H. AVILÉS "A"|4|3|0|1|141|181|800|6|6
-cju|2|Fernando Alonso|C.A. OVIEDO|3|3|0|0|87|150|600|4|6
-cju|3|Avelino Aller|C.A. OVIEDO|3|3|0|0|83|150|660|4|6
+cju|1|Avelino Aller|C.A. OVIEDO|4|4|0|0|83|150|660|4|8
+cju|2|José Ruiz|C.A.H. AVILÉS "A"|4|3|0|1|141|181|800|6|6
+cju|3|Fernando Alonso|C.A. OVIEDO|3|3|0|0|87|150|600|4|6
 cju|4|José Manuel Rodriguez|C.B. VETUSTA|3|3|0|0|50|150|440|4|6
 cju|5|Fernando Menéndez|C.A. OVIEDO|4|2|1|1|90|200|540|4|5
 cju|6|Rubén Estrada Mdez.|R.G.C.C. "A"|2|2|0|0|80|62|1290|10|4
@@ -133,18 +133,18 @@ cju|10|Pedro Pérez|C.A.H. AVILÉS "A"|3|2|0|1|90|150|680|5|4
 cju|11|Julián Ruiz|C.B. VETUSTA|3|2|0|1|87|149|816|5|4
 cju|12|Angel Albir Martínez|C.A.H. AVILÉS "A"|4|2|0|2|115|200|700|5|4
 cju|13|Ricardo Gil|C.A. OVIEDO|4|2|0|2|106|196|870|5|4
-cju|14|Javier García Torre|C.B. GIJÓN "A"|2|2|0|0|50|100|600|5|4
-cju|15|Juan Turueño García|R.G.C.C. "A"|2|2|0|0|50|100|620|4|4
-cju|16|Juan Carlos Menéndez|C.A.H. AVILÉS "B"|4|2|0|2|74|200|400|4|4
-cju|17|Antonio Rodriguez|C.A.H. AVILÉS "B"|4|2|0|2|73|199|460|4|4
-cju|18|Roberto B. Pinho|C.B. GIJÓN "A"|2|2|0|0|36|100|420|4|4
-cju|19|Antonio López Hernández|C.B. VETUSTA|3|2|0|1|54|150|420|3|4
-cju|20|Rubén Alvarez Lao|C.A.H. AVILÉS "B"|4|2|0|2|68|200|440|5|4
-cju|21|Benito Eguiagaray|C.B. VETUSTA|2|1|1|0|51|100|660|5|3
-cju|22|José Eugenio Torres|C.B. GIJÓN "B"|3|1|1|1|38|150|300|2|3
-cju|23|Orlando Vázquez|C.B. GIJÓN "A"|2|1|0|1|60|81|800|5|2
-cju|24|Benedicto Conlledo|R.G.C.C. "A"|1|1|0|0|37|50|740|3|2
-cju|25|Antonio Menéndez|R.G.C.C. "A"|2|1|0|1|51|100|560|7|2
+cju|14|Antonio Menéndez|R.G.C.C. "A"|3|2|0|1|51|100|560|7|4
+cju|15|Javier García Torre|C.B. GIJÓN "A"|2|2|0|0|50|100|600|5|4
+cju|16|Juan Turueño García|R.G.C.C. "A"|2|2|0|0|50|100|620|4|4
+cju|17|Juan Carlos Menéndez|C.A.H. AVILÉS "B"|4|2|0|2|74|200|400|4|4
+cju|18|Antonio Rodriguez|C.A.H. AVILÉS "B"|4|2|0|2|73|199|460|4|4
+cju|19|Roberto B. Pinho|C.B. GIJÓN "A"|2|2|0|0|36|100|420|4|4
+cju|20|Antonio López Hernández|C.B. VETUSTA|3|2|0|1|54|150|420|3|4
+cju|21|Rubén Alvarez Lao|C.A.H. AVILÉS "B"|4|2|0|2|68|200|440|5|4
+cju|22|Benito Eguiagaray|C.B. VETUSTA|2|1|1|0|51|100|660|5|3
+cju|23|José Eugenio Torres|C.B. GIJÓN "B"|3|1|1|1|38|150|300|2|3
+cju|24|Orlando Vázquez|C.B. GIJÓN "A"|2|1|0|1|60|81|800|5|2
+cju|25|Benedicto Conlledo|R.G.C.C. "A"|1|1|0|0|37|50|740|3|2
 cju|26|Victor Jaramillo|C.B. GIJÓN "A"|2|1|0|1|49|100|560|4|2
 cju|27|Jesús Arribas|C.A.H. AVILÉS "A"|3|1|0|2|73|150|580|4|2
 cju|28|Fernando Dominguez|R.G.C.C. "A"|1|1|0|0|23|50|460|4|2
