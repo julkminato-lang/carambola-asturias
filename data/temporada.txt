@@ -7,3 +7,9 @@ tor|asturias25|data/2025-2026/campeonato-asturias-2026.txt|25-26|C
 tor|oviedo25|data/2025-2026/trofeo-oviedo-2026.txt|25-26|B
 tor|vetusta25|data/2025-2026/trofeo-vetusta-2026.txt|25-26|D
 tor|copa25|data/2025-2026/copa-federacion-2026.txt|25-26|F
+tor|gijon23|data/2023-2024/trofeo-gijon-2023.txt|23-24|E
+tor|memorial23|data/2023-2024/memorial-2023.txt|23-24|A
+tor|oviedo23|data/2023-2024/trofeo-oviedo-2023.txt|23-24|B
+tor|asturias23|data/2023-2024/campeonato-asturias-2024.txt|23-24|C
+tor|vetusta23|data/2023-2024/trofeo-vetusta-2024.txt|23-24|D
+tor|copa23|data/2023-2024/copa-federacion-2024.txt|23-24|F
