@@ -156,49 +156,49 @@ cla|CUARTOS|1|1|3|8
 cla|CUARTOS|2|1|1|6
 cla|CUARTOS|3|1|2|4
 cla|CUARTOS|4|1|36|4
-gen|1|Antonio Rguez. Mesa|4|4|142|176|807|8|100
-gen|2|Orlando Vázquez|4|3|132|200|660|4|90
-gen|3|Fernando Alonso|7|6|215|349|616|7|85
-gen|4|José Ruiz|3|2|107|150|713|7|83
-gen|5|Pedro L. Pérez|3|2|91|136|669|5|78
+gen|1|Antonio Rguez. Mesa|4|4|142|176|1111|8|100
+gen|2|Orlando Vázquez|4|3|132|200|800|4|90
+gen|3|Fernando Alonso|7|6|215|349|816|7|85
+gen|4|José Ruiz|3|2|107|150|800|7|83
+gen|5|Pedro L. Pérez|3|2|91|136|806|5|78
 gen|6|Javier García Torre|2|1|25|50|500|4|77
-gen|7|Benedicto Conlledo|2|1|56|100|560|7|76
-gen|8|Jesús Arribas|3|2|51|100|510|4|75
+gen|7|Benedicto Conlledo|2|1|56|100|640|7|76
+gen|8|Jesús Arribas|3|2|51|100|600|4|75
 gen|9|Juan Secades|1|0|32|49|653|3|72
-gen|10|Marcos Moro Casas|2|1|49|90|544|4|71
-gen|11|Benito Eguiagaray|4|3|91|150|607|6|70
+gen|10|Marcos Moro Casas|2|1|49|90|650|4|71
+gen|11|Benito Eguiagaray|4|3|91|150|660|6|70
 gen|12|Angel Albir Martínez|1|0|25|50|500|4|69
-gen|13|Manuel Gutierrez|3|2|70|150|467|5|68
-gen|14|Laureano Roza|3|2|65|150|433|4|67
+gen|13|Manuel Gutierrez|3|2|70|150|520|5|68
+gen|14|Laureano Roza|3|2|65|150|560|4|67
 gen|15|Antonio Menéndez|0|0|0|0|||66
-gen|16|Julián Ruiz|5|5|118|250|472|4|65
+gen|16|Julián Ruiz|5|5|118|250|640|4|65
 gen|17|Bernardo Gutierrez|1|0|26|50|520|3|62
 gen|18|Avelino Aller|1|0|22|50|440|3|61
-gen|19|Antonio López Hernández|2|1|43|100|430|4|60
+gen|19|Antonio López Hernández|2|1|43|100|460|4|60
 gen|20|David Mejido|1|0|17|50|340|3|59
 gen|21|Roberto B. Pinho|1|0|17|50|340|3|58
-gen|22|Mario Guglielmetti|2|1|27|100|270|2|57
-gen|23|Angel Martínez|3|2|54|150|360|3|56
+gen|22|Mario Guglielmetti|2|1|27|100|300|2|57
+gen|23|Angel Martínez|3|2|54|150|480|3|56
 gen|24|Fernando Ruiz|0|0|0|0|||55
-gen|25|José Mª Rozada|2|1|44|100|440|3|52
-gen|26|Francisco Estrada|2|1|44|100|440|5|51
+gen|25|José Mª Rozada|2|1|44|100|520|3|52
+gen|26|Francisco Estrada|2|1|44|100|480|5|51
 gen|27|Victor Delgado|1|0|20|50|400|3|50
-gen|28|Manuel Martínez Chaveli|3|2|56|150|373|5|49
+gen|28|Manuel Martínez Chaveli|3|2|56|150|520|5|49
 gen|29|José Fernández Cordero|1|0|18|50|360|3|48
 gen|30|Rubén Alvarez Lao|1|0|13|50|260|1|47
-gen|31|Felix Naves|2|1|30|100|300|5|46
+gen|31|Felix Naves|2|1|30|100|360|5|46
 gen|32|Santos Romero|1|0|10|50|200|2|45
-gen|33|Isidro Peñalver|2|1|36|100|360|2|42
-gen|34|Joaquin Balsera|2|1|51|100|510|3|41
+gen|33|Isidro Peñalver|2|1|36|100|420|2|42
+gen|34|Joaquin Balsera|2|1|51|100|660|3|41
 gen|35|Juan Carlos Menéndez|1|0|15|50|300|2|40
 gen|36|José Ramón Arboleya|1|0|15|50|300|2|39
-gen|37|José Luis Piñeiro|2|1|42|100|420|5|38
-gen|38|Antonio Rodriguez|2|1|34|100|340|2|37
+gen|37|José Luis Piñeiro|2|1|42|100|560|5|38
+gen|38|Antonio Rodriguez|2|1|34|100|460|2|37
 gen|39|José Luis García Méndez|1|0|11|50|220|1|36
 gen|40|Angel Albir Rañón|2|1|9|50|180|2|35
-gen|41|Santiago Caballero|2|1|57|100|570|6|32
+gen|41|Santiago Caballero|2|1|57|100|640|6|32
 gen|42|Adolfo Sánchez|1|0|15|50|300|4|31
-gen|43|José Francisco Pérez|2|1|29|100|290|4|30
+gen|43|José Francisco Pérez|2|1|29|100|300|4|30
 gen|44|Esteban Rodriguez|1|0|12|50|240|2|29
 gen|45|Jesús Losa|1|0|11|50|220|2|28
 gen|46|Herminio Glez. Vallina|1|0|10|50|200|2|27
