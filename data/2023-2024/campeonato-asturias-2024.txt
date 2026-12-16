@@ -1,0 +1,278 @@
+meta|XXXVIII Campeonato de Asturias|Tres bandas · prueba de ranking|Oviedo del 29 de Enero al 9 de Febrero de 2024||2026-12-16 14:00
+ron|PREVIAS
+ron|1ª RONDA
+ron|2ª RONDA
+ron|3ª RONDA
+ron|4ª RONDA
+ron|OCTAVOS
+ron|CUARTOS
+ron|SEMIFINALES
+ron|FINAL
+jug|1|Benedicto Conlledo|0
+jug|2|Orlando Vázquez|0
+jug|3|José Ruiz|0
+jug|4|Antonio Rguez. Mesa|0
+jug|5|Juan Secades|0
+jug|6|Antonio Menéndez|0
+jug|7|Javier García Torre|0
+jug|8|Angel Albir Martínez|0
+jug|9|Pedro L. Pérez|0
+jug|10|Marcos Moro Casas|0
+jug|11|Avelino Aller|0
+jug|12|Jesús Arribas|0
+jug|13|Roberto B. Pinho|0
+jug|14|Bernardo Gutierrez|0
+jug|15|Jesús Peñalver|0
+jug|16|David Mejido|0
+jug|17|Fernando Ruiz|0
+jug|18|Antonio López Hernández|0
+jug|19|Mario Guglielmetti|0
+jug|20|Manuel Gutierrez|0
+jug|21|Laureano Roza|0
+jug|22|Victor Delgado|0
+jug|23|Santos Romero|0
+jug|24|José Luis Piñeiro|0
+jug|25|Rubén Alvarez Lao|0
+jug|26|Benito Eguiagaray|0
+jug|27|José Fernández Cordero|0
+jug|28|José Mª Rozada|0
+jug|29|Angel Martínez|0
+jug|30|Juan Carlos Menéndez|0
+jug|31|Felix Naves|0
+jug|32|José Luis García Méndez|0
+jug|33|José Ramón Arboleya|0
+jug|34|Eugenio García|0
+jug|35|Francisco Estrada|0
+jug|36|Adolfo Sánchez|0
+jug|37|Angel Albir Rañón|0
+jug|38|Isidro Peñalver|0
+jug|39|Manuel Martínez Chaveli|0
+jug|40|Antonio Rodriguez|0
+jug|41|Jesús Losa|0
+jug|42|Ramón Antuña|0
+jug|43|Joaquin Balsera|0
+jug|44|Luis Orea|0
+jug|45|Rafael Lozoya|0
+jug|46|José Manuel Tamargo|0
+jug|47|Esteban Rodriguez|0
+jug|48|Fernando Alonso|0
+jug|49|Marcelino Vázquez|0
+jug|50|José Fco. Alv. Gayo|0
+jug|51|Herminio Glez. Vallina|0
+jug|52|Santiago Caballero|0
+jug|53|Alvaro Canóniga|0
+jug|54|Ricardo Gil|0
+jug|55|Julián Ruiz|0
+par|PREVIAS|1|48|49|||18|3|50|2|1|48||0
+par|PREVIAS|2|47|50|||10|6|50|1|2|47||0
+par|PREVIAS|3|46|51|||5|5|50|1|1|51||0
+par|PREVIAS|4|45|52|||8|29|50|2|5|52||0
+par|PREVIAS|5|44|53|||23|24|50|3|4|53||0
+par|PREVIAS|6|43|54|||24|20|50|3|3|43||0
+par|PREVIAS|7|42|55||||WO||||42|55|0
+par|1ª RONDA|1|33|48|||20|36|50|3|4|48||0
+par|1ª RONDA|2|34|47|||14|15|50|3|3|47||0
+par|1ª RONDA|3|35|51|||21|3|50|1|1|35||0
+par|1ª RONDA|4|36|52|||17|16|50|4|3|36||0
+par|1ª RONDA|5|37|53|||13|14|50|2|3|53||0
+par|1ª RONDA|6|38|43|||WO|||||43|38|1
+par|1ª RONDA|7|39|42|||16|4|50|2|1|39||0
+par|1ª RONDA|8|40|41|||17|8|50|5|2|40||0
+par|2ª RONDA|1|32|48|||25|32|50|3|3|48||0
+par|2ª RONDA|2|31|47|||11|8|50|3|2|31||0
+par|2ª RONDA|3|30|35|||8|20|50|1|3|35||0
+par|2ª RONDA|4|29|36|||20|18|50|4|4|29||0
+par|2ª RONDA|5|28|53|||20|12|50|3|2|28||0
+par|2ª RONDA|6|27|43|||17|31|50|3|3|43||0
+par|2ª RONDA|7|26|39|||21|14|50|3|2|26||0
+par|2ª RONDA|8|25|40|||16|18|50|2|3|40||0
+par|3ª RONDA|1|17|31|||17|20|50|3|2|31||0
+par|3ª RONDA|2|18|40|||23|20|50|3|4|18||0
+par|3ª RONDA|3|19|35|||20|19|50|3|4|19||0
+par|3ª RONDA|4|20|28|||36|21|50|4|4|20||0
+par|3ª RONDA|5|21|29|||16|17|50|2|3|29||0
+par|3ª RONDA|6|22|26|||22|19|50|2|3|22||0
+par|3ª RONDA|7|23|43|||20|30|50|2|3|43||0
+par|3ª RONDA|8|24|48|||WO|||||48|24|0
+par|4ª RONDA|1|9|48|||22|33|50|4|6|48||0
+par|4ª RONDA|2|10|29|||26|18|50|7|2|10||0
+par|4ª RONDA|3|11|31|||30|17|50|3|5|11||0
+par|4ª RONDA|4|12|19|||29|19|50|3|3|12||0
+par|4ª RONDA|5|13|22|||16|16|50|2|6|13||0
+par|4ª RONDA|6|14|18|||27|13|50|4|2|14||0
+par|4ª RONDA|7|15|43|||21|22|50|5|4|43||0
+par|4ª RONDA|8|16|20|||18|32|50|2|5|20||0
+par|OCTAVOS|1|1|13|||40|14|45|4|2|1||0
+par|OCTAVOS|2|2|43|||32|31|50|4|3|2||0
+par|OCTAVOS|3|3|10|||40|28|48|4|3|3||0
+par|OCTAVOS|4|4|14|||36|20|50|6|3|4||0
+par|OCTAVOS|5|5|12|||36|26|50|5|3|5||0
+par|OCTAVOS|6|6|11|||39|34|50|4|8|6||0
+par|OCTAVOS|7|7|20|||34|31|50|4|4|7||0
+par|OCTAVOS|8|8|48|||12|40|37|4|6|48||0
+par|CUARTOS|1|48|2|||WO|||||2|48|1
+par|CUARTOS|2|1|7|||38|34|50|10|5|1||0
+par|CUARTOS|3|5|3|||33|36|50|6|3|3||0
+par|CUARTOS|4|4|6|||40|24|43|6|4|4||0
+par|SEMIFINALES|1|2|3|||33|34|50|6|5|3||0
+par|SEMIFINALES|2|4|1|||37|38|50|5|5|1||0
+par|FINAL|1|3|1|||40|24|44|4|5|3||0
+cla|PREVIAS|1|1|42|
+cla|PREVIAS|2|1|43|3
+cla|PREVIAS|3|1|53|4
+cla|PREVIAS|4|1|52|5
+cla|PREVIAS|5|1|51|1
+cla|PREVIAS|6|1|47|1
+cla|PREVIAS|7|1|48|2
+cla|1ª RONDA|1|1|48|4
+cla|1ª RONDA|2|1|47|3
+cla|1ª RONDA|3|1|35|1
+cla|1ª RONDA|4|1|36|4
+cla|1ª RONDA|5|1|53|3
+cla|1ª RONDA|6|1|43|
+cla|1ª RONDA|7|1|39|2
+cla|1ª RONDA|8|1|40|5
+cla|2ª RONDA|1|1|48|3
+cla|2ª RONDA|2|1|43|3
+cla|2ª RONDA|3|1|26|3
+cla|2ª RONDA|4|1|29|4
+cla|2ª RONDA|5|1|28|3
+cla|2ª RONDA|6|1|35|3
+cla|2ª RONDA|7|1|40|3
+cla|2ª RONDA|8|1|31|3
+cla|3ª RONDA|1|1|20|4
+cla|3ª RONDA|2|1|43|3
+cla|3ª RONDA|3|1|18|3
+cla|3ª RONDA|4|1|22|2
+cla|3ª RONDA|5|1|19|3
+cla|3ª RONDA|6|1|31|2
+cla|3ª RONDA|7|1|29|3
+cla|3ª RONDA|8|1|48|
+cla|4ª RONDA|1|1|48|6
+cla|4ª RONDA|2|1|20|5
+cla|4ª RONDA|3|1|11|3
+cla|4ª RONDA|4|1|12|3
+cla|4ª RONDA|5|1|14|4
+cla|4ª RONDA|6|1|10|7
+cla|4ª RONDA|7|1|43|4
+cla|4ª RONDA|8|1|13|2
+cla|OCTAVOS|1|1|48|6
+cla|OCTAVOS|2|1|1|4
+cla|OCTAVOS|3|1|5|5
+cla|OCTAVOS|4|1|4|6
+cla|OCTAVOS|5|1|6|4
+cla|OCTAVOS|6|1|3|4
+cla|OCTAVOS|7|1|7|4
+cla|OCTAVOS|8|1|2|4
+cla|CUARTOS|1|1|2|
+cla|CUARTOS|2|1|4|6
+cla|CUARTOS|3|1|1|10
+cla|CUARTOS|4|1|3|3
+gen|1|José Ruiz|4|4|150|192|781|5|100
+gen|2|Benedicto Conlledo|4|3|140|189|741|10|90
+gen|3|Antonio Rguez. Mesa|3|2|113|143|790|6|85
+gen|4|Orlando Vázquez|3|2|65|100|650|6|83
+gen|5|Javier García Torre|2|1|68|100|680|5|78
+gen|6|Juan Secades|2|1|69|100|690|6|77
+gen|7|Antonio Menéndez|2|1|63|93|677|4|76
+gen|8|Fernando Alonso|6|6|159|237|671|6|75
+gen|9|Avelino Aller|2|1|64|100|640|8|72
+gen|10|Manuel Gutierrez|3|2|99|150|660|5|71
+gen|11|Joaquin Balsera|6|5|138|250|552|4|70
+gen|12|Marcos Moro Casas|2|1|54|98|551|7|69
+gen|13|Jesús Arribas|2|1|55|100|550|3|68
+gen|14|Bernardo Gutierrez|2|1|47|100|470|4|67
+gen|15|Angel Albir Martínez|1|0|12|37|324|4|66
+gen|16|Roberto B. Pinho|2|1|30|95|316|2|65
+gen|17|Pedro L. Pérez|1|0|22|50|440|4|62
+gen|18|Jesús Peñalver|1|0|21|50|420|5|61
+gen|19|Mario Guglielmetti|2|1|39|100|390|3|60
+gen|20|David Mejido|1|0|18|50|360|2|59
+gen|21|Angel Martínez|3|2|55|150|367|4|58
+gen|22|Felix Naves|3|2|48|150|320|5|57
+gen|23|Victor Delgado|2|1|38|100|380|6|56
+gen|24|Antonio López Hernández|2|1|36|100|360|3|55
+gen|25|José Mª Rozada|2|1|41|100|410|4|52
+gen|26|Antonio Rodriguez|3|2|55|150|367|5|51
+gen|27|Santos Romero|1|0|20|50|400|2|50
+gen|28|Francisco Estrada|3|2|60|150|400|4|49
+gen|29|Benito Eguiagaray|2|1|40|100|400|3|48
+gen|30|Fernando Ruiz|1|0|17|50|340|3|47
+gen|31|Laureano Roza|1|0|16|50|320|2|46
+gen|33|José Luis García Méndez|1|0|25|50|500|3|42
+gen|34|Adolfo Sánchez|2|1|35|100|350|4|41
+gen|35|José Fernández Cordero|1|0|17|50|340|3|40
+gen|36|Rubén Alvarez Lao|1|0|16|50|320|2|39
+gen|37|Manuel Martínez Chaveli|2|1|30|100|300|2|38
+gen|38|Alvaro Canóniga|3|2|50|150|333|4|37
+gen|39|Esteban Rodriguez|3|2|33|150|220|3|36
+gen|40|Juan Carlos Menéndez|1|0|8|50|160|1|35
+gen|41|José Ramón Arboleya|1|0|20|50|400|3|32
+gen|42|Santiago Caballero|2|1|45|100|450|5|31
+gen|43|Eugenio García|1|0|14|50|280|3|30
+gen|44|Angel Albir Rañón|1|0|13|50|260|2|29
+gen|45|Jesús Losa|1|0|8|50|160|2|28
+gen|46|Ramón Antuña|2|1|4|50|80|1|27
+gen|47|Herminio Glez. Vallina|2|1|8|100|80|1|26
+gen|48|Isidro Peñalver|0|0|0|0|||25
+gen|49|Luis Orea|1|0|23|50|460|3|22
+gen|50|Ricardo Gil|1|0|20|50|400|3|
+gen|51|Rafael Lozoya|1|0|8|50|160|2|20
+gen|52|José Fco. Alv. Gayo|1|0|6|50|120|2|19
+gen|53|José Manuel Tamargo|1|0|5|50|100|1|18
+gen|54|Marcelino Vázquez|1|0|3|50|60|1|18
+gen|55|José Luis Piñeiro|0|0|0|0|||-20
+gen|56|Julián Ruiz|0|0|0|0|||-20
+pto|1|100
+pto|2|90
+pto|3|85
+pto|4|83
+pto|5|78
+pto|6|77
+pto|7|76
+pto|8|75
+pto|9|72
+pto|10|71
+pto|11|70
+pto|12|69
+pto|13|68
+pto|14|67
+pto|15|66
+pto|16|65
+pto|17|62
+pto|18|61
+pto|19|60
+pto|20|59
+pto|21|58
+pto|22|57
+pto|23|56
+pto|24|55
+pto|25|52
+pto|26|51
+pto|27|50
+pto|28|49
+pto|29|48
+pto|30|47
+pto|31|46
+pto|33|42
+pto|34|41
+pto|35|40
+pto|36|39
+pto|37|38
+pto|38|37
+pto|39|36
+pto|40|35
+pto|41|32
+pto|42|31
+pto|43|30
+pto|44|29
+pto|45|28
+pto|46|27
+pto|47|26
+pto|48|25
+pto|49|22
+pto|50|21
+pto|51|20
+pto|52|19
+pto|53|18
+pto|54|18
