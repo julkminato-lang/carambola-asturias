@@ -45,7 +45,7 @@ jug|34|Adolfo Sánchez|0
 jug|35|Isidro Peñalver|0
 jug|36|Fernando Alonso|0
 jug|37|Angel Albir Rañón|0
-jug|38|Joaquin Balsera|0
+jug|38|Joaquín Balsera|0
 jug|39|Manuel Martínez Chaveli|0
 jug|40|Antonio Rodriguez|0
 jug|41|Ramón Antuña|0
@@ -189,7 +189,7 @@ gen|30|Rubén Alvarez Lao|1|0|13|50|260|1|47
 gen|31|Felix Naves|2|1|30|100|360|5|46
 gen|32|Santos Romero|1|0|10|50|200|2|45
 gen|33|Isidro Peñalver|2|1|36|100|420|2|42
-gen|34|Joaquin Balsera|2|1|51|100|660|3|41
+gen|34|Joaquín Balsera|2|1|51|100|660|3|41
 gen|35|Juan Carlos Menéndez|1|0|15|50|300|2|40
 gen|36|José Ramón Arboleya|1|0|15|50|300|2|39
 gen|37|José Luis Piñeiro|2|1|42|100|560|5|38

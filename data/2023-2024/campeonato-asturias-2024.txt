@@ -50,7 +50,7 @@ jug|39|Manuel Martínez Chaveli|0
 jug|40|Antonio Rodriguez|0
 jug|41|Jesús Losa|0
 jug|42|Ramón Antuña|0
-jug|43|Joaquin Balsera|0
+jug|43|Joaquín Balsera|0
 jug|44|Luis Orea|0
 jug|45|Rafael Lozoya|0
 jug|46|José Manuel Tamargo|0
@@ -178,7 +178,7 @@ gen|7|Antonio Menéndez|2|1|63|93|780|4|76
 gen|8|Fernando Alonso|6|6|159|237|1081|6|75
 gen|9|Avelino Aller|2|1|64|100|680|8|72
 gen|10|Manuel Gutierrez|3|2|99|150|720|5|71
-gen|11|Joaquin Balsera|6|5|138|250|620|4|70
+gen|11|Joaquín Balsera|6|5|138|250|620|4|70
 gen|12|Marcos Moro Casas|2|1|54|98|583|7|69
 gen|13|Jesús Arribas|2|1|55|100|580|3|68
 gen|14|Bernardo Gutierrez|2|1|47|100|540|4|67
