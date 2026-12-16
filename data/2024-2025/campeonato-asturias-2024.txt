@@ -46,7 +46,7 @@ jug|36|José Luis Piñeiro|0
 jug|37|Jesús Losa|0
 jug|38|Ramón Antuña|0
 jug|39|José Manuel Tamargo|0
-jug|40|Joaquin Balsera|0
+jug|40|Joaquín Balsera|0
 jug|41|Javier Antolín|0
 jug|42|Juan Luis García|0
 jug|43|Santiago Caballero|0
@@ -182,7 +182,7 @@ gen|36|Javier Antolín|2|1|41|100|500|3|39
 gen|37|Jesús Losa|2|1|26|100|260|3|38
 gen|38|José Manuel Tamargo|2|1|25|100|280|3|37
 gen|39|Manuel Martínez Chaveli|1|0|8|50|160|1|36
-gen|41|Joaquin Balsera|1|0|19|50|380|2|32
+gen|41|Joaquín Balsera|1|0|19|50|380|2|32
 gen|42|Adolfo Laguna|1|0|16|50|320|2|31
 gen|43|Esteban Rodriguez|1|0|14|50|280|2|30
 gen|44|Ramón Antuña|1|0|13|50|260|2|29
