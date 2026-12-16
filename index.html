@@ -478,8 +478,10 @@ function tplayer(m,side){
   const st=wo?`<span class="tag${m.woj?'':' bad'}">${m.woj?'W.O. justif.':'W.O.'}</span>`:(car!=null&&m.e?`${f3(car/m.e)} · SM ${sm??'–'}`:'');
   return `<div class="pl${win?' win':''}${hl===nmT(n)?' hl':''}"><span class="no">${esc(n)}</span><button class="nm" data-p="${esc(nmT(n))}">${esc(nmT(n))}</button><span class="st">${st}</span><span class="car">${car??''}</span></div>`;
 }
+/* Mes (o meses) y año de la prueba: «may 2024», «sep-oct 2023». Para partidas sin día ni hora (cuadros antiguos) */
+const fMes=rg=>{if(!rg)return '';const [y1,m1]=rg[0].split('-').map(Number),[y2,m2]=rg[1].split('-').map(Number),M=i=>MESES[i-1].slice(0,3);return (m1===m2&&y1===y2?M(m1):M(m1)+(y1!==y2?' '+y1:'')+'-'+M(m2))+' '+y2};
 function tcard(m){const h=played(m)?(m.wo?'No presentado':`${m.e} entradas`):'Por jugar';
-  return `<article class="m"><div class="mh"><span><b>${esc(m.day)}</b> · ${esc(m.h)}</span><span>Partida ${m.p} · ${h}</span></div>${tplayer(m,'a')}${tplayer(m,'b')}</article>`}
+  return `<article class="m"><div class="mh"><span>${m.day||m.h?`<b>${esc(m.day)}</b> · ${esc(m.h)}`:esc(fMes(tRange()))}</span><span>Partida ${m.p} · ${h}</span></div>${tplayer(m,'a')}${tplayer(m,'b')}</article>`}
 function tclas(r){const c=T.clas[r];if(!c)return '';const mt=c.filter(x=>x.win).length;
   return `<h3>Clasificación de la ronda</h3><div class="scroll"><table><thead><tr><th>Orden</th><th>Nº</th><th class="l">Jugador</th><th>Prom.</th><th>SM</th></tr></thead><tbody>${c.map((x,i)=>`<tr class="${x.win?'win':''}${i===mt?' cut':''}"><td class="pos">${x.o}</td><td>${x.n}</td><td class="l nm"><button data-p="${esc(nmT(x.n))}">${esc(nmT(x.n))}</button></td><td>${f3(x.prom)}</td><td>${x.sm??'–'}</td></tr>`).join('')}</tbody></table></div><p class="legend">Ganadores en rojo, ordenados por promedio y serie mayor. Un ganador por W.O. conserva el puesto de su cruce; el no presentado va al final.</p>`}
 function vRondas(){
@@ -869,7 +871,7 @@ function buildM(){
   for(const tt of ALLT())withT(tt,()=>{
     const rg=tRange();const st=rg?rg[0]:null;
     const isoT=d=>{const n=+String(d).replace(/\D+/g,'');if(!st||!n)return st||'';const [y,m,dd]=st.split('-').map(Number);let mm=m,yy=y;if(n<dd){mm++;if(mm>12){mm=1;yy++}}return `${yy}-${String(mm).padStart(2,'0')}-${String(n).padStart(2,'0')}`};
-    for(const m of T.matches){if(!played(m))continue;const A=nmT(m.a),B=nmT(m.b),iso=isoT(m.day),base={comp:'torneo',temp:T.temp,cn:T.name,et:T.short+' · '+LABEL(m.r),iso,h:'#'+T.id+'-rondas',r:m.r,att:` data-tr="${T.id}|${esc(m.r)}"`};
+    for(const m of T.matches){if(!played(m))continue;const A=nmT(m.a),B=nmT(m.b),iso=isoT(m.day),base={nd:!m.day,mes:fMes(rg),comp:'torneo',temp:T.temp,cn:T.name,et:T.short+' · '+LABEL(m.r),iso,h:'#'+T.id+'-rondas',r:m.r,att:` data-tr="${T.id}|${esc(m.r)}"`};
       if(m.wo){const w=m.w===m.a?A:B,o=m.w===m.a?B:A;M.push({...base,p:w,riv:o,res:'G',wo:true,car:null,ent:null,sm:null,rc:null});continue}
       M.push({...base,p:A,riv:B,car:m.ca,rc:m.cb,ent:m.e,sm:m.sa,res:m.w===m.a?'G':'P'});
       M.push({...base,p:B,riv:A,car:m.cb,rc:m.ca,ent:m.e,sm:m.sb,res:m.w===m.b?'G':'P'});}
@@ -898,6 +900,7 @@ function stats(rs){
   let run=0,maxRun=0;for(const r of rs){run=r.res==='G'?run+1:0;maxRun=Math.max(maxRun,run)}
   return {J,G:Gn,E,P:J-Gn-E,car,ent,prom:ent?car/ent:null,best,sm,pct:J?Gn/J:null,racha:maxRun};
 }
+const fFecha=r=>r.nd?r.mes:fdateL(r.iso);
 const inTemp=r=>jTemp==='todas'||r.temp===jTemp;
 const scoped=(rs,sc)=>rs.filter(r=>inTemp(r)&&(sc==='todo'||r.comp===sc));
 const tTxt=()=>jTemp==='todas'?'todas las temporadas':'temporada '+jTemp+(jTemp===TACT?' (en curso)':'');
@@ -957,7 +960,7 @@ function vH2H(){
   ${row('% victorias',s=>pct(s.pct),s=>pct(s.pct),s=>s.pct)}${row('Promedio',s=>f3(s.prom),s=>f3(s.prom),s=>s.prom)}
   ${row('Mejor partida',s=>s.best?f3(s.best.v):null,s=>s.best?f3(s.best.v):null,s=>s.best?s.best.v:null)}${row('Serie mayor',s=>s.sm?s.sm.v:null,s=>s.sm?s.sm.v:null,s=>s.sm?s.sm.v:null)}
   </tbody></table></div>
-  ${A&&B?`<h3 style="text-align:center">Enfrentamientos directos: ${dir.length?`${dw} – ${dl}${dir.length-dw-dl?` (${dir.length-dw-dl} empate)`:''}`:(jTemp==='todas'?'ninguno':'ninguno en '+esc(jTemp))}</h3>${dir.length?`<div class="box" style="max-width:640px;margin:0 auto">${dir.map(r=>`<a class="item comp" href="${r.h}"${r.att||''}><span><b>${esc(r.comp==='liga'?'Liga · '+r.et:r.et)}</b><br><small>${esc(fdateL(r.iso))}</small></span><span class="${r.res==='G'?'win':''}">${r.car??'–'} – ${r.rc??'–'}</span></a>`).join('')}</div>`:''}`:'<p class="legend" style="text-align:center">Elige dos jugadores para ver su balance.</p>'}`;
+  ${A&&B?`<h3 style="text-align:center">Enfrentamientos directos: ${dir.length?`${dw} – ${dl}${dir.length-dw-dl?` (${dir.length-dw-dl} empate)`:''}`:(jTemp==='todas'?'ninguno':'ninguno en '+esc(jTemp))}</h3>${dir.length?`<div class="box" style="max-width:640px;margin:0 auto">${dir.map(r=>`<a class="item comp" href="${r.h}"${r.att||''}><span><b>${esc(r.comp==='liga'?'Liga · '+r.et:r.et)}</b><br><small>${esc(fFecha(r))}</small></span><span class="${r.res==='G'?'win':''}">${r.car??'–'} – ${r.rc??'–'}</span></a>`).join('')}</div>`:''}`:'<p class="legend" style="text-align:center">Elige dos jugadores para ver su balance.</p>'}`;
 }
 function vFicha(name){
   const all=PL[name]||[],rs=scoped(all,'todo');const S={todo:stats(rs),torneo:stats(scoped(rs,'torneo')),liga:stats(scoped(rs,'liga'))};
@@ -977,7 +980,7 @@ function vFicha(name){
   ${porT}
   <h3>Evolución del promedio</h3><div class="evo" data-n="${esc(name)}" role="img" aria-label="Promedio de cada partida de ${esc(name)}"></div>
   <p class="legend">Cada punto es una partida, en orden de fecha (azul: torneos, amarillo: liga); debajo, el mes de cada tramo. La línea discontinua horizontal es su promedio general; la vertical, el cambio de temporada. Pasa el cursor por un punto para ver la fecha exacta y el resultado.</p>
-  <h3>Partidas</h3><div class="box">${[...rs].reverse().map(r=>`<div class="item mrow"><span class="md">${esc(fdateL(r.iso))}</span><span><a href="${r.h}"${r.att||''} class="mc">${esc(r.comp==='liga'?'Liga · '+r.et:r.et)}</a><br>vs ${PL[r.riv]?pLink(r.riv):esc(r.riv)}</span><span class="ms ${r.res==='G'?'win':r.res==='E'?'':'lost'}">${r.wo?(r.res==='G'?'W.O.':'–'):`${r.car}–${r.rc}`}<small>${r.res==='G'?'Ganada':r.res==='E'?'Empate':'Perdida'}</small></span><span class="mx2">${r.ent?`${r.ent} ent. · ${f3(r.car/r.ent)}${r.sm!=null?' · SM '+r.sm:''}`:'Sin promedio'}</span></div>`).join('')}</div>
+  <h3>Partidas</h3><div class="box">${[...rs].reverse().map(r=>`<div class="item mrow"><span class="md">${esc(fFecha(r))}</span><span><a href="${r.h}"${r.att||''} class="mc">${esc(r.comp==='liga'?'Liga · '+r.et:r.et)}</a><br>vs ${PL[r.riv]?pLink(r.riv):esc(r.riv)}</span><span class="ms ${r.res==='G'?'win':r.res==='E'?'':'lost'}">${r.wo?(r.res==='G'?'W.O.':'–'):`${r.car}–${r.rc}`}<small>${r.res==='G'?'Ganada':r.res==='E'?'Empate':'Perdida'}</small></span><span class="mx2">${r.ent?`${r.ent} ent. · ${f3(r.car/r.ent)}${r.sm!=null?' · SM '+r.sm:''}`:'Sin promedio'}</span></div>`).join('')}</div>
   <h3>Rivales</h3><div class="box rivs">${rivs.map(([n,o])=>`<div class="item comp"><span>${PL[n]?pLink(n):esc(n)}</span><span class="dim">${o.G}G ${o.E}E ${o.P}P</span></div>`).join('')||'<div class="item"><small>Sin rivales.</small></div>'}</div>`;
 }
 function drawEvo(){
@@ -993,7 +996,7 @@ function drawEvo(){
       const an=i===0?'start':x>W-R-22?'end':'middle',cx=an==='start'?x+20:an==='end'?x-20:x;if(cx-lastX<50)return;lastX=cx;const [y,mm]=m.split('-');xt+=`<line x1="${x}" x2="${x}" y1="${Tp+ih}" y2="${Tp+ih+4}" class="gl"/><text x="${x}" y="${H-8}" text-anchor="${an}" class="ax">${MESES[+mm-1].slice(0,3)} ${y.slice(2)}</text>`});
     if(rs.some(r=>r.temp!==rs[0].temp))xt+=`<text x="${L+4}" y="${Tp+10}" class="ax">${esc(rs[0].temp)}</text>`;
     const path=rs.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(vals[i]).toFixed(1)).join(' ');
-    const pts=rs.map((r,i)=>`<g class="pt"><circle cx="${X(i)}" cy="${Y(vals[i])}" r="12" fill="transparent"/><circle cx="${X(i)}" cy="${Y(vals[i])}" r="5" class="${r.comp}"/><title>${esc(fdateL(r.iso))} · ${esc(r.comp==='liga'?'Liga, '+r.et:r.et)} · vs ${esc(r.riv)}: ${r.car}-${r.rc} en ${r.ent} ent. = ${f3(vals[i])}</title></g>`).join('');
+    const pts=rs.map((r,i)=>`<g class="pt"><circle cx="${X(i)}" cy="${Y(vals[i])}" r="12" fill="transparent"/><circle cx="${X(i)}" cy="${Y(vals[i])}" r="5" class="${r.comp}"/><title>${esc(fFecha(r))} · ${esc(r.comp==='liga'?'Liga, '+r.et:r.et)} · vs ${esc(r.riv)}: ${r.car}-${r.rc} en ${r.ent} ent. = ${f3(vals[i])}</title></g>`).join('');
     el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<line x1="${L}" x2="${W-R}" y1="${Y(s.prom)}" y2="${Y(s.prom)}" class="avg"/>${W>=520?`<text x="${W-R+6}" y="${Y(s.prom)+4}" class="ax">${f3(s.prom)}</text>`:''}<path d="${path}" class="ln"/>${pts}${xt}</svg>`;
   }
 }
