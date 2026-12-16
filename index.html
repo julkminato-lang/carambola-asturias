@@ -1036,6 +1036,8 @@ const HOME=['inicio','convocatorias','noticias','documentos'];
 const PAGES={temporadas:['Temporadas anteriores','Pruebas de ranking y liga por equipos de temporadas pasadas: cuadros, actas y clasificaciones.',()=>vTemps()],competiciones:['Competiciones','Pruebas individuales y liga por equipos de la temporada 2026-27.',()=>vComp()],calendario:['Calendario','Torneos y jornadas de liga de la temporada, con sus resultados.',()=>vCal()],ranking:['Ranking','Ranking regional de tres bandas.',()=>vRank()]};
 const TT=[['rondas','Rondas'],['clasificacion','Clasificación'],['inscritos','Inscritos']];
 const LT=[['','Jornadas'],['clasificacion','Clasificación'],['jugadores','Jugadores'],['calendario','Calendario']];
+/* Selector de temporada de la liga: en curso primero y después las anteriores, de la más reciente a la más antigua */
+const lSel=lk=>LH.length?`<div class="seg" role="group" aria-label="Temporada de la liga" style="margin-bottom:18px">${[GC,...[...LH].sort((a,b)=>b.temp.localeCompare(a.temp))].filter(Boolean).map(l=>`<button data-lsel="${l.id}${lk?'-'+lk:''}" aria-pressed="${l===G}">${esc(l.hist?l.temp:TACT)}</button>`).join('')}</div>`:'';
 const LDOC=()=>DOCS_EJ?'':DOCS.some(d=>d.g==='Liga por equipos')?'<a href="#documentos">Documentos</a>':'';
 let lastHome=null,lastL='liga';
 function render(){
@@ -1068,7 +1070,7 @@ function render(){
   }else if(isT||isL){
     document.getElementById('tabset').innerHTML=isT?TT.map(([k,t])=>`<a href="#${T.id}-${k}"${k===tk?' aria-current="page"':''}>${t}</a>`).join(''):LT.map(([k,t])=>`<a href="#${G.id}${k?'-'+k:''}"${k===lk?' aria-current="page"':''}>${t}</a>`).join('')+(G.hist?'':LDOC());
     if(isT){const cv=convDe(T.id);if(cv)document.getElementById('tabset').innerHTML+=`<a href="${esc(cv.h)}"${lnk(cv.h)}>Convocatoria (PDF)</a>`}
-    view.innerHTML=isT?(tk==='rondas'?vRondas():tk==='clasificacion'?vTClas():vInscritos()):(lk===''?vLiga():lk==='clasificacion'?vLClas():lk==='jugadores'?vLJug():vLCal());
+    view.innerHTML=isT?(tk==='rondas'?vRondas():tk==='clasificacion'?vTClas():vInscritos()):lSel(lk)+(lk===''?vLiga():lk==='clasificacion'?vLClas():lk==='jugadores'?vLJug():vLCal());
     if(lastHome!==h)window.scrollTo(0,0);lastHome=h;
   }else{
     if(lastHome!=='home')view.innerHTML=home();lastHome='home';
@@ -1079,6 +1081,7 @@ view.addEventListener('click',e=>{
   const tr=e.target.closest('[data-tr]');if(tr){const [id,rr]=tr.dataset.tr.split('|');const t=ALLT().find(x=>x.id===id);if(t)t.cur=rr}
   const r=e.target.closest('[data-r]');if(r){T.cur=r.dataset.r;render();return}
   const j=e.target.closest('[data-j]');if(j){const id=j.dataset.lg||(G&&G.id)||'liga';if(location.hash!=='#'+id){e.preventDefault();jNext={id,j:+j.dataset.j};location.hash=id}else{jcur=+j.dataset.j;render()}return}
+  const ls=e.target.closest('[data-lsel]');if(ls){location.hash=ls.dataset.lsel;return}
   const sc=e.target.closest('[data-sc]');if(sc){const v=sc.dataset.v;if(sc.dataset.sc==='cal')calScope=v;else if(sc.dataset.sc==='t')jTemp=v;else if(sc.dataset.sc==='j')jScope=v;else if(sc.dataset.sc==='ld')ldScope=v;else h2hScope=v;render();return}
   const hh=e.target.closest('[data-h2h]');if(hh){h2hA=hh.dataset.h2h;h2hB=''}
   const b=e.target.closest('[data-p]');if(b){e.preventDefault();goP(b.dataset.p)}
