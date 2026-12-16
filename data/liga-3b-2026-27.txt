@@ -56,7 +56,7 @@ par|1|C.B. GIJÓN "A"|2|Victor Jaramillo|Jaime Glez. Del Campo|21|10|50|4|2
 par|1|C.B. GIJÓN "A"|3|Roberto B. Pinho|José Luis Maestre|15|9|50|3|2
 par|1|C.B. GIJÓN "A"|4|Javier García Torre|José Eugenio Torres|20|14|50|4|2
 par|1|C.A.H. AVILÉS "A"|1|José Ruiz|Antonio Rodriguez|40|23|50|6|4
-par|1|C.A.H. AVILÉS "A"|2|Pedro Pérez|Juan Carlos Menéndez|34|17|50|5|2
+par|1|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|Juan Carlos Menéndez|34|17|50|5|2
 par|1|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|Rubén Alvarez Lao|31|12|50|4|2
 par|1|C.A.H. AVILÉS "A"|4|Jesús Arribas|José Mª Rozada|29|12|50|4|2
 par|1|C.A. OVIEDO|1|Ricardo Gil|David Mejido|23|20|50|5|4
@@ -76,7 +76,7 @@ par|2|C.B. GIJÓN "B"|2|José Fco. Alv. Gayo|Fernando Dominguez|8|23|50|2|4
 par|2|C.B. GIJÓN "B"|3|José Luis Maestre|Juan Turueño García|15|19|50|2|4
 par|2|C.B. GIJÓN "B"|4|José Eugenio Torres|José Manuel Tamargo|9|9|50|1|2
 par|2|C.B. MIERES|1|David Mejido|José Ruiz|33|40|50|5|5
-par|2|C.B. MIERES|2|Juan Rafael López|Pedro Pérez|23|24|50|3|2
+par|2|C.B. MIERES|2|Juan Rafael López|Pedro L. Pérez|23|24|50|3|2
 par|2|C.B. MIERES|3|José Luis Piñeiro|Angel Albir Martínez|21|35|50|3|5
 par|2|C.B. MIERES|4|Enrique Fdez. García|Joaquín Balsera|17|19|50|3|3
 par|3|C.A. OVIEDO|1|Ricardo Gil|Santos Romero|40|24|46|5|3
@@ -92,7 +92,7 @@ par|3|C.B. MIERES|2|Juan Rafael López|Orlando Vázquez|24|40|50|3|4
 par|3|C.B. MIERES|3|Adolfo Laguna|Roberto B. Pinho|14|21|50|3|4
 par|3|C.B. MIERES|4|José Alberto Flórez|Javier García Torre|6|30|50|2|5
 par|3|C.A.H. AVILÉS "A"|1|José Ruiz|Rubén Estrada Mdez.|23|40|31|4|5
-par|3|C.A.H. AVILÉS "A"|2|Pedro Pérez|Benedicto Conlledo|32|37|50|4|3
+par|3|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|Benedicto Conlledo|32|37|50|4|3
 par|3|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|Jesús Peñalver|28|37|50|3|4
 par|3|C.A.H. AVILÉS "A"|4|Jesús Arribas|Manuel Gutierrez|23|30|50|3|4
 par|4|C.A. OVIEDO|1|Ricardo Gil|José Ruiz|25|38|50|2|5
@@ -129,7 +129,7 @@ cju|6|Rubén Estrada Mdez.|R.G.C.C. "A"|2|2|0|0|80|62|1290|10|4
 cju|7|Jesús Peñalver|R.G.C.C. "A"|2|2|0|0|75|100|760|6|4
 cju|8|Antonio Rguez. Mesa|C.B. GIJÓN "A"|2|2|0|0|65|98|833|5|4
 cju|9|Manuel Gutierrez|R.G.C.C. "A"|2|2|0|0|63|100|660|5|4
-cju|10|Pedro Pérez|C.A.H. AVILÉS "A"|3|2|0|1|90|150|680|5|4
+cju|10|Pedro L. Pérez|C.A.H. AVILÉS "A"|3|2|0|1|90|150|680|5|4
 cju|11|Julián Ruiz|C.B. VETUSTA|3|2|0|1|87|149|816|5|4
 cju|12|Angel Albir Martínez|C.A.H. AVILÉS "A"|4|2|0|2|115|200|700|5|4
 cju|13|Ricardo Gil|C.A. OVIEDO|4|2|0|2|106|196|870|5|4
