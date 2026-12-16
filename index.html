@@ -1033,7 +1033,7 @@ function drawEvo(){
 /* ---------------- router ---------------- */
 const view=document.getElementById('view');
 const HOME=['inicio','convocatorias','noticias','documentos'];
-const PAGES={temporadas:['Temporadas anteriores','Cuadros y clasificaciones de las pruebas de temporadas pasadas.',()=>vTemps()],competiciones:['Competiciones','Pruebas individuales y liga por equipos de la temporada 2026-27.',()=>vComp()],calendario:['Calendario','Torneos y jornadas de liga de la temporada, con sus resultados.',()=>vCal()],ranking:['Ranking','Ranking regional de tres bandas.',()=>vRank()]};
+const PAGES={temporadas:['Temporadas anteriores','Pruebas de ranking y liga por equipos de temporadas pasadas: cuadros, actas y clasificaciones.',()=>vTemps()],competiciones:['Competiciones','Pruebas individuales y liga por equipos de la temporada 2026-27.',()=>vComp()],calendario:['Calendario','Torneos y jornadas de liga de la temporada, con sus resultados.',()=>vCal()],ranking:['Ranking','Ranking regional de tres bandas.',()=>vRank()]};
 const TT=[['rondas','Rondas'],['clasificacion','Clasificación'],['inscritos','Inscritos']];
 const LT=[['','Jornadas'],['clasificacion','Clasificación'],['jugadores','Jugadores'],['calendario','Calendario']];
 const LDOC=()=>DOCS_EJ?'':DOCS.some(d=>d.g==='Liga por equipos')?'<a href="#documentos">Documentos</a>':'';
