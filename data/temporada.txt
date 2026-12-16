@@ -20,3 +20,6 @@ tor|vetusta24|data/2024-2025/trofeo-vetusta-2025.txt|24-25|D
 tor|gijon24|data/2024-2025/trofeo-gijon-2024.txt|24-25|E
 tor|cao24|data/2024-2025/trofeo-cao-2025.txt|24-25|F
 tor|copa24|data/2024-2025/copa-federacion-2025.txt|24-25|G
+liga|data/2023-2024/liga-3b-2023-24.txt|23-24
+liga|data/2024-2025/liga-3b-2024-25.txt|24-25
+liga|data/2025-2026/liga-3b-2025-26.txt|25-26
