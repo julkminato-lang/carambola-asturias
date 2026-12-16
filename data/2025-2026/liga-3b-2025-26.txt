@@ -1,0 +1,296 @@
+meta|XXVI Liga Regional por Equipos · Tres bandas|2025-26|10|2026-12-16 18:00|R.G.C.C. "A"
+equ|R.G.C.C. "A"|RGCC A
+equ|C.B. VETUSTA "A"|Vetusta A
+equ|C.A. OVIEDO|Oviedo
+equ|C.B. GIJÓN "B"|Gijón B
+equ|C.A.H. AVILÉS "B"|Avilés B
+equ|C.B. GIJÓN "A"|Gijón A
+equ|C.A.H. AVILÉS "A"|Avilés A
+equ|CASINO DE MIERES|Mieres
+equ|R.G.C.C. "B"|RGCC B
+equ|C.B. VETUSTA "B"|Vetusta B
+enc|1|2025-10-03|C.A. OVIEDO|C.A.H. AVILÉS "B"|LIGA||A||
+enc|1|2025-10-03|C.B. VETUSTA "A"|C.B. GIJÓN "B"|LIGA||A||
+enc|1|2025-10-03|C.B. GIJÓN "A"|C.B. VETUSTA "B"|LIGA||B||
+enc|1|2025-10-03|CASINO DE MIERES|R.G.C.C. "B"|LIGA||B||
+enc|2|2025-10-10|R.G.C.C. "A"|C.B. GIJÓN "B"|LIGA||A||
+enc|2|2025-10-10|C.B. VETUSTA "A"|C.A. OVIEDO|LIGA||A||
+enc|2|2025-10-10|C.B. GIJÓN "A"|CASINO DE MIERES|LIGA||B||
+enc|2|2025-10-10|C.A.H. AVILÉS "A"|C.B. VETUSTA "B"|LIGA||B||
+enc|3|2025-10-31|C.A.H. AVILÉS "B"|R.G.C.C. "A"|LIGA||A||
+enc|3|2025-10-31|C.B. GIJÓN "B"|C.A. OVIEDO|LIGA||A||
+enc|3|2025-10-31|R.G.C.C. "B"|C.A.H. AVILÉS "A"|LIGA||B||
+enc|3|2025-10-31|C.B. VETUSTA "B"|CASINO DE MIERES|LIGA||B||
+enc|4|2025-12-12|C.A.H. AVILÉS "B"|C.B. VETUSTA "A"|LIGA||A||
+enc|4|2025-12-12|C.A. OVIEDO|R.G.C.C. "A"|LIGA||A||
+enc|4|2025-12-12|CASINO DE MIERES|C.A.H. AVILÉS "A"|LIGA||B||
+enc|4|2025-12-12|R.G.C.C. "B"|C.B. GIJÓN "A"|LIGA||B||
+enc|5|2026-01-09|C.B. GIJÓN "B"|C.A.H. AVILÉS "B"|LIGA||A||
+enc|5|2026-01-09|R.G.C.C. "A"|C.B. VETUSTA "A"|LIGA||A||
+enc|5|2026-01-09|C.A.H. AVILÉS "A"|C.B. GIJÓN "A"|LIGA||B||
+enc|5|2026-01-09|C.B. VETUSTA "B"|R.G.C.C. "B"|LIGA||B||
+enc|6|2026-01-16|C.A.H. AVILÉS "B"|C.A. OVIEDO|LIGA||A||
+enc|6|2026-01-16|C.B. GIJÓN "B"|C.B. VETUSTA "A"|LIGA||A||
+enc|6|2026-01-16|C.B. VETUSTA "B"|C.B. GIJÓN "A"|LIGA||B||
+enc|6|2026-01-16|R.G.C.C. "B"|CASINO DE MIERES|LIGA||B||
+enc|7|2026-02-20|C.A. OVIEDO|C.B. VETUSTA "A"|LIGA||A||
+enc|7|2026-02-20|C.B. GIJÓN "B"|R.G.C.C. "A"|LIGA||A||
+enc|7|2026-02-20|CASINO DE MIERES|C.B. GIJÓN "A"|LIGA||B||
+enc|7|2026-02-20|C.B. VETUSTA "B"|C.A.H. AVILÉS "A"|LIGA||B||
+enc|8|2026-02-27|C.A. OVIEDO|C.B. GIJÓN "B"|LIGA||A||
+enc|8|2026-02-27|R.G.C.C. "A"|C.A.H. AVILÉS "B"|LIGA||A||
+enc|8|2026-02-27|CASINO DE MIERES|C.B. VETUSTA "B"|LIGA||B||
+enc|8|2026-02-27|C.A.H. AVILÉS "A"|R.G.C.C. "B"|LIGA||B||
+enc|9|2026-03-27|C.B. VETUSTA "A"|C.A.H. AVILÉS "B"|LIGA||A||
+enc|9|2026-03-27|R.G.C.C. "A"|C.A. OVIEDO|LIGA||A||
+enc|9|2026-03-27|C.B. GIJÓN "A"|R.G.C.C. "B"|LIGA||B||
+enc|9|2026-03-27|C.A.H. AVILÉS "A"|CASINO DE MIERES|LIGA||B||
+enc|10|2026-04-30|C.B. VETUSTA "A"|R.G.C.C. "A"|LIGA||A||
+enc|10|2026-04-30|C.A.H. AVILÉS "B"|C.B. GIJÓN "B"|LIGA||A||
+enc|10|2026-04-30|C.B. GIJÓN "A"|C.A.H. AVILÉS "A"|LIGA||B||
+enc|10|2026-04-30|R.G.C.C. "B"|C.B. VETUSTA "B"|LIGA||B||
+enc|11|2026-06-10|R.G.C.C. "A"|C.A.H. AVILÉS "A"|SEMIFINALES||||
+enc|11|2026-06-10|C.B. GIJÓN "A"|C.B. VETUSTA "A"|SEMIFINALES||||
+enc|12|2026-06-10|R.G.C.C. "A"|C.B. GIJÓN "A"|FINAL||||
+par|1|C.A. OVIEDO|1|Fernando Menéndez|Antonio Rodriguez|31|14|50|3|3
+par|1|C.A. OVIEDO|2|Avelino Aller|Juan Carlos Menéndez|24|16|50|6|2
+par|1|C.A. OVIEDO|3|Ricardo Gil|Rubén Alvarez Lao|37|14|50|5|2
+par|1|C.A. OVIEDO|4|Felix Naves|José Mª Rozada|21|11|50|3|3
+par|1|C.B. VETUSTA "A"|1|Julián Ruiz|Jaime Glez. Del Campo|24|14|50|4|3
+par|1|C.B. VETUSTA "A"|2|Santiago Caballero|José Luis Maestre|21|10|50|2|3
+par|1|C.B. VETUSTA "A"|3|Benito Eguiagaray|José Fco. Alv. Gayo|27|14|50|3|2
+par|1|C.B. VETUSTA "A"|4|Antonio López Hernández|Santos Romero|28|11|50|5|2
+par|1|C.B. GIJÓN "A"|1|Orlando Vázquez|Adolfo Sánchez|31|15|50|4|4
+par|1|C.B. GIJÓN "A"|2|Roberto B. Pinho|José Manuel Rodriguez|21|8|50|2|1
+par|1|C.B. GIJÓN "A"|3|Victor Jaramillo|Ignacio Iglesias|33|17|50|4|2
+par|1|C.B. GIJÓN "A"|4|||WO|WO|||
+par|1|CASINO DE MIERES|1|Juan Rafael López|José Ramón Arboleya|24|10|50|4|2
+par|1|CASINO DE MIERES|2|David Mejido|Jesús Losa|23|9|50|3|1
+par|1|CASINO DE MIERES|3|José Luis Piñeiro|Ramón Antuña|16|9|50|2|2
+par|1|CASINO DE MIERES|4|Adolfo Laguna|Rafael Lozoya|11|10|50|2|1
+par|2|R.G.C.C. "A"|1|Rubén Estrada Mdez.|Jaime Glez. Del Campo|40|15|44|4|2
+par|2|R.G.C.C. "A"|2|Antonio Menéndez|José Luis Maestre|22|18|50|5|3
+par|2|R.G.C.C. "A"|3|Fernando Dominguez|José Fco. Alv. Gayo|19|11|50|3|2
+par|2|R.G.C.C. "A"|4|José Manuel Tamargo|Santos Romero|12|17|50|1|2
+par|2|C.B. VETUSTA "A"|1|Julián Ruiz|Fernando Menéndez|33|21|50|6|3
+par|2|C.B. VETUSTA "A"|2|Santiago Caballero|Avelino Aller|30|13|50|4|3
+par|2|C.B. VETUSTA "A"|3|Benito Eguiagaray|Felix Naves|32|15|50|4|3
+par|2|C.B. VETUSTA "A"|4|Antonio López Hernández|Manuel Martínez Chaveli|21|15|50|5|2
+par|2|C.B. GIJÓN "A"|1|Antonio Rguez. Mesa|Juan Rafael López|37|29|50|10|5
+par|2|C.B. GIJÓN "A"|2|Orlando Vázquez|David Mejido|40|18|47|5|3
+par|2|C.B. GIJÓN "A"|3|Roberto B. Pinho|José Luis Piñeiro|27|24|50|3|5
+par|2|C.B. GIJÓN "A"|4|Victor Jaramillo|Enrique Fdez. García|30|17|50|4|2
+par|2|C.A.H. AVILÉS "A"|1|José Ruiz|Adolfo Sánchez|36|12|50|4|2
+par|2|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|José Manuel Rodriguez|29|8|50|6|1
+par|2|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|Ignacio Iglesias|26|24|50|3|5
+par|2|C.A.H. AVILÉS "A"|4|Jesús Arribas|||WO|||
+par|3|C.A.H. AVILÉS "B"|1|Juan Carlos Menéndez|Benedicto Conlledo|17|28|50|5|4
+par|3|C.A.H. AVILÉS "B"|2|Rubén Alvarez Lao|Marcos Moro Casas|17|24|50|3|3
+par|3|C.A.H. AVILÉS "B"|3|José Mª Rozada|Antonio Menéndez|7|14|50|1|3
+par|3|C.A.H. AVILÉS "B"|4|Angel Albir Rañón|José Manuel Tamargo|5|12|50|2|3
+par|3|C.B. GIJÓN "B"|1|Jaime Glez. Del Campo|Fernando Menéndez|14|29|50|2|6
+par|3|C.B. GIJÓN "B"|2|José Luis Maestre|Avelino Aller|12|27|50|2|3
+par|3|C.B. GIJÓN "B"|3|José Fco. Alv. Gayo|Felix Naves|13|20|50|1|2
+par|3|C.B. GIJÓN "B"|4|Santos Romero|Luis Orea|10|10|50|2|2
+par|3|R.G.C.C. "B"|1|Jesús Peñalver|José Ruiz|23|37|50|3|4
+par|3|R.G.C.C. "B"|2|José Ramón Arboleya|Pedro L. Pérez|21|37|50|7|6
+par|3|R.G.C.C. "B"|3|Jesús Losa|Angel Albir Martínez|11|39|50|2|4
+par|3|R.G.C.C. "B"|4|Isidro Peñalver|Jesús Arribas|18|29|50|4|3
+par|3|C.B. VETUSTA "B"|1|Fernando Ruiz|Juan Rafael López|11|19|50|2|4
+par|3|C.B. VETUSTA "B"|2|Adolfo Sánchez|David Mejido|16|25|50|2|3
+par|3|C.B. VETUSTA "B"|3|José Manuel Rodriguez|José Luis Piñeiro|7|32|50|1|6
+par|3|C.B. VETUSTA "B"|4|Ignacio Iglesias|Enrique Fdez. García|15|17|50|3|2
+par|4|C.A.H. AVILÉS "B"|1|Antonio Rodriguez|Julián Ruiz|23|33|50|3|3
+par|4|C.A.H. AVILÉS "B"|2|Rubén Alvarez Lao|Santiago Caballero|16|25|50|3|4
+par|4|C.A.H. AVILÉS "B"|3|José Mª Rozada|Benito Eguiagaray|11|27|50|2|4
+par|4|C.A.H. AVILÉS "B"|4|Angel Albir Rañón|Antonio López Hernández|9|17|50|2|3
+par|4|C.A. OVIEDO|1|Fernando Alonso|Rubén Estrada Mdez.|26|40|50|3|8
+par|4|C.A. OVIEDO|2|Fernando Menéndez|Benedicto Conlledo|18|40|45|3|7
+par|4|C.A. OVIEDO|3|Avelino Aller|Antonio Menéndez|27|29|50|5|10
+par|4|C.A. OVIEDO|4|Felix Naves|Manuel Gutierrez|21|33|50|3|4
+par|4|CASINO DE MIERES|1|Juan Rafael López|José Ruiz|16|40|45|3|3
+par|4|CASINO DE MIERES|2|David Mejido|Pedro L. Pérez|25|25|50|4|4
+par|4|CASINO DE MIERES|3|José Luis Piñeiro|Angel Albir Martínez|27|21|50|3|2
+par|4|CASINO DE MIERES|4|Adolfo Laguna|Jesús Arribas|10|28|50|1|5
+par|4|R.G.C.C. "B"|1|Jesús Peñalver|Antonio Rguez. Mesa|20|36|50|3|5
+par|4|R.G.C.C. "B"|2|José Ramón Arboleya|Orlando Vázquez|18|26|50|4|6
+par|4|R.G.C.C. "B"|3|Isidro Peñalver|Roberto B. Pinho|17|14|50|3|2
+par|4|R.G.C.C. "B"|4|Juan Turueño García|Victor Jaramillo|14|32|50|2|4
+par|5|C.B. GIJÓN "B"|1|Matías Rguez. Santamarta|Antonio Rodriguez|24|16|50|2|6
+par|5|C.B. GIJÓN "B"|2|Jaime Glez. Del Campo|Juan Carlos Menéndez|17|22|50|3|3
+par|5|C.B. GIJÓN "B"|3|José Luis Maestre|Rubén Alvarez Lao|14|24|50|2|5
+par|5|C.B. GIJÓN "B"|4|Santos Romero|Angel Albir Rañón|22|11|50|4|3
+par|5|R.G.C.C. "A"|1|Rubén Estrada Mdez.|Julián Ruiz|40|20|42|4|2
+par|5|R.G.C.C. "A"|2|Benedicto Conlledo|Santiago Caballero|40|32|48|6|4
+par|5|R.G.C.C. "A"|3|Antonio Menéndez|Benito Eguiagaray|21|28|50|4|4
+par|5|R.G.C.C. "A"|4|Manuel Gutierrez|Antonio López Hernández|26|19|50|5|3
+par|5|C.A.H. AVILÉS "A"|1|José Ruiz|Antonio Rguez. Mesa|40|40|50|4|5
+par|5|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|Orlando Vázquez|30|28|50|4|5
+par|5|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|Raúl Hoyos Laguna|20|22|50|4|2
+par|5|C.A.H. AVILÉS "A"|4|Jesús Arribas|Victor Jaramillo|18|30|50|3|4
+par|5|C.B. VETUSTA "B"|1|Adolfo Sánchez|José Ramón Arboleya|14|15|50|2|2
+par|5|C.B. VETUSTA "B"|2|Laureano Roza|Jesús Losa|10|11|50|2|1
+par|5|C.B. VETUSTA "B"|3|José Manuel Rodriguez|Rafael Lozoya|12|13|50|3|3
+par|5|C.B. VETUSTA "B"|4|José Francisco Pérez|Juan Turueño García|17|27|50|3|4
+par|6|C.A.H. AVILÉS "B"|1|Antonio Rodriguez|Fernando Menéndez|15|27|50|3|5
+par|6|C.A.H. AVILÉS "B"|2|Juan Carlos Menéndez|Avelino Aller|10|28|50|2|5
+par|6|C.A.H. AVILÉS "B"|3|José Mª Rozada|Felix Naves|17|27|50|2|2
+par|6|C.A.H. AVILÉS "B"|4|Angel Albir Rañón|Luis Orea|14|22|50|2|5
+par|6|C.B. GIJÓN "B"|1|Jaime Glez. Del Campo|Julián Ruiz|11|32|50|2|6
+par|6|C.B. GIJÓN "B"|2|José Luis Maestre|Santiago Caballero|11|28|50|3|3
+par|6|C.B. GIJÓN "B"|3|Santos Romero|Benito Eguiagaray|18|25|50|3|4
+par|6|C.B. GIJÓN "B"|4|José Eugenio Torres|Antonio López Hernández|11|29|50|2|3
+par|6|C.B. VETUSTA "B"|1|Laureano Roza|Antonio Rguez. Mesa|18|40|50|3|4
+par|6|C.B. VETUSTA "B"|2|José Manuel Rodriguez|Orlando Vázquez|18|31|50|3|4
+par|6|C.B. VETUSTA "B"|3|José Francisco Pérez|Raúl Hoyos Laguna|4|17|50|1|3
+par|6|C.B. VETUSTA "B"|4|Ignacio Iglesias|Victor Jaramillo|33|22|50|3|5
+par|6|R.G.C.C. "B"|1|Jesús Losa|Juan Rafael López|13|22|50|2|3
+par|6|R.G.C.C. "B"|2|Ramón Antuña|David Mejido|4|19|50|2|3
+par|6|R.G.C.C. "B"|3|Rafael Lozoya|José Luis Piñeiro|8|27|50|3|3
+par|6|R.G.C.C. "B"|4|Juan Turueño García|Adolfo Laguna|21|15|50|3|2
+par|7|C.A. OVIEDO|1|Fernando Menéndez|Julián Ruiz|22|21|50|3|2
+par|7|C.A. OVIEDO|2|Avelino Aller|Santiago Caballero|26|25|50|3|4
+par|7|C.A. OVIEDO|3|Felix Naves|Benito Eguiagaray|9|21|50|3|2
+par|7|C.A. OVIEDO|4|Bernardo Gutierrez|Antonio López Hernández|11|13|50|2|2
+par|7|C.B. GIJÓN "B"|1|Adolfo Teresa Rivas|Benedicto Conlledo|13|31|50|2|5
+par|7|C.B. GIJÓN "B"|2|José Fco. Alv. Gayo|Marcos Moro Casas|12|27|50|3|4
+par|7|C.B. GIJÓN "B"|3|Santos Romero|Manuel Gutierrez|19|37|50|3|4
+par|7|C.B. GIJÓN "B"|4||José Manuel Tamargo|WO||||
+par|7|CASINO DE MIERES|1|Juan Rafael López|Antonio Rguez. Mesa|22|39|50|3|3
+par|7|CASINO DE MIERES|2|David Mejido|Orlando Vázquez|20|35|50|2|3
+par|7|CASINO DE MIERES|3|Enrique Fdez. García|Raúl Hoyos Laguna|15|15|50|2|2
+par|7|CASINO DE MIERES|4|Adolfo Laguna|Victor Jaramillo|9|22|50|3|4
+par|7|C.B. VETUSTA "B"|1|Adolfo Sánchez|José Ruiz|15|40|48|2|5
+par|7|C.B. VETUSTA "B"|2|Laureano Roza|Pedro L. Pérez|18|33|50|4|4
+par|7|C.B. VETUSTA "B"|3|José Manuel Rodriguez|Angel Albir Martínez|12|20|50|2|5
+par|7|C.B. VETUSTA "B"|4|José Francisco Pérez|Jesús Arribas|11|20|50|2|3
+par|8|C.A. OVIEDO|1|Fernando Menéndez|Mario Guglielmetti|29|17|50|3|4
+par|8|C.A. OVIEDO|2|Avelino Aller|Jaime Glez. Del Campo|22|13|50|3|2
+par|8|C.A. OVIEDO|3|Felix Naves|José Luis Maestre|17|5|50|2|2
+par|8|C.A. OVIEDO|4|Luis Orea|Santos Romero|10|16|50|3|3
+par|8|R.G.C.C. "A"|1|Benedicto Conlledo|Antonio Rodriguez|39|24|50|5|3
+par|8|R.G.C.C. "A"|2|Antonio Menéndez|Juan Carlos Menéndez|27|21|50|4|4
+par|8|R.G.C.C. "A"|3|Fernando Dominguez|Rubén Alvarez Lao|22|7|50|2|1
+par|8|R.G.C.C. "A"|4|José Manuel Tamargo|Angel Albir Rañón|15|17|50|3|2
+par|8|CASINO DE MIERES|1|Juan Rafael López|Adolfo Sánchez|33|11|50|3|2
+par|8|CASINO DE MIERES|2|David Mejido|Laureano Roza|21|18|50|2|3
+par|8|CASINO DE MIERES|3|Enrique Fdez. García|José Manuel Rodriguez|15|10|50|1|2
+par|8|CASINO DE MIERES|4|Adolfo Laguna|José Francisco Pérez|6|9|50|2|2
+par|8|C.A.H. AVILÉS "A"|1|José Ruiz|Jesús Peñalver|37|40|47|5|6
+par|8|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|José Ramón Arboleya|40|16|41|5|2
+par|8|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|Isidro Peñalver|29|19|50|4|5
+par|8|C.A.H. AVILÉS "A"|4|Jesús Arribas|Juan Turueño García|23|19|50|3|4
+par|9|C.B. VETUSTA "A"|1|Julián Ruiz|Antonio Rodriguez|32|19|50|7|2
+par|9|C.B. VETUSTA "A"|2|Santiago Caballero|Juan Carlos Menéndez|15|10|50|3|3
+par|9|C.B. VETUSTA "A"|3|Benito Eguiagaray|Rubén Alvarez Lao|21|20|50|3|3
+par|9|C.B. VETUSTA "A"|4|Antonio López Hernández|José Mª Rozada|20|9|50|2|3
+par|9|R.G.C.C. "A"|1|Rubén Estrada Mdez.|Fernando Alonso|40|19|21|9|7
+par|9|R.G.C.C. "A"|2|Benedicto Conlledo|Fernando Menéndez|40|11|48|5|2
+par|9|R.G.C.C. "A"|3|Antonio Menéndez|Avelino Aller|23|15|50|4|3
+par|9|R.G.C.C. "A"|4|Manuel Gutierrez|Felix Naves|22|18|50|3|3
+par|9|C.B. GIJÓN "A"|1|Antonio Rguez. Mesa|Jesús Peñalver|39|35|50|5|5
+par|9|C.B. GIJÓN "A"|2|Orlando Vázquez|Isidro Peñalver|32|15|50|4|2
+par|9|C.B. GIJÓN "A"|3|Raúl Hoyos Laguna|Ramón Antuña|20|7|50|2|2
+par|9|C.B. GIJÓN "A"|4|Victor Jaramillo|Juan Turueño García|40|25|49|3|3
+par|9|C.A.H. AVILÉS "A"|1|José Ruiz|Juan Rafael López|40|23|30|6|3
+par|9|C.A.H. AVILÉS "A"|2|Pedro L. Pérez|David Mejido|23|27|50|3|4
+par|9|C.A.H. AVILÉS "A"|3|Angel Albir Martínez|José Luis Piñeiro|26|22|50|3|4
+par|9|C.A.H. AVILÉS "A"|4|Jesús Arribas|Enrique Fdez. García|32|21|50|4|3
+par|10|C.B. VETUSTA "A"|1|Julián Ruiz|Benedicto Conlledo|37|38|50|3|5
+par|10|C.B. VETUSTA "A"|2|Santiago Caballero|Marcos Moro Casas|29|15|50|3|2
+par|10|C.B. VETUSTA "A"|3|Benito Eguiagaray|Antonio Menéndez|26|24|50|3|4
+par|10|C.B. VETUSTA "A"|4|Antonio López Hernández|José Manuel Tamargo|24|15|50|3|2
+par|10|C.A.H. AVILÉS "B"|1|Juan Carlos Menéndez|Jaime Glez. Del Campo|16|17|50|4|3
+par|10|C.A.H. AVILÉS "B"|2|Rubén Alvarez Lao|José Luis Maestre|12|9|50|3|1
+par|10|C.A.H. AVILÉS "B"|3|José Mª Rozada|José Fco. Alv. Gayo|18|7|50|3|2
+par|10|C.A.H. AVILÉS "B"|4|Angel Albir Rañón|Santos Romero|14|24|50|3|3
+par|10|C.B. GIJÓN "A"|1|Antonio Rguez. Mesa|José Ruiz|40|25|50|3|4
+par|10|C.B. GIJÓN "A"|2|Orlando Vázquez|Angel Albir Martínez|40|35|49|6|6
+par|10|C.B. GIJÓN "A"|3|Raúl Hoyos Laguna|Jesús Arribas|22|20|50|3|4
+par|10|C.B. GIJÓN "A"|4|Victor Jaramillo|Joaquín Balsera|40|33|48|6|4
+par|10|R.G.C.C. "B"|1|José Ramón Arboleya|Laureano Roza|6|16|50|1|3
+par|10|R.G.C.C. "B"|2|Jesús Losa|José Manuel Rodriguez|13|9|50|3|2
+par|10|R.G.C.C. "B"|3|Ramón Antuña|José Francisco Pérez|4|13|50|1|2
+par|10|R.G.C.C. "B"|4|||WO|WO|||
+par|11|R.G.C.C. "A"|1|Rubén Estrada Mdez.|José Ruiz|40|25|32|5|4
+par|11|R.G.C.C. "A"|2|Benedicto Conlledo|Angel Albir Martínez|40|18|48|4|3
+par|11|R.G.C.C. "A"|3|Antonio Menéndez|Joaquín Balsera|23|24|50|3|6
+par|11|R.G.C.C. "A"|4|Manuel Gutierrez|||WO|||
+par|11|C.B. GIJÓN "A"|1|Antonio Rguez. Mesa|Julián Ruiz|37|17|50|8|2
+par|11|C.B. GIJÓN "A"|2|Orlando Vázquez|Santiago Caballero|34|37|50|5|3
+par|11|C.B. GIJÓN "A"|3|Raúl Hoyos Laguna|Benito Eguiagaray|23|15|50|3|3
+par|11|C.B. GIJÓN "A"|4|Victor Jaramillo|Antonio López Hernández|37|18|50|5|6
+par|12|R.G.C.C. "A"|1|Rubén Estrada Mdez.|Antonio Rguez. Mesa|40|28|39|5|3
+par|12|R.G.C.C. "A"|2|Benedicto Conlledo|Orlando Vázquez|40|24|39|5|5
+par|12|R.G.C.C. "A"|3|Antonio Menéndez|Raúl Hoyos Laguna|15|20|50|3|3
+par|12|R.G.C.C. "A"|4|Manuel Gutierrez|Victor Jaramillo|23|40|47|2|6
+ceq|1|R.G.C.C. "A"|8|7|0|1|855|1498|52|12|21|A
+ceq|2|C.B. VETUSTA "A"|8|6|1|1|815|1590|52|12|19|A
+ceq|3|C.A. OVIEDO|8|4|1|3|668|1564|33|31|13|A
+ceq|4|C.B. GIJÓN "B"|8|0|2|6|439|1544|13|51|2|A
+ceq|5|C.A.H. AVILÉS "B"|8|0|2|6|476|1600|10|54|2|A
+ceq|1|C.B. GIJÓN "A"|8|8|0|0|941|1543|54|8|24|B
+ceq|2|C.A.H. AVILÉS "A"|8|6|0|2|931|1508|44|20|18|B
+ceq|3|CASINO DE MIERES|8|4|0|4|650|1572|34|30|12|B
+ceq|4|R.G.C.C. "B"|8|1|0|7|491|1537|16|46|3|B
+ceq|5|C.B. VETUSTA "B"|8|1|0|7|401|1448|8|52|3|B
+cju|1|Benito Eguiagaray|C.B. VETUSTA "A"|8|8|0|0|207|400|640|4|16
+cju|2|Benedicto Conlledo|R.G.C.C. "A"|7|7|0|0|256|341|889|7|14
+cju|3|Orlando Vázquez|C.B. GIJÓN "A"|8|7|0|1|263|396|851|6|14
+cju|4|Victor Jaramillo|C.B. GIJÓN "A"|8|7|0|1|249|397|833|6|14
+cju|5|Antonio López Hernández|C.B. VETUSTA "A"|8|7|0|1|171|400|580|5|14
+cju|6|Antonio Rguez. Mesa|C.B. GIJÓN "A"|7|6|1|0|271|350|800|10|13
+cju|7|Jesús Arribas|C.A.H. AVILÉS "A"|8|6|0|2|170|350|640|5|12
+cju|8|Santiago Caballero|C.B. VETUSTA "A"|8|6|0|2|205|398|667|4|12
+cju|9|José Ruiz|C.A.H. AVILÉS "A"|8|5|1|2|295|370|1333|6|11
+cju|10|Pedro L. Pérez|C.A.H. AVILÉS "A"|7|5|1|1|217|341|976|6|11
+cju|11|David Mejido|CASINO DE MIERES|8|5|1|2|178|397|540|4|11
+cju|12|Antonio Menéndez|R.G.C.C. "A"|7|5|0|2|160|350|580|10|10
+cju|13|Julián Ruiz|C.B. VETUSTA "A"|8|5|0|3|232|392|740|7|10
+cju|14|Angel Albir Martínez|C.A.H. AVILÉS "A"|8|5|0|3|216|399|780|6|10
+cju|15|Fernando Menéndez|C.A. OVIEDO|8|5|0|3|188|393|620|6|10
+cju|16|Avelino Aller|C.A. OVIEDO|8|5|0|3|182|400|560|6|10
+cju|17|Santos Romero|C.B. GIJÓN "B"|8|4|1|3|137|400|480|4|9
+cju|18|Raúl Hoyos Laguna|C.B. GIJÓN "A"|5|4|1|0|96|250|440|3|9
+cju|19|Rubén Estrada Mdez.|R.G.C.C. "A"|4|4|0|0|160|157|1905|9|8
+cju|20|José Luis Piñeiro|CASINO DE MIERES|6|4|0|2|148|300|640|6|8
+cju|21|Juan Rafael López|CASINO DE MIERES|8|4|0|4|188|375|767|5|8
+cju|22|Manuel Gutierrez|R.G.C.C. "A"|4|4|0|0|118|200|740|5|8
+cju|23|Felix Naves|C.A. OVIEDO|8|4|0|4|148|400|540|3|8
+cju|24|Enrique Fdez. García|CASINO DE MIERES|5|2|1|2|85|250|420|3|5
+cju|25|Rubén Alvarez Lao|C.A.H. AVILÉS "B"|7|2|0|5|110|350|480|5|4
+cju|26|Juan Turueño García|R.G.C.C. "B"|5|2|0|3|106|249|540|4|4
+cju|27|Marcos Moro Casas|R.G.C.C. "A"|3|2|0|1|66|150|540|4|4
+cju|28|Roberto B. Pinho|C.B. GIJÓN "A"|3|2|0|1|62|150|540|3|4
+cju|29|Fernando Dominguez|R.G.C.C. "A"|2|2|0|0|41|100|440|3|4
+cju|30|José Francisco Pérez|C.B. VETUSTA "B"|5|2|0|3|54|250|340|3|4
+cju|31|José Manuel Tamargo|R.G.C.C. "A"|5|2|0|3|54|200|300|3|4
+cju|32|Jesús Losa|R.G.C.C. "B"|5|2|0|3|57|250|260|3|4
+cju|33|Luis Orea|C.A. OVIEDO|3|1|1|1|42|150|440|5|3
+cju|34|José Ramón Arboleya|R.G.C.C. "B"|6|1|0|5|86|291|420|7|2
+cju|35|Jesús Peñalver|R.G.C.C. "B"|4|1|0|3|118|197|851|6|2
+cju|36|Ricardo Gil|C.A. OVIEDO|1|1|0|0|37|50|740|5|2
+cju|37|Ignacio Iglesias|C.B. VETUSTA "B"|4|1|0|3|89|200|660|5|2
+cju|38|Juan Carlos Menéndez|C.A.H. AVILÉS "B"|7|1|0|6|112|350|440|5|2
+cju|39|Isidro Peñalver|R.G.C.C. "B"|4|1|0|3|69|200|380|5|2
+cju|40|Laureano Roza|C.B. VETUSTA "B"|5|1|0|4|80|250|360|4|2
+cju|41|José Mª Rozada|C.A.H. AVILÉS "B"|6|1|0|5|73|300|360|3|2
+cju|42|Jaime Glez. Del Campo|C.B. GIJÓN "B"|7|1|0|6|101|344|341|3|2
+cju|43|Angel Albir Rañón|C.A.H. AVILÉS "B"|6|1|0|5|70|300|340|3|2
+cju|44|Adolfo Laguna|CASINO DE MIERES|5|1|0|4|51|250|300|3|2
+cju|45|Rafael Lozoya|R.G.C.C. "B"|3|1|0|2|31|150|260|3|2
+cju|46|Matías Rguez. Santamarta|C.B. GIJÓN "B"|1|1|0|0|24|50|480|2|2
+cju|47|Fernando Alonso|C.A. OVIEDO|2|0|0|2|45|71|905|7|0
+cju|48|Antonio Rodriguez|C.A.H. AVILÉS "B"|6|0|0|6|111|300|480|6|0
+cju|49|Joaquín Balsera|C.A.H. AVILÉS "A"|1|0|0|1|33|48|688|4|0
+cju|50|Mario Guglielmetti|C.B. GIJÓN "B"|1|0|0|1|17|50|340|4|0
+cju|51|Adolfo Sánchez|C.B. VETUSTA "B"|6|0|0|6|83|298|320|4|0
+cju|52|José Luis Maestre|C.B. GIJÓN "B"|7|0|0|7|79|350|360|3|0
+cju|53|José Manuel Rodriguez|C.B. VETUSTA "B"|8|0|0|8|84|400|360|3|0
+cju|54|José Fco. Alv. Gayo|C.B. GIJÓN "B"|5|0|0|5|57|250|280|3|0
+cju|55|Manuel Martínez Chaveli|C.A. OVIEDO|1|0|0|1|15|50|300|2|0
+cju|56|Adolfo Teresa Rivas|C.B. GIJÓN "B"|1|0|0|1|13|50|260|2|0
+cju|57|Bernardo Gutierrez|C.A. OVIEDO|1|0|0|1|11|50|220|2|0
+cju|58|Fernando Ruiz|C.B. VETUSTA "B"|1|0|0|1|11|50|220|2|0
+cju|59|José Eugenio Torres|C.B. GIJÓN "B"|1|0|0|1|11|50|220|2|0
+cju|60|Ramón Antuña|R.G.C.C. "B"|4|0|0|4|24|200|180|2|0
