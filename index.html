@@ -781,7 +781,23 @@ function liveCard(){
   const lt=TS.find(t=>tLiveR(t));
   if(lt)return withT(lt,()=>{const r=tLiveR(lt),ms=byR(r),done=ms.filter(played).length,nx=ms.find(m=>!played(m));
   return `<a class="lv" href="#${esc(lt.id)}-rondas"><span class="k">Ahora en juego</span><strong>${esc(T.name)}</strong><span class="meta">${esc(LABEL(r))} · ${done} de ${ms.length} partidas jugadas</span><div class="bar"><i style="width:${Math.max(4,100*done/ms.length)}%"></i></div>${nx?`<span class="meta">Próxima: ${esc(nx.day)} · ${esc(nx.h)} · ${esc(nmX(nx,'a'))} – ${esc(nmX(nx,'b'))}</span><br>`:''}<span class="go">Cuadro y resultados ›</span></a>`;});
-  return [proxCard(),ultCard()].filter(Boolean).join('');
+  return [...antesCard(),...cerradaCard(),proxCard(),ultCard()].filter(Boolean).join('');
+}
+/* Entre el cierre de la inscripción y el primer día de la prueba:
+   - cerradaCard: inscripción cerrada y cuadro todavía sin publicar (convocatoria de portada.txt + fechas de calendario.txt, mismo id)
+   - antesCard: cuadro y horarios ya publicados (torneo cargado sin ninguna partida jugada) */
+const DIASEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fDia=iso=>{const [y,m,d]=iso.split('-').map(Number);return DIASEM[new Date(y,m-1,d).getDay()]+' '+d+' de '+MESES[m-1]};
+const cuando=iso=>{const n=Math.round((new Date(iso)-new Date(HOY()))/864e5);return n===1?'mañana, '+fDia(iso):'el '+fDia(iso)};
+const convLnk=c=>c&&c.h?`<a href="${esc(c.h)}"${lnk(c.h)}>Convocatoria${/\.pdf$/i.test(c.h)?' (PDF)':''} ›</a>`:'';
+function antesCard(){
+  return TS.filter(t=>!t.hist).map(t=>withT(t,()=>{if(!antesT())return '';const rg=tRange();
+    const ms=[...T.matches].sort((a,b)=>a.dn-b.dn||a.hm-b.hm||a.p-b.p),f=ms[0];const sede=(T.sede.split(' del ')[0]||'').replace(/[\s,]+$/,'');
+    return `<div class="lv"><span class="k">Próxima prueba · empieza ${esc(cuando(rg[0]))}</span><strong>${esc(T.name)}</strong><span class="meta">${esc(sede)}${sede?' · ':''}${T.players.length} inscritos · cuadro y horarios publicados</span>${f?`<br><span class="meta">Primera partida: <b>${esc(f.day)} · ${esc(f.h)}</b> · ${esc(nmX(f,'a'))} – ${esc(nmX(f,'b'))}</span>`:''}<div class="acts"><a href="#${esc(T.id)}-rondas">Cuadro y horarios ›</a><a href="#${esc(T.id)}-inscritos">Inscritos ›</a>${convLnk(convDe(T.id))}</div></div>`}));
+}
+function cerradaCard(){const hoy=HOY();
+  return CONVS.filter(c=>c.cie&&c.cie<hoy&&c.id&&!TS.some(t=>t.id===c.id)).map(c=>{const cal=CALS.find(x=>x.id===c.id);if(!cal||cal.d<=hoy)return '';
+    return `<div class="lv"><span class="k">Próxima prueba · inscripción cerrada</span><strong>${esc(c.t)}</strong><span class="meta">Empieza ${esc(cuando(cal.d))}${cal.s?' · '+esc(cal.s):''}</span><br><span class="meta">Cuadro y horarios, pendientes de publicar</span><div class="acts">${convLnk(c)}</div></div>`});
 }
 function proxCard(){
   const hoy=HOY(),cs=CONVS.filter(c=>c.pub&&c.pub<=hoy&&(!c.cie||c.cie>=hoy)),is=INS.filter(i=>insEst(i)!=='cerrada');
