@@ -171,6 +171,7 @@ details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--clo
 .doc{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
 .doc .ic{font:700 12px Lexend,system-ui,sans-serif;color:#fff;background:var(--cloth);border-radius:4px;padding:4px 6px}
 .doc.ext .ic{background:var(--mute)}
+.dnot{margin:0 0 10px;color:var(--mute);font-size:15px}
 @media(max-width:900px){.cols3{grid-template-columns:1fr 1fr}.cols3>:last-child{grid-column:1/-1}.news{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.cols3,.cols2,.news,.docs{grid-template-columns:1fr}.cols3>:last-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.live .k::before{animation:none}}
@@ -768,8 +769,10 @@ const lnk=h=>/\.pdf$/i.test(h)||/^https?:/i.test(h)?' target="_blank" rel="noope
 let DOCS_EJ=true;
 /* data/documentos.txt: doc|grupo|título|descripción|enlace|actualizado (dd/mm/aaaa)
    Documentos = lo que se consulta durante toda la temporada (normativa, formularios, listados). Noticias = lo que pasa, con fecha. */
-const DGR=['General','Pruebas de ranking','Liga por equipos'];
-function documentos(txt){const L=parse0(txt).filter(f=>f[0]==='doc'&&f[2]);if(!L.length)return;DOCS_EJ=false;
+const DGR=['General','Pruebas de ranking','Liga por equipos','Normativa RFEB'];
+/* Frase bajo el título de un grupo: línea «gru|grupo|texto» en data/documentos.txt */
+let DNOT={};
+function documentos(txt){DNOT=Object.fromEntries(parse0(txt).filter(f=>f[0]==='gru'&&f[2]).map(f=>[f[1],f[2]]));const L=parse0(txt).filter(f=>f[0]==='doc'&&f[2]);if(!L.length)return;DOCS_EJ=false;
   DOCS=L.map(f=>({g:f[1]||'General',t:f[2],d:f[3]||'',h:f[4]||'',u:isoD(f[5]),ext:/^https?:/i.test(f[4]||'')&&!/\.pdf$/i.test(f[4]||'')}))}
 let DOCS=[{t:'Reglamento de pruebas de ranking 3B',d:'Cuadro, cruces, W.O. y desempates',u:'nov 2026'},{t:'Sistema de puntuación del ranking',d:'Puntos por puesto y W.O. sin justificar',u:'nov 2026'},{t:'Normas de la liga por equipos 3B',d:'Partido, incomparecencias y alineación indebida',u:'sep 2026'},{t:'Calendario de la temporada 2026-27',d:'Pruebas individuales y jornadas de liga',u:'sep 2026'},{t:'Hoja de inscripción en pruebas',d:'Para clubes y jugadores',u:'sep 2026'},{t:'Reglamento general de carambola',d:'Real Federación Española de Billar',u:'',ext:true}];
 /* Tarjeta de la cabecera de la portada:
@@ -851,7 +854,7 @@ function home(){
   <section id="documentos" class="sec"><div class="sh"><h2>Documentos</h2></div>${(()=>{const di=d=>`<${d.h?'a href="'+esc(d.h)+'"'+lnk(d.h):'div'} class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(dCorta(d.u)):d.ext?'Externo':''}</small></${d.h?'a':'div'}>`;
     if(DOCS_EJ)return `<div class="box docs">${DOCS.map(di).join('')}</div><p class="legend">Documentos de ejemplo.</p>`;
     const gs=[...new Set([...DGR,...DOCS.map(d=>d.g)])].filter(g=>DOCS.some(d=>d.g===g));
-    return `<div class="cols${gs.length>2?3:2}">${gs.map(g=>`<div class="box"><h3>${esc(g)}</h3>${DOCS.filter(d=>d.g===g).map(di).join('')}</div>`).join('')}</div><p class="legend">Normativa, formularios y listados vigentes durante la temporada. Cuando se publica uno nuevo, se avisa en Noticias.</p>`})()}</section>`;
+    return `<div class="cols${gs.length===3?3:2}">${gs.map(g=>`<div class="box"><h3>${esc(g)}</h3>${DNOT[g]?`<p class="dnot">${esc(DNOT[g])}</p>`:''}${DOCS.filter(d=>d.g===g).map(di).join('')}</div>`).join('')}</div><p class="legend">Normativa, formularios y listados vigentes durante la temporada. Cuando se publica uno nuevo, se avisa en Noticias.</p>`})()}</section>`;
 }
 
 
