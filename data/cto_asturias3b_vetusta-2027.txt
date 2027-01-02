@@ -1,4 +1,4 @@
-meta|XLI Cto Asturias 3 Bandas|Tres bandas · prueba de ranking|CB Vetusta_Oviedo, del 7 al 22 de Enero 2027|José Ruiz|2026-12-31 9:29
+meta|XLI Cto Asturias 3 Bandas|Tres bandas · prueba de ranking|CB Vetusta_Oviedo, del 7 al 22 de Enero 2027|José Ruiz|2027-01-02 15:26
 ron|PPQ
 ron|PQ
 ron|Q
@@ -72,7 +72,7 @@ par|PPQ|5|45|52|JUEVES 7|16:15||||||||0
 par|PPQ|6|46|51|VIERNES 8|16:15||||||||0
 par|PPQ|7|47|50|JUEVES 7|19:15||||||||0
 par|PPQ|8|48|49|VIERNES 8|19:15||||||||0
-par|PQ|1|40||VIERNES 8|17:45||||||||0
+par|PQ|1|40||VIERNES 8|16:15||||||||0
 par|PQ|2|39||LUNES 11|19:15||||||||0
 par|PQ|3|38||VIERNES 8|19:15||||||||0
 par|PQ|4|37||LUNES 11|19:15||||||||0
@@ -82,7 +82,7 @@ par|PQ|7|34||VIERNES 8|17:45||||||||0
 par|PQ|8|33||LUNES 11|16:15||||||||0
 par|Q|1|25||MARTES 12|16:15||||||||0
 par|Q|2|26||MARTES 12|16:15||||||||0
-par|Q|3|27||MARTES 12|19:15||||||||0
+par|Q|3|27||MARTES 12|17:45||||||||0
 par|Q|4|28||MARTES 12|19:15||||||||0
 par|Q|5|29||LUNES 11|17:45||||||||0
 par|Q|6|30||LUNES 11|17:45||||||||0
