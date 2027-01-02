@@ -4,10 +4,18 @@
 # Fechas en formato dd/mm/aaaa. No usar el carácter | dentro de los textos.
 #
 # doc|grupo|título|descripción|enlace|actualizado
-#   grupo: General, Pruebas de ranking o Liga por equipos
+#   grupo: General, Pruebas de ranking, Liga por equipos o Normativa RFEB
 #   Para sustituir un documento por una versión nueva: subir el PDF con el mismo nombre y cambiar la fecha.
+#   Los enlaces a la RFEB van a su página de normativa, no al PDF (su dirección cambia con cada edición), y sin fecha.
+# gru|grupo|frase que sale bajo el título del grupo
 #
 doc|General|Normativa de pruebas de ranking y ligas regionales 2026-27|Ranking 3 Bandas, Campeonatos de Asturias de Juegos de Serie y Ligas Regionales por equipos|data/doc-normativa-2026-27.pdf|09/12/2026
 doc|General|Calendario deportivo 2026-27|Calendario oficial de la Federación|data/calendario-2026-27.pdf|30/11/2026
+doc|Pruebas de ranking|Normas de las pruebas de ranking|Normativa 2026-27, página 1: «Campeonatos de Ranking de 3 Bandas»|data/doc-normativa-2026-27.pdf|09/12/2026
+doc|Liga por equipos|Normas de la liga|Normativa 2026-27, páginas 1 a 3: «Ligas Regionales de 3 Bandas y Libre»|data/doc-normativa-2026-27.pdf|09/12/2026
 doc|Liga por equipos|Equipos y orden de fuerza 2026-27|XXVII Liga Regional por Equipos · Billar a Tres Bandas|data/doc-liga-3b-equipos-2026-27.pdf|09/12/2026
 doc|Liga por equipos|Modelo de acta de partido|Para rellenar en cada encuentro y enviar a la Dirección Deportiva|data/doc-liga-3b-modelo-acta.pdf|09/12/2026
+gru|Normativa RFEB|La normativa asturiana es una adaptación de la de la RFEB. Estos enlaces abren la versión oficial en la web de la Española.
+doc|Normativa RFEB|Reglas de juego de carambola|Pestaña «Tres bandas» › «Reglas de juego de Carambola»|https://rfeb.org/federacion/normativa/#norm-reglas|
+doc|Normativa RFEB|Gran Premio de España: pruebas puntuables|Pestaña «Tres bandas» › «Gran Premio de España»|https://rfeb.org/federacion/normativa/#norm-reglas|
+doc|Normativa RFEB|Índice de reglamentos|Reglas, competiciones, organización, disciplina y arbitraje|https://rfeb.org/federacion/normativa/#norm-indice|
