@@ -306,13 +306,13 @@ a.pn.big{display:block;font:600 20px/1.2 Lexend,system-ui,sans-serif;border:0;ma
       <a href="#ranking" data-s="ranking">Ranking</a>
       <a href="#convocatorias" data-s="convocatorias">Convo&shy;catorias</a>
       <a href="#noticias" data-s="noticias">Noticias</a>
-      <a href="#documentos" data-s="documentos">Docu&shy;mentos</a>
+      <a href="#documentos" data-s="documentos">Norma&shy;tiva</a>
     </nav>
   </div>
   <div class="wrap hero" id="hero-home">
     <div>
       <h1>Carambola</h1>
-      <p class="sub">Tres bandas y modalidades de carambola en Asturias: pruebas de ranking, liga por equipos, convocatorias y documentos.</p>
+      <p class="sub">Tres bandas y modalidades de carambola en Asturias: pruebas de ranking, liga por equipos, convocatorias y normativa.</p>
     </div>
     <div class="live" id="live"></div>
   </div>
@@ -850,8 +850,8 @@ function home(){
    ${G?`<a class="box" href="#liga-clasificacion" style="color:inherit;text-decoration:none;display:block"><h3>${esc(G.name.split('·')[0].trim())}</h3><p class="rmeta" style="margin:0 0 8px">${ljs.length} jornadas jugadas${lnx?' · próxima: '+esc(jTit(lnx))+', '+esc(fdateL((G.enc.find(e=>e.j===lnx)||{}).fecha)):''}</p><div class="scroll" style="border:0"><table class="mini"><thead><tr><th>Pos.</th><th class="l">Equipo</th><th>J</th><th>Parc.</th><th>Ptos.</th></tr></thead><tbody>${G.ceq.slice(0,5).map(c=>`<tr><td class="pos">${c.pos}</td><td class="l">${esc(c.eq)}</td><td>${c.j}</td><td>${c.fav}</td><td class="pts">${c.pts}</td></tr>`).join('')}</tbody></table></div><p class="legend" style="margin-bottom:12px">Actas, cruces, jugadores y calendario ›</p></a>`:''}
   </div></section>
   <section id="noticias" class="sec"><div class="sh"><h2>Noticias</h2><a href="https://billarasturias.com">En billarasturias.com</a></div>${(()=>{const nc=n=>`<${n.h?'a href="'+esc(n.h)+'"'+lnk(n.h):'article'} class="nw"><small>${esc([n.f,n.c].filter(Boolean).join(' · '))}</small><b>${esc(n.t)}</b><p>${esc(n.p)}</p></${n.h?'a':'article'}>`;
-    return `<div class="news">${NEWS.slice(0,3).map(nc).join('')}</div>${NEWS.length>3?`<details class="more"><summary>Más noticias (${NEWS.length-3})</summary><div class="news">${NEWS.slice(3).map(nc).join('')}</div></details>`:''}${NEWS_EJ?'<p class="legend">Contenido de ejemplo.</p>':'<p class="legend">Lo que va pasando: convocatorias, resultados publicados y avisos. La normativa y los formularios están en Documentos.</p>'}`})()}</section>
-  <section id="documentos" class="sec"><div class="sh"><h2>Documentos</h2></div>${(()=>{const di=d=>`<${d.h?'a href="'+esc(d.h)+'"'+lnk(d.h):'div'} class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(dCorta(d.u)):d.ext?'Externo':''}</small></${d.h?'a':'div'}>`;
+    return `<div class="news">${NEWS.slice(0,3).map(nc).join('')}</div>${NEWS.length>3?`<details class="more"><summary>Más noticias (${NEWS.length-3})</summary><div class="news">${NEWS.slice(3).map(nc).join('')}</div></details>`:''}${NEWS_EJ?'<p class="legend">Contenido de ejemplo.</p>':'<p class="legend">Lo que va pasando: convocatorias, resultados publicados y avisos. La normativa y los formularios están en Normativa y documentos.</p>'}`})()}</section>
+  <section id="documentos" class="sec"><div class="sh"><h2>Normativa y documentos</h2></div>${(()=>{const di=d=>`<${d.h?'a href="'+esc(d.h)+'"'+lnk(d.h):'div'} class="item doc${d.ext?' ext':''}"><span class="ic">${d.ext?'WEB':'PDF'}</span><span><b>${esc(d.t)}</b><br><small>${esc(d.d)}</small></span><small>${d.u?'Act. '+esc(dCorta(d.u)):d.ext?'Externo':''}</small></${d.h?'a':'div'}>`;
     if(DOCS_EJ)return `<div class="box docs">${DOCS.map(di).join('')}</div><p class="legend">Documentos de ejemplo.</p>`;
     const gs=[...new Set([...DGR,...DOCS.map(d=>d.g)])].filter(g=>DOCS.some(d=>d.g===g));
     return `<div class="cols${gs.length===3?3:2}">${gs.map(g=>`<div class="box"><h3>${esc(g)}</h3>${DNOT[g]?`<p class="dnot">${esc(DNOT[g])}</p>`:''}${DOCS.filter(d=>d.g===g).map(di).join('')}</div>`).join('')}</div><p class="legend">Normativa, formularios y listados vigentes durante la temporada. Cuando se publica uno nuevo, se avisa en Noticias.</p>`})()}</section>`;
@@ -1076,10 +1076,10 @@ const TT=[['rondas','Rondas'],['clasificacion','Clasificación'],['inscritos','I
 const LT=[['','Jornadas'],['clasificacion','Clasificación'],['jugadores','Jugadores'],['calendario','Calendario']];
 /* Selector de temporada de la liga: en curso primero y después las anteriores, de la más reciente a la más antigua */
 const lSel=lk=>LH.length?`<div class="seg" role="group" aria-label="Temporada de la liga" style="margin-bottom:18px">${[GC,...[...LH].sort((a,b)=>b.temp.localeCompare(a.temp))].filter(Boolean).map(l=>`<button data-lsel="${l.id}${lk?'-'+lk:''}" aria-pressed="${l===G}">${esc(l.hist?l.temp:TACT)}</button>`).join('')}</div>`:'';
-const LDOC=()=>DOCS_EJ?'':DOCS.some(d=>d.g==='Liga por equipos')?'<a href="#documentos">Documentos</a>':'';
+const LDOC=()=>DOCS_EJ?'':DOCS.some(d=>d.g==='Liga por equipos')?'<a href="#documentos">Normativa</a>':'';
 let lastHome=null,lastL='liga';
 function render(){
-  let h=location.hash.slice(1);if(h==='reglamentos')h='documentos';
+  let h=location.hash.slice(1);if(h==='reglamentos'||h==='normativa')h='documentos';
   const mt=h.match(/^(?:([a-z0-9]+)-)?(rondas|clasificacion|inscritos)$/);let isT=false,tk=null;
   if(mt){const t=mt[1]?ALLT().find(x=>x.id===mt[1]):mainT();if(t){if(T!==t){T=t;tfacts()}isT=true;tk=mt[2]}}
   const mi=h.match(/^([a-z0-9]+)-inscripcion$/),IN=mi?INS.find(i=>i.id===mi[1]):null;
